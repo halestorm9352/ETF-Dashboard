@@ -1,13 +1,45 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from contextlib import closing
+from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
+import sqlite3
 from typing import Any, Callable, Iterable
 
 from config import CIK_LOOKUP
 from sec_filings import FilingEventResults, finalize_event_rows
 from store import get_last_successful_ingest, get_series_registry, load_events, open_store
+
+
+def store_freshness_warning(store_path, *, now=None) -> str | None:
+    """Use the recorded run time, independent of filing activity and cache hits."""
+    unknown = "Stored coverage could not be verified. The brief and downloads may be stale."
+    try:
+        uri = Path(store_path).resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as handle:
+            handle.row_factory = sqlite3.Row
+            run = get_last_successful_ingest(handle)
+        if not run:
+            return unknown
+        completed = datetime.fromisoformat(run["completed_at"])
+        end = date.fromisoformat(run["end_bound"])
+        if completed.utcoffset() is None:
+            return unknown
+    except (OSError, sqlite3.Error, ValueError, TypeError):
+        return unknown
+
+    age = (now or datetime.now(timezone.utc)) - completed
+    if age < timedelta(0):
+        return unknown
+    if run["ciks_failed"]:
+        return f"Partial stored coverage through {end}. {run['ciks_failed']} filer(s) failed."
+    if age > timedelta(hours=24):
+        return (
+            f"Stored filings are current only through {end}. The last ingest was "
+            "over 24 hours ago. Searches can check the SEC for newer filings."
+        )
+    return None
 
 
 def load_launch_brief(brief_path) -> dict[str, Any] | None:

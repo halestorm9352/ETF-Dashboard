@@ -46,6 +46,7 @@ from app_data import (
     load_store_first_filing_events,
     load_store_series_registry,
     resolve_series_registration_status,
+    store_freshness_warning,
 )
 from data_export import export_events_csv, export_snapshot_csv, read_store_bytes
 from theme_classifier import THEME_ORDER, classify_primary_theme, summarize_themes
@@ -406,6 +407,10 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+coverage_warning = store_freshness_warning(STORE_PATH)
+if coverage_warning:
+    st.warning(coverage_warning)
+
 brief_data = load_launch_brief(BRIEF_PATH)
 if brief_data is not None:
     with st.expander("Launch Pipeline Brief", expanded=False):
@@ -431,8 +436,7 @@ if brief_data is not None:
                     f"{item.get('name', 'Other')}: {item.get('count', 0)}"
                 )
         st.caption(
-            "Reflects the last scheduled ingest and may lag live search results "
-            "by a few hours."
+            "Based on stored filings as of the date above. Live searches may include newer filings."
         )
 
 store_mtime_ns = _file_mtime_ns(STORE_PATH)

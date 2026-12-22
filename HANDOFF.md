@@ -5,10 +5,10 @@ Last updated: 2026-12-22
 ## Resume Here
 
 The [global roadmap](docs/global/README.md) is the current work queue.
-Planning is recorded. Implementation has not started. The next task is the
-review pass for 31, US ingest reliability. Check for newer runs and data
-before relying on the December baseline. No production change is authorized
-by this entry.
+31 is approved locally. See the [recovery record](#increment-31).
+Next, obtain Justin's release authorization for the documentation and
+repair, then recheck remote data and verify production. No push or manual
+production dispatch has occurred in this work package.
 
 Use the [source map](docs/global/source-map.md) for definitions and the
 [delivery guide](docs/global/delivery.md) for verification and release.
@@ -891,3 +891,28 @@ for Claude's independent review before push - unchanged workflow.
   missing-store behavior.
 - No dependency or version changes: `MODULE_CONTRACT_VERSION` (12),
   `PARSER_VERSION` (15), `SCHEMA_VERSION` (1), and `DATA_VERSION` are unchanged.
+
+## Increment 31
+
+### US ingest reliability, 2026-12-22
+
+- Reviewed on planning commit `3685d97` over remote `04eef4a`. Six sampled
+  schedules skipped ingest. Native Eastern scheduling replaces the runner-hour
+  check. Partial filer failures block bot publication while preserving CLI
+  behavior. A read-only warning uses the 24-hour threshold from the plan.
+- Isolated incremental recovery from Nov 6 through Dec 22 took 17m42s.
+  All 45 recent submission histories covered the overlap. The 201 eligible
+  filings reconcile to nine existing and 192 newly processed accessions.
+  No failed filers. All 94 registration lookups resolved.
+- Events 6,801 to 7,304, accessions 1,524 to 1,716. Integrity OK, unique
+  event IDs, zero changed or missing baseline rows. Two brief builds agreed
+  with the 3,612-row snapshot filtered to 214 upcoming and zero initial.
+  Scratch data only. No store or brief change committed.
+- Technical self-review passed locally. 140 tests, compile, YAML parsing,
+  DST conversions, partial/empty publication checks, Streamlit warning and
+  both existing panels verified. No dependency, schema or version changes.
+- Release checks pending. After authorization fetch again, preserve newer
+  data, verify the push and deployed app, and check both scheduled slots
+  actually ingest. Compare successful coverage, store and brief dates and
+  counts. If recovery fails, retain the last good store and investigate
+  before retrying. Revert code separately if needed.

@@ -3,9 +3,9 @@ name: Ingest SEC filings
 on:
   workflow_dispatch:
   schedule:
-    # UTC cron. 11/20 cover EDT, 12/21 cover EST; the gate job below keeps
-    # this firing at exactly 07:00 and 16:00 America/New_York year-round.
-    - cron: '0 11,12,20,21 * * *'
+    # Delayed runners should still ingest, even after the scheduled hour.
+    - cron: '0 7,16 * * *'
+      timezone: 'America/New_York'
 
 permissions:
   contents: write
@@ -15,29 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  gate:
-    runs-on: ubuntu-latest
-    outputs:
-      should_run: ${{ steps.check.outputs.should_run }}
-    steps:
-      - id: check
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          hour=$(TZ='America/New_York' date +%H)
-          if [ "$hour" = "07" ] || [ "$hour" = "16" ]; then
-            echo "Eastern hour $hour matches; running ingest."
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Eastern hour $hour off-schedule; skipping."
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
-          fi
-
   ingest:
-    needs: gate
-    if: needs.gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -49,8 +27,16 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Run incremental ingest
-        run: python scripts/ingest_filings.py --incremental
+      - name: Run incremental ingest and verify filer coverage
+        shell: bash
+        run: |
+          # The CLI also supports partial local runs. Keep the published
+          # checkpoint intact so the next scheduled run retries the full gap.
+          python scripts/ingest_filings.py --incremental | tee "$RUNNER_TEMP/ingest.json"
+          if ! jq -e '.ciks_attempted > 0 and .ciks_failed == 0' "$RUNNER_TEMP/ingest.json" > /dev/null; then
+            echo "::error::Incomplete filer coverage. Keeping the previous store and brief."
+            exit 1
+          fi
       - name: Commit updated store
         run: |
           if [ -n "$(git status --porcelain data/etf_dash.sqlite)" ]; then

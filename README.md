@@ -106,8 +106,9 @@ Top Filers and Top Themes rankings side by side; it does not include a fund list
 or a new-since-last delta. `scripts/generate_launch_brief.py` builds the
 structured `data/launch_brief.json` artifact from the committed store, and the
 scheduled ingest regenerates and commits it whenever the store changes. The app
-only reads the committed file, so the collapsed panel stays fast but may lag a
-live search by a few hours.
+reads the committed file. The brief and downloads can lag live searches.
+The app warns when the recorded ingest is over 24 hours old or stored
+coverage is partial or unverifiable.
 
 ## Filing and Snapshot Model
 
@@ -242,7 +243,10 @@ the GitHub Actions bot. When the store changes, the workflow also regenerates
 and commits `data/launch_brief.json` in the same commit. The ingest uses
 a three-day overlap, skips accessions already processed by the current parser,
 resolves missing series ages, records partial failures, and remains behind the
-shared SEC rate limiter.
+shared SEC rate limiter. The schedule uses the native America/New_York
+timezone. Delayed runners still execute. If a filer fails, the workflow
+fails before publication so the next run retries from the previous
+committed coverage date. The local CLI still supports partial results.
 
 `PARSER_VERSION = 15` is stamped on both event rows and processed accessions.
 When parser behavior changes, a higher version causes older accessions to be

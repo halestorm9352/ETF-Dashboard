@@ -6,9 +6,9 @@ not schedule jobs or commit to release dates.
 
 **Next action**
 
-Review the US ingest failure in 31 when work resumes.
-No implementation, manual ingest, regulator outreach or deployment has
-started under this plan.
+31 passed local review. Await Justin's authorization before release.
+See the [recovery record](../../HANDOFF.md#increment-31) for the isolated
+replay and pending production checks. No regulator outreach has occurred.
 
 ## How to resume
 
@@ -48,7 +48,7 @@ with a reason. Never infer completion from the calendar.
 
 | ID | Target window | Status and dependency | Deliverable and exit evidence |
 | --- | --- | --- | --- |
-| 31 | Dec 23-30, 2026 | Next, awaiting start | Repair scheduling, recover US coverage and flag stale data. Verify both scheduled slots, store integrity, updated brief and live display after an authorized release. |
+| 31 | Dec 23-30, 2026 | Approved locally Dec 22 | Repair scheduling, recover US coverage and flag stale data. Verify both scheduled slots, store integrity, updated brief and live display after an authorized release. |
 | 32 | Jan 4-8, 2027 | Planned after 31 review | Produce an Ireland and Luxembourg source audit. Record available fields, update frequency, public visibility lag, access and reuse by channel. Decide scope with Justin. |
 | 33 | Jan 11-15 | Planned after 32 | Test the common identity and evidence model with synthetic examples. Compare identical US inputs before and after, including workbook and brief. |
 | 34 | Jan 18-29 | Depends on 33 and Irish access | Build an isolated CBI reader. Reconcile a permitted historical sample against umbrella, sub-fund, approval, management company and depositary evidence. |

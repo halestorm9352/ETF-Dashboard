@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +10,7 @@ from app_data import (
     load_store_first_filing_events,
     load_store_series_registry,
     resolve_series_registration_status,
+    store_freshness_warning,
 )
 from sec_filings import FilingEventResults, derive_latest_fund_rows, finalize_event_rows
 from store import (
@@ -78,6 +79,33 @@ class AppStoreRuntimeTests(unittest.TestCase):
             )
         finally:
             handle.close()
+
+    def test_quiet_day_uses_ingest_time_and_warns_only_after_24_hours(self):
+        self.seed_store([])
+        boundary = datetime(2026, 7, 21, 11, tzinfo=timezone.utc)
+        self.assertIsNone(store_freshness_warning(self.store_path, now=boundary))
+        warning = store_freshness_warning(
+            self.store_path, now=boundary + timedelta(seconds=1)
+        )
+        self.assertIn("2026-07-20", warning)
+        self.assertIn("24 hours", warning)
+
+    def test_missing_or_unreadable_coverage_does_not_create_a_store(self):
+        self.assertIn("could not be verified", store_freshness_warning(self.store_path))
+        self.assertFalse(self.store_path.exists())
+        self.store_path.write_bytes(b"invalid")
+        self.assertIn("could not be verified", store_freshness_warning(self.store_path))
+
+    def test_partial_coverage_is_visible_even_after_a_recent_run(self):
+        self.seed_store([])
+        handle = open_store(self.store_path)
+        try:
+            with handle:
+                handle.execute("UPDATE ingest_runs SET ciks_attempted=2, ciks_failed=1")
+        finally:
+            handle.close()
+        now = datetime(2026, 7, 20, 12, tzinfo=timezone.utc)
+        self.assertIn("Partial stored coverage", store_freshness_warning(self.store_path, now=now))
 
     def test_load_launch_brief_returns_parsed_json(self):
         brief_path = Path(self.temp_dir.name) / "launch_brief.json"
