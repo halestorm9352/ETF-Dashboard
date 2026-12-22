@@ -68,10 +68,68 @@ CBI via the register notice contact about an authorised machine-readable
 source, timestamps, archive rights and each proposed channel. Recheck at
 the Jan 4-8 review and before any collection or release.
 
+## Alternative reference source, 2026-12-22
+
+CBI's [general reuse policy](https://www.centralbank.ie/fns/re-use-of-public-sector-information)
+links a [public-sector information licence](https://www.centralbank.ie/docs/default-source/ftr/ftr-1-3-licence.pdf)
+which permits broad reuse of covered information with conditions. The
+register has its own notice, so confirm which terms apply to each specific
+dataset rather than treating the general licence as blanket permission.
+
+CBI also [directs users to the ECB investment-fund list](https://www.centralbank.ie/statistics/statistical-reporting-requirements/classification-of-entities-by-institutional-sector).
+The [ECB list and historical downloads](https://www.ecb.europa.eu/stats/financial_corporations/list_of_financial_institutions/html/index.en.html)
+describe monthly publication and show a Dec 16 update to the 2026 archive.
+The linked [attribute definitions](https://www.ecb.europa.eu/stats/pdf/money/ecb.ifn_definitionsofattributesontheIFslisten.en.pdf)
+include residence, fund ID, LEI, ETF type, UCITS and sub-fund indicators,
+manager ID/name/LEI and NAV size band/date. These are documented fields,
+not verified completeness of the actual archive. The current definitions
+do not establish depositary, administrator, individual share-class ISIN
+coverage, parent links or approval dates. The list is statistical, not a
+pending regulatory application feed.
+
+Potential use: independent monthly fund and manager reconciliation for
+both countries, not a standalone launch pipeline. Inspect the actual
+archive and reconcile to local IDs before relying on it. Review
+[ECB statistical reuse conditions](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)
+and [website copyright](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html)
+with the proposed derived fields and source attribution. No archive has
+been collected or parsed in this follow-up. Keep the CBI and CSSF tracks.
+
+## CBI request for review only
+
+Unsent. Proposed recipient: webadmin@centralbank.ie. Justin authorized
+preparing the draft on Dec 22, not sending or agreeing to terms.
+
+> Subject: UCITS register and authorised-fund data reuse inquiry
+>
+> Hello,
+>
+> I am developing ETF Dash, a fund registration research dashboard.
+> I would like to monitor Irish UCITS and ETF share-class authorisations
+> and the legal entities and service providers associated with them.
+>
+> Is there an official machine-readable download or API for the register
+> of authorised UCITS, including historical snapshots and changes? Ideally
+> it would include umbrella, sub-fund and class identifiers, ISINs,
+> authorisation and publication dates, management companies and
+> depositaries. If other service-provider roles are available, please
+> let me know. What refresh schedule and automated request limits apply?
+>
+> Could you clarify whether the public-sector information licence linked
+> on your main website applies to the register and monthly authorised-fund
+> reports? In particular, I would like to distinguish internal historical
+> storage and analysis from public display, derived aggregate counts,
+> spreadsheet exports and redistribution of selected fields in a public
+> database or repository. Please advise on any attribution, retention,
+> access and consent requirements for these uses.
+>
+> Thank you for your guidance.
+
 ## CSSF request for review only
 
-Unsent. Proposed recipient: itcompliance@cssf.lu. Justin decides whether
-to contact CSSF and who would apply. Do not send credentials or sign terms.
+Unsent. Proposed recipient: itcompliance@cssf.lu. Justin authorized
+preparation for review on Dec 22. Justin still decides whether to send
+and who would apply. Do not send credentials or sign terms.
 
 > Subject: eRegister fund identification API access and permitted uses
 >

@@ -6,8 +6,9 @@ Last updated: 2026-12-22
 
 The [global roadmap](docs/global/README.md) is the current work queue.
 31 is live. See the [recovery record](#increment-31) for pending checks.
-32 and 33 are local. See [33 results](#increment-33) and confirm access
-before 34. No regulator contact or EU publication authorized.
+32 and 33 are published. See [33 results](#increment-33) and confirm access
+before 34. Justin approved draft access requests for both regulators.
+No regulator contact or EU data publication authorized.
 
 Use the [source map](docs/global/source-map.md) for definitions and the
 [delivery guide](docs/global/delivery.md) for verification and release.
@@ -960,3 +961,16 @@ continuation. See [working assumptions](docs/global/README.md#decision-register)
   still require evidence. No outreach or publication. Roll back by
   reverting this test/docs commit. Next: Justin to confirm permissions
   or supply an authorised Irish sample before 34.
+
+### Access preparation, 2026-12-22
+
+- Justin approved pushing 32 and 33. GitHub main verified at
+  `bed42d8163a26569db128ef8781dda074b389b63` after checking for
+  concurrent store changes. No EU data or production code published.
+- Justin requested draft CBI and CSSF inquiries for review. Both are
+  in [the audit](docs/global/feasibility.md) and remain unsent. The CBI
+  general PSI licence and ECB monthly fund list provide additional
+  research avenues; neither resolves the source-specific terms or
+  validates the actual reader. Record source grants privately if obtained.
+- Increment 34 remains blocked on evidence of permissible access and
+  a representative source sample. Scheduled US verification remains open.

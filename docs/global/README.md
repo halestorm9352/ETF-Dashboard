@@ -6,10 +6,11 @@ not schedule jobs or commit to release dates.
 
 **Next action**
 
-Review [33's synthetic results](../../HANDOFF.md#increment-33) and
-[32's feasibility audit and draft request](feasibility.md) with Justin.
-Confirm Irish access and channel permissions before 34. No outreach or
-European ingestion yet. Local work awaits release authorization.
+32 and 33 published at `bed42d8` on Dec 22. Justin approved preparing
+[CBI and CSSF inquiries](feasibility.md#cbi-request-for-review-only).
+Review the unsent drafts and the ECB reference-list alternative in the
+audit. Confirm Irish access and channel permissions before 34. No
+outreach or European ingestion yet.
 The [US release](../../HANDOFF.md#increment-31) is live. Check the next
 two distinct scheduled slots and a quiet day separately from manual recovery.
 
@@ -52,8 +53,8 @@ with a reason. Never infer completion from the calendar.
 | ID | Target window | Status and dependency | Deliverable and exit evidence |
 | --- | --- | --- | --- |
 | 31 | Dec 23-30, 2026 | Released Dec 22, scheduled verification open | Manual recovery and live search verified. Check scheduled ingest at 07:00 and 16:00 Eastern and quiet-day behavior. |
-| 32 | Jan 4-8, 2027 | Approved locally Dec 22 for synthetic work | [Ireland and Luxembourg audit](feasibility.md). Source rights remain open. |
-| 33 | Jan 11-15 | Approved locally Dec 22 | Eight synthetic cases and fixed-date US snapshot, workbook and brief parity. |
+| 32 | Jan 4-8, 2027 | Released Dec 22 | [Ireland and Luxembourg audit](feasibility.md). Access inquiries prepared; source rights remain open. |
+| 33 | Jan 11-15 | Released Dec 22 | Eight synthetic cases and fixed-date US snapshot, workbook and brief parity. |
 | 34 | Jan 18-29 | Blocked on Irish access | Build an isolated CBI reader. Reconcile a permitted historical sample against umbrella, sub-fund, approval, management company and depositary evidence. |
 | 35 | Feb 1-12 | Depends on 34 and two comparable observations | Detect Irish additions and changes. Prove a baseline, rename, missing extract and repeated input create no false launches. Quantify usable lead time. |
 | 36 | Feb 15-26 | Conditional on 33 and CSSF access | Map Luxembourg fund, compartment and class identifiers. Validate mixed classes and foreign marketing duplicates. Record unavailable fields explicitly. |
@@ -84,6 +85,10 @@ UCITS siblings to detect mixed classes (D2), distinguish manager and
 depositary without inferring other roles (D3). D4 remains draft only.
 For D5 use synthetic examples, no actual EU register extracts in any
 channel. Confirm these choices for real data before proceeding.
+
+Later Dec 22: Justin approved preparation of CBI and CSSF inquiries
+(D4 draft and access research only; no outreach) and the release of 32
+and 33. D5 source usage restrictions remain in effect.
 
 ## Scope held for later
 
