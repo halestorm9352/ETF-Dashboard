@@ -5,10 +5,9 @@ Last updated: 2026-12-22
 ## Resume Here
 
 The [global roadmap](docs/global/README.md) is the current work queue.
-31 is approved locally. See the [recovery record](#increment-31).
-Next, obtain Justin's release authorization for the documentation and
-repair, then recheck remote data and verify production. No push or manual
-production dispatch has occurred in this work package.
+31 is live. See the [recovery record](#increment-31) for pending checks.
+Review the [32 audit](docs/global/feasibility.md) and D1-D5 with Justin
+before starting 33. No regulator contact or EU publication authorized.
 
 Use the [source map](docs/global/source-map.md) for definitions and the
 [delivery guide](docs/global/delivery.md) for verification and release.
@@ -911,8 +910,26 @@ for Claude's independent review before push - unchanged workflow.
 - Technical self-review passed locally. 140 tests, compile, YAML parsing,
   DST conversions, partial/empty publication checks, Streamlit warning and
   both existing panels verified. No dependency, schema or version changes.
-- Release checks pending. After authorization fetch again, preserve newer
-  data, verify the push and deployed app, and check both scheduled slots
-  actually ingest. Compare successful coverage, store and brief dates and
-  counts. If recovery fails, retain the last good store and investigate
-  before retrying. Revert code separately if needed.
+- Justin authorized release of planning and `83d9535`, the manual
+  [catch-up](https://github.com/halestorm9352/ETF-Dashboard/actions/runs/51114311275)
+  and the subsequent Streamlit cached-module startup fix. Bot `6153f65`
+  added 503 events and 192 accessions in 10m44s, matching the replay
+  totals with 45 filers, zero failures and intact history. GitHub main
+  confirmed at `e357fa9` after the fix.
+- Live Streamlit Dec 22 brief: 214 upcoming, zero initial. Dec 8-22
+  search: 45/45 succeeded, zero age failures, 187 events, 67 upcoming,
+  111 hidden. Table, workbook button and all five download controls
+  rendered. Browser transfer timed out, file contents not verified.
+- Manual dispatch does not prove scheduled execution. Verify both
+  Eastern slots and a quiet day in Actions. Preserve newest data if
+  reverting code. Do not repeat the catch-up without checking coverage.
+
+## Increment 32
+
+2026-12-22, sync-main at base `e357fa9`. Documentation only.
+[Source feasibility audit](docs/global/feasibility.md) and roadmap
+updated. Self-review: approval dates cannot establish advance notice,
+and one class can trade on multiple venues. No EU records ingested,
+restricted extracts retained or requests sent. Research ready for
+product review, not production approval. Resolve D1-D5 before moving
+to synthetic modeling. Rollback is a documentation revert only.
