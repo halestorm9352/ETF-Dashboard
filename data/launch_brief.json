@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-11-09",
-  "total": 193,
-  "upcoming": 193,
+  "as_of": "2026-12-22",
+  "total": 214,
+  "upcoming": 214,
   "initial_review": 0,
   "top_filers": [
     {
@@ -9,42 +9,42 @@
       "count": 61
     },
     {
-      "name": "INVESTMENT MANAGERS SERIES TRUST II",
-      "count": 22
-    },
-    {
       "name": "DIREXION SHARES ETF TRUST",
-      "count": 17
+      "count": 30
     },
     {
-      "name": "ETF SERIES SOLUTIONS",
-      "count": 15
+      "name": "INVESTMENT MANAGERS SERIES TRUST II",
+      "count": 29
+    },
+    {
+      "name": "PROSHARES TRUST",
+      "count": 19
     },
     {
       "name": "ARK ETF TRUST",
       "count": 14
     },
     {
-      "name": "TIDAL",
-      "count": 14
+      "name": "EA SERIES TRUST",
+      "count": 11
     },
     {
-      "name": "EA SERIES TRUST",
+      "name": "GLOBAL X FUNDS",
       "count": 9
     },
     {
-      "name": "FRANKLIN TEMPLETON ETF TRUST",
-      "count": 5
+      "name": "ISHARES TRUST",
+      "count": 9
     }
   ],
   "top_themes": [
     {
       "name": "Leveraged / Inverse",
-      "count": 78
+      "count": 76
     },
     {
       "name": "Other",
-      "count": 54
+      "count": 74
     },
     {
       "name": "Thematic Equity",
@@ -52,23 +52,23 @@
     },
     {
       "name": "Fixed Income / Credit",
-      "count": 9
+      "count": 11
     },
     {
       "name": "Dividend / Income",
-      "count": 7
+      "count": 8
     },
     {
-      "name": "International / Emerging Markets",
-      "count": 7
-    },
-    {
-      "name": "Options Income / Covered Call",
-      "count": 6
+      "name": "Factor / Quant / Active",
+      "count": 8
     },
     {
       "name": "Commodities / Gold / Energy",
-      "count": 4
+      "count": 6
+    },
+    {
+      "name": "International / Emerging Markets",
+      "count": 5
     }
   ]
 }
