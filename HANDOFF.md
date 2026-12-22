@@ -1,11 +1,25 @@
 # ETF Dashboard Handoff
 
-Last updated: 2026-08-07
+Last updated: 2026-12-22
+
+## Resume Here
+
+The [global roadmap](docs/global/README.md) is the current work queue.
+Planning is recorded. Implementation has not started. The next task is the
+review pass for 31, US ingest reliability. Check for newer runs and data
+before relying on the December baseline. No production change is authorized
+by this entry.
+
+Use the [source map](docs/global/source-map.md) for definitions and the
+[delivery guide](docs/global/delivery.md) for verification and release.
+The dated sections below describe what was true at each milestone.
 
 ## Workflow
 
-- Claude reviews and approves each increment.
-- Codex implements exactly one increment per commit.
+- Justin owns product decisions and authorizes publication.
+- Codex reviews, builds and approves in separate passes. Record evidence
+  and unresolved risks. No external review handoff is required.
+- Keep one increment per commit.
 - Run `python -m unittest discover -s tests -v` after every change.
 - Do not push an increment until the user explicitly authorizes it.
 - Preserve filing events as source history and present one latest,
@@ -14,13 +28,12 @@ Last updated: 2026-08-07
 ## Git State
 
 - Branch: `sync-main`.
-- Increments 1 through 24 are approved, pushed, and published.
-- Local `HEAD` and `origin/main` both resolve to Increment 24 commit `6859563`
-  before Increment 25.
-- The scheduled ingest may add store-only bot commits independently. Always
-  fetch and fast-forward before starting an approved increment.
-- Increment 25 is documentation-only and must stop for independent review
-  before push.
+- Last published feature at planning time was 30 (`1428c8f`). Justin chose
+  to keep Data & Downloads. The local removal was discarded without a push.
+- Planning base `04eef4a` includes scheduled data through 2026-11-09.
+  Local `sync-main` was fast-forwarded to this base before writing the plan.
+- Fetch before implementation or release. Scheduled commits may change the
+  database and brief. Inspect both sides before reconciling divergent work.
 
 ## Completed Increments
 
@@ -837,7 +850,7 @@ for Claude's independent review before push - unchanged workflow.
   together. Quiet ingest runs still create no commit.
 - Commit: `6859563`. No dependency or version change.
 
-## Current State (2026-08-07)
+## Historical Snapshot (2026-08-07, before Increment 25)
 
 - Published code is current through Increment 24 at commit `6859563`; local
   `sync-main` and `origin/main` matched before Increment 25 began.
@@ -848,6 +861,14 @@ for Claude's independent review before push - unchanged workflow.
 - The committed launch brief is dated 2026-08-07 and contains 234 forward
   pipeline rows, all `Upcoming launch`, establishing the first saved brief
   baseline.
+
+## Increments 25 Through 29
+
+- 25 (`02a32bb`) refreshed the README and handoff. 26 (`39e6fe8`) replaced
+  the markdown delta brief with a compact JSON summary of filers and themes.
+- 28 (`5c9573c`) added a source browser and restyled the brief. 27 (`e9c6e5e`)
+  added the integration spec. These landed in that order.
+- 29 (`bdc8bb8`) removed the source browser and retained the spec and brief.
 
 ## Increment 30
 

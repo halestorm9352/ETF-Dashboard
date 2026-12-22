@@ -13,6 +13,7 @@ snapshot. It is not a price, portfolio, or holdings dashboard.
 - Repository: [halestorm9352/ETF-Dashboard](https://github.com/halestorm9352/ETF-Dashboard)
 - Comprehensive LLM-ingest and integration spec: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)
 - Detailed implementation history: [HANDOFF.md](HANDOFF.md)
+- [Global roadmap, schedule and decisions](docs/global/README.md) for US reliability, Ireland and Luxembourg
 - Runtime: Python 3.14
 - Local project root: `C:\Users\jhale\Desktop\ETF Dashboard`
 
@@ -406,6 +407,9 @@ and watch items, use [HANDOFF.md](HANDOFF.md) and `git log --oneline`.
 - News remains on hold because prior implementations crowded the core workflow.
 
 ## Product Roadmap
+
+The [delivery schedule](docs/global/README.md) starts with US data freshness,
+then evaluates Irish and Luxembourg registers. European coverage is planned.
 
 Shipped foundations include the persistent filing store, scheduled incremental
 ingest, store-first runtime, timing-first launch view, exchange-listing vehicle
