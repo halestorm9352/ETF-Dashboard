@@ -6,8 +6,10 @@ not schedule jobs or commit to release dates.
 
 **Next action**
 
-Review [32's feasibility audit and draft request](feasibility.md) with
-Justin and resolve D1-D5 below. No outreach or European ingestion yet.
+Review [33's synthetic results](../../HANDOFF.md#increment-33) and
+[32's feasibility audit and draft request](feasibility.md) with Justin.
+Confirm Irish access and channel permissions before 34. No outreach or
+European ingestion yet. Local work awaits release authorization.
 The [US release](../../HANDOFF.md#increment-31) is live. Check the next
 two distinct scheduled slots and a quiet day separately from manual recovery.
 
@@ -50,9 +52,9 @@ with a reason. Never infer completion from the calendar.
 | ID | Target window | Status and dependency | Deliverable and exit evidence |
 | --- | --- | --- | --- |
 | 31 | Dec 23-30, 2026 | Released Dec 22, scheduled verification open | Manual recovery and live search verified. Check scheduled ingest at 07:00 and 16:00 Eastern and quiet-day behavior. |
-| 32 | Jan 4-8, 2027 | In review, audit prepared Dec 22 | [Ireland and Luxembourg audit](feasibility.md). Confirm scope and acceptance measures with Justin. |
-| 33 | Jan 11-15 | Planned after 32 | Test the common identity and evidence model with synthetic examples. Compare identical US inputs before and after, including workbook and brief. |
-| 34 | Jan 18-29 | Depends on 33 and Irish access | Build an isolated CBI reader. Reconcile a permitted historical sample against umbrella, sub-fund, approval, management company and depositary evidence. |
+| 32 | Jan 4-8, 2027 | Approved locally Dec 22 for synthetic work | [Ireland and Luxembourg audit](feasibility.md). Source rights remain open. |
+| 33 | Jan 11-15 | Approved locally Dec 22 | Eight synthetic cases and fixed-date US snapshot, workbook and brief parity. |
+| 34 | Jan 18-29 | Blocked on Irish access | Build an isolated CBI reader. Reconcile a permitted historical sample against umbrella, sub-fund, approval, management company and depositary evidence. |
 | 35 | Feb 1-12 | Depends on 34 and two comparable observations | Detect Irish additions and changes. Prove a baseline, rename, missing extract and repeated input create no false launches. Quantify usable lead time. |
 | 36 | Feb 15-26 | Conditional on 33 and CSSF access | Map Luxembourg fund, compartment and class identifiers. Validate mixed classes and foreign marketing duplicates. Record unavailable fields explicitly. |
 | 37 | Mar 1-12 | Depends on validated sources and channel permissions | Add domicile and legal-entity filters to the existing search and workbook. Verify counts by source, correct local statuses and unchanged US results. |
@@ -75,8 +77,13 @@ keep that source out of the public repository, UI, workbook and downloads.
 | D4 | Pursue CSSF eRegister access? | Prepare a request for review in 32. Justin controls outreach and agreements. | Any application or restricted access |
 | D5 | Which European results belong in public or private channels? | Evaluate channel by channel. Keep current US downloads available. | Persisting or publishing EU data |
 
-All five decisions remain open. Record each answer here with date,
-scope and rationale. Link to evidence without recording private terms.
+2026-12-22: Justin authorized continuing. Working assumptions for 33
+only, not final product or access decisions: prioritize servicing evidence
+while measuring actual advance notice separately (D1), include traditional
+UCITS siblings to detect mixed classes (D2), distinguish manager and
+depositary without inferring other roles (D3). D4 remains draft only.
+For D5 use synthetic examples, no actual EU register extracts in any
+channel. Confirm these choices for real data before proceeding.
 
 ## Scope held for later
 

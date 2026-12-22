@@ -6,8 +6,8 @@ Last updated: 2026-12-22
 
 The [global roadmap](docs/global/README.md) is the current work queue.
 31 is live. See the [recovery record](#increment-31) for pending checks.
-Review the [32 audit](docs/global/feasibility.md) and D1-D5 with Justin
-before starting 33. No regulator contact or EU publication authorized.
+32 and 33 are local. See [33 results](#increment-33) and confirm access
+before 34. No regulator contact or EU publication authorized.
 
 Use the [source map](docs/global/source-map.md) for definitions and the
 [delivery guide](docs/global/delivery.md) for verification and release.
@@ -931,5 +931,32 @@ for Claude's independent review before push - unchanged workflow.
 updated. Self-review: approval dates cannot establish advance notice,
 and one class can trade on multiple venues. No EU records ingested,
 restricted extracts retained or requests sent. Research ready for
-product review, not production approval. Resolve D1-D5 before moving
-to synthetic modeling. Rollback is a documentation revert only.
+product review, not production approval. Local commit `327153b`, 140
+tests passed. Rollback is a documentation revert only.
+
+## Increment 33
+
+2026-12-22, sync-main over `327153b`, remote `e357fa9`. Justin authorized
+continuation. See [working assumptions](docs/global/README.md#decision-register).
+
+- Review: count legal funds, new ETF classes and exchange lines separately.
+  Test double counting and false advance notice before designing a reader.
+- Build: [eight synthetic tests](tests/test_global_identity.py), roadmap
+  and handoff only. No production model, schema, fetches or data changes.
+  Replay complete history, reject partial observations, and distinguish
+  an empty verified baseline from the first observation.
+- Self-review: four lines collapse to one class. A native ID arriving
+  after a verified ISIN produces no addition. Two native IDs claiming
+  that ISIN under one fund stop the replay. A late observation scores
+  -9 days despite a 21-day approval interval. A new ETF sibling is a
+  class addition, not a new mandate. No inferred provider relationships.
+- All 148 tests passed. Before/after Dec 22 replay: identical SHA-256
+  for SQLite, snapshot CSV (3,612 rows), canonical brief (214 upcoming,
+  zero initial) and workbook content. Used the app writer and export
+  columns on the default-visible CSV subset. Compared sheet name, cells,
+  widths, freeze and filter (A1:U215), not ZIP timestamps or browser transfer.
+- Approved locally as a design test only. Native reference stability,
+  same-day correction ordering, reverse ID conflicts and class coverage
+  still require evidence. No outreach or publication. Roll back by
+  reverting this test/docs commit. Next: Justin to confirm permissions
+  or supply an authorised Irish sample before 34.
