@@ -41,12 +41,17 @@ derive_latest_fund_rows = sec_filings_module.derive_latest_fund_rows
 fetch_filing_events = sec_filings_module.fetch_filing_events
 normalize_event_ticker = sec_filings_module.normalize_event_ticker
 fetch_series_registration_date = sec_filings_module.fetch_series_registration_date
+import app_data
+
+# Streamlit can rerun the entry point with the previous deployment's module.
+if not hasattr(app_data, "store_freshness_warning"):
+    importlib.reload(app_data)
+
 from app_data import (
     load_launch_brief,
     load_store_first_filing_events,
     load_store_series_registry,
     resolve_series_registration_status,
-    store_freshness_warning,
 )
 from data_export import export_events_csv, export_snapshot_csv, read_store_bytes
 from theme_classifier import THEME_ORDER, classify_primary_theme, summarize_themes
@@ -407,7 +412,11 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-coverage_warning = store_freshness_warning(STORE_PATH)
+coverage_warning = (
+    app_data.store_freshness_warning(STORE_PATH)
+    if hasattr(app_data, "store_freshness_warning")
+    else "Stored coverage could not be verified during deployment."
+)
 if coverage_warning:
     st.warning(coverage_warning)
 
