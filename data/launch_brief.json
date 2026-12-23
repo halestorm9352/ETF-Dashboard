@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "total": 214,
   "upcoming": 214,
   "initial_review": 0,
   "top_filers": [
     {
       "name": "ETF OPPORTUNITIES TRUST",
-      "count": 61
+      "count": 62
     },
     {
       "name": "DIREXION SHARES ETF TRUST",
@@ -26,7 +26,7 @@
     },
     {
       "name": "EA SERIES TRUST",
-      "count": 11
+      "count": 10
     },
     {
       "name": "GLOBAL X FUNDS",
@@ -44,11 +44,11 @@
     },
     {
       "name": "Other",
-      "count": 74
+      "count": 73
     },
     {
       "name": "Thematic Equity",
-      "count": 20
+      "count": 21
     },
     {
       "name": "Fixed Income / Credit",
