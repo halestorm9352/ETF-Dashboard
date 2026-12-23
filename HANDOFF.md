@@ -6,8 +6,8 @@ Last updated: 2026-12-23
 
 The [global roadmap](docs/global/README.md) is the current work queue.
 31 is live. See the [recovery record](#increment-31) for pending checks.
-32 and 33 are published. [34](#increment-34) uses public monthly reports
-without relying on outreach. No regulator contact or EU data publication authorized.
+34 is published. See the [public-file backtest](docs/global/backtest.md)
+for additional local work. No regulator contact or EU data publication authorized.
 
 Use the [source map](docs/global/source-map.md) for definitions and the
 [delivery guide](docs/global/delivery.md) for verification and release.
@@ -1012,3 +1012,19 @@ workflow or store edits. Revert the pilot commit to remove it.
 - ECB 2026 ZIP member names inspected in memory: January through
   October workbooks. Check actual columns and IE/LU completeness next.
   Test more reports before automating or treating as comparable history.
+
+### Public-file backtest, 2026-12-23
+
+- Authorized commits fd83278 and f737395 pushed, GitHub main verified
+  at f73739574ec0ccf34db44f3673d2de7767bc7975. Follow-up based on that SHA.
+- [Detailed evidence](docs/global/backtest.md). Irish reader expanded
+  from two to six reports. Leave detached provider pages unjoined and
+  preserve raw date errors. Added local ECB workbook audit and synthetic
+  cases. Ten 2026 workbooks assessed for both countries.
+- October IE name comparison: 132/138 unique ETF-coded matches, 114
+  with matching manager names. Not verified identity joins.
+- Self-review: 157 tests passed, compile clean. Negative ECB type also
+  contains ETF, so use exact positive labels. No real extracts, runtime
+  dependency, US workflow or dashboard changes. Revert this follow-up
+  commit alone for rollback. Local review only. Next: ID-level transition
+  tests before treating register changes as competitive signals.

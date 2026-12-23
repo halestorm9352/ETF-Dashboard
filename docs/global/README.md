@@ -6,9 +6,10 @@ not schedule jobs or commit to release dates.
 
 **Next action**
 
-Use public files without waiting for replies. The [Irish pilot](../../HANDOFF.md#increment-34)
-reads local monthly PDFs. Next, validate additional report layouts and
-publication dates and check a dated ECB workbook for IE/LU coverage.
+Use public files without waiting for replies. Review the [six Irish
+reports and ten ECB workbooks](backtest.md). Next, compare consecutive
+ECB snapshots by country and ID, especially July-August IE. Separate
+classification changes from additions. No automatic launch alerts.
 Keep the register and eRegister drafts unsent. No European publication.
 The [US release](../../HANDOFF.md#increment-31) is live. Check the next
 two distinct scheduled slots and a quiet day separately from manual recovery.
@@ -55,7 +56,7 @@ with a reason. Never infer completion from the calendar.
 | 32 | Jan 4-8, 2027 | Released Dec 22 | [Ireland and Luxembourg audit](feasibility.md). Access inquiries prepared; source rights remain open. |
 | 33 | Jan 11-15 | Released Dec 22 | Eight synthetic cases and fixed-date US snapshot, workbook and brief parity. |
 | 34 | Jan 18-29 | Approved locally Dec 23 for monthly reports only | Local CBI UCITS sub-fund report reader. April and May replayed. Full register and class coverage unresolved. |
-| 35 | Feb 1-12 | Depends on 34 and two comparable observations | Detect Irish additions and changes. Prove a baseline, rename, missing extract and repeated input create no false launches. Quantify usable lead time. |
+| 35 | Feb 1-12 | In review, source backtest complete | Detect Irish additions and changes. Prove a baseline, rename, missing extract and repeated input create no false launches. Quantify usable lead time. |
 | 36 | Feb 15-26 | Conditional on 33 and CSSF access | Map Luxembourg fund, compartment and class identifiers. Validate mixed classes and foreign marketing duplicates. Record unavailable fields explicitly. |
 | 37 | Mar 1-12 | Depends on validated sources and channel permissions | Add domicile and legal-entity filters to the existing search and workbook. Verify counts by source, correct local statuses and unchanged US results. |
 | 38 | Mar 15-19 | Depends on 37 and role evidence | Show verified provider relationships by role and date. Reconcile totals to legal entities without cross-listing duplicates. |

@@ -10,6 +10,25 @@ END = (2, "AIF Unit Trust Sub Funds Approved in May 2026", "", "", "", "", True)
 
 
 class IrishReportTests(unittest.TestCase):
+    def test_detached_provider_pages_and_missing_date(self):
+        child = (2, "Example Fund", "", "", "", "", True)
+        row, = approval_rows([START, PARENT, child, END], separate_depositaries=True)
+        self.assertIsNone(row["depositary"])
+        self.assertIsNone(row["approved"])
+        self.assertTrue(row["date_conflict"])
+        with self.assertRaises(ValueError):
+            approval_rows([START, PARENT, child, END])
+
+    def test_parent_typo_and_na_on_bold_child(self):
+        parent = (1, "Example ICAV", "12 Janaury 1999", "", "Manager", "Bank", False)
+        child = (*CHILD[:3], "N/A", *CHILD[4:])
+        row, = approval_rows([START, parent, child, END])
+        self.assertTrue(row["date_conflict"])
+        self.assertEqual(row["authorisation_text"], "12 Janaury 1999")
+        self.assertIsNone(row["authorised"])
+        self.assertEqual(row["manager"], "Manager")
+        self.assertEqual(row["approved"], "2026-05-04")
+
     def test_section_and_page_continuation(self):
         rows = approval_rows([CHILD, START, PARENT, CHILD,
                               (2, "Second Fund", *CHILD[2:]), END, CHILD])

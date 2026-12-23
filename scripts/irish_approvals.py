@@ -11,10 +11,13 @@ from pathlib import Path
 
 
 def _date(text):
-    return datetime.strptime(text, "%d %B %Y").date()
+    try:
+        return datetime.strptime(text, "%d %B %Y").date()
+    except ValueError:
+        return None
 
 
-def approval_rows(lines):
+def approval_rows(lines, *, separate_depositaries=False):
     """Parse the five-column monthly report, rejecting unsupported layouts."""
     period = parent = None
     rows = []
@@ -31,27 +34,28 @@ def approval_rows(lines):
             continue  # Provider addresses
         if name == "Fund" and date_text == "Date of Authorisation":
             continue
-        if not name or not date_text:
+        if not name or (not date_text and not (bold and separate_depositaries)):
             raise ValueError(f"Unpaired name/date on page {page}")
+        if separate_depositaries:
+            depositary = None  # Detached pages cannot be joined by row order.
         if not bold:
-            if aifm not in ("", "N/A") or not (manager or depositary):
+            if aifm not in ("", "N/A") or not (manager or depositary or separate_depositaries):
                 raise ValueError(f"Unexpected UCITS provider layout on page {page}")
-            parent = name, _date(date_text), manager or None, depositary or None, page
+            parent = name, date_text, manager or None, depositary or None, page
             continue
-        if aifm or parent is None:
+        if aifm not in ("", "N/A") or parent is None:
             raise ValueError(f"Unresolved sub-fund on page {page}")
-        try:
-            day = _date(date_text)
-        except ValueError:
-            day = None  # Keep source typos visible; never infer an approval date.
-        umbrella, authorised, company, bank, parent_page = parent
+        day = _date(date_text)
+        umbrella, original, company, bank, parent_page = parent
+        authorised = _date(original)
         rows.append(dict(
-            umbrella=umbrella, authorised=authorised.isoformat(), fund=name,
+            umbrella=umbrella, authorised=authorised.isoformat() if authorised else None,
+            authorisation_text=original, fund=name,
             approved=day.isoformat() if day else None, approval_text=date_text,
             manager=company, depositary=bank,
             parent_page=parent_page, page=page,
             etf_in_name=bool(re.search(r"\bETF\b", name, re.I)),
-            date_conflict=(day is None or authorised > day or
+            date_conflict=(day is None or authorised is None or authorised > day or
                            (day.year, day.month) != (period.year, period.month)),
         ))
     else:
@@ -83,11 +87,16 @@ def read_report(stream):
     with pdfplumber.open(stream) as pdf:
         lines = _lines(pdf)
         header = next(lines, None)
-        if not header or header[1:6] != (
+        if not header or header[1:5] != (
             "Fund", "Date of Authorisation", "Alternative Investment Fund Manager",
-            "Management Company", "Depositary",
-        ):
+            "Management Company",
+        ) or header[5] not in ("Depositary", ""):
             raise ValueError("Unsupported CBI report header")
+        if not header[5]:
+            remaining = list(lines)
+            if not any(row[1] == "Depositary" and row[0] > 1 for row in remaining):
+                raise ValueError("Missing detached depositary section")
+            return approval_rows(remaining, separate_depositaries=True)
         return approval_rows(lines)
 
 
