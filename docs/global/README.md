@@ -8,8 +8,9 @@ not schedule jobs or commit to release dates.
 
 Use public files without waiting for replies. Review the [six Irish
 reports and ten ECB workbooks](backtest.md) and [monthly changes](monthly-changes.md).
-Next, investigate March manager-ID changes and the August classification
-shift in IE before interpreting provider gains. No automatic launch alerts.
+See [provider audit](provider-audit.md) for March UBS succession and
+Irish depositary concentration. Next, verify remaining February links
+and August classification changes before interpreting gains. No automatic launch alerts.
 Keep the register and eRegister drafts unsent. No European publication.
 The [US release](../../HANDOFF.md#increment-31) is live. Check the next
 two distinct scheduled slots and a quiet day separately from manual recovery.

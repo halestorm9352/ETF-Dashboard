@@ -6,7 +6,7 @@ Last updated: 2026-12-23
 
 The [global roadmap](docs/global/README.md) is the current work queue.
 31 is live. See the [recovery record](#increment-31) for pending checks.
-Public-file backtest published. See [monthly changes](docs/global/monthly-changes.md)
+Monthly changes published. See [provider audit](docs/global/provider-audit.md)
 for local work. No regulator contact or EU dataset publication authorized.
 
 Use the [source map](docs/global/source-map.md) for definitions and the
@@ -1041,3 +1041,15 @@ period conflicts. No extracts, deployment changes or dependency changes.
 Next: verify March IE manager changes, one LEI conflict and August type
 changes. No claims of confirmed launches, wins or observed lead times.
 Rollback: revert the comparison commit only.
+
+### Provider audit, 2026-12-23
+
+Previous monthly work pushed with authorization. GitHub main verified
+at bdd2e69ed0667f1bef310512aef31bd415162236. New offline work only.
+Six Irish PDFs and ten ECB months. Separate direct 108 and extended
+138 cases: February changes the leader. All 43 manager changes align
+with proposed UBS merger; 79/82 October IDs already ETF-coded in January.
+166 tests passed. Synthetic review includes ambiguity, missing managers
+and constant totals with changed membership. No app or store changes.
+Verify provider appointments independently before claims of wins.
+Rollback by reverting the isolated provider audit commit.
