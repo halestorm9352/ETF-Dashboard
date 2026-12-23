@@ -42,18 +42,16 @@ def _compare(approvals, names):
     return result
 
 
-def summarize(rows, approvals=None):
+def domestic_rows(rows):
     rows = iter(rows)
     header = next(rows, ())
     if not FIELDS.issubset(header) or any(header.count(k) != 1 for k in FIELDS):
         raise ValueError("Missing or duplicate ECB header")
-    counts = {country: Counter() for country in ("IE", "LU")}
-    names = defaultdict(list)
     seen = set()
     for values in rows:
         row = dict(zip(header, values, strict=True))
         country = row["Country of Residence"]
-        if country not in counts:
+        if country not in ("IE", "LU"):
             continue
         key = country, row["ID"]
         if not key[1] or key in seen:
@@ -62,6 +60,17 @@ def summarize(rows, approvals=None):
         kind = row["Type of investment fund"]
         if kind not in TYPES:
             raise ValueError("Unexpected ECB fund type")
+        yield row
+    if len({country for country, _ in seen}) != 2:
+        raise ValueError("Expected both Irish and Luxembourg records")
+
+
+def summarize(rows, approvals=None):
+    counts = {country: Counter() for country in ("IE", "LU")}
+    names = defaultdict(list)
+    for row in domestic_rows(rows):
+        country = row["Country of Residence"]
+        kind = row["Type of investment fund"]
         if approvals is not None and country == "IE" and row["Name"]:
             names[_key(row["Name"])].append((kind, row["Management company name"]))
         c = counts[country]
@@ -77,8 +86,6 @@ def summarize(rows, approvals=None):
         for field in ("LEI", "Management company name", "Management company ID",
                       "Management company LEI", "Net Asset Value size class"):
             c[field] += bool(row[field])
-    if not all(counts.values()):
-        raise ValueError("Expected both Irish and Luxembourg records")
     if approvals is not None:
         counts["irish_name_overlap"] = _compare(approvals, names)
     return counts

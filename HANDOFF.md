@@ -6,8 +6,8 @@ Last updated: 2026-12-23
 
 The [global roadmap](docs/global/README.md) is the current work queue.
 31 is live. See the [recovery record](#increment-31) for pending checks.
-34 is published. See the [public-file backtest](docs/global/backtest.md)
-for additional local work. No regulator contact or EU data publication authorized.
+Public-file backtest published. See [monthly changes](docs/global/monthly-changes.md)
+for local work. No regulator contact or EU dataset publication authorized.
 
 Use the [source map](docs/global/source-map.md) for definitions and the
 [delivery guide](docs/global/delivery.md) for verification and release.
@@ -1028,3 +1028,16 @@ workflow or store edits. Revert the pilot commit to remove it.
   dependency, US workflow or dashboard changes. Revert this follow-up
   commit alone for rollback. Local review only. Next: ID-level transition
   tests before treating register changes as competitive signals.
+
+### ECB monthly comparisons, 2026-12-23
+
+Justin authorized publication of the prior backtest. GitHub main
+verified at 1ead44077b68fd9eec159d44a2d61d546535bb59. New work local only.
+Compared ten monthly workbooks and reconciled all 18 country transitions
+to previous totals. [Results and methodology](docs/global/monthly-changes.md).
+Shared domestic row validation, new offline comparison and synthetic tests.
+163 tests passed. Self-review caught May's generic sheet name. Reject
+period conflicts. No extracts, deployment changes or dependency changes.
+Next: verify March IE manager changes, one LEI conflict and August type
+changes. No claims of confirmed launches, wins or observed lead times.
+Rollback: revert the comparison commit only.
