@@ -1,14 +1,13 @@
 # ETF Dashboard Handoff
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 ## Resume Here
 
 The [global roadmap](docs/global/README.md) is the current work queue.
 31 is live. See the [recovery record](#increment-31) for pending checks.
-32 and 33 are published. See [33 results](#increment-33) and confirm access
-before 34. Justin approved draft access requests for both regulators.
-No regulator contact or EU data publication authorized.
+32 and 33 are published. [34](#increment-34) uses public monthly reports
+without relying on outreach. No regulator contact or EU data publication authorized.
 
 Use the [source map](docs/global/source-map.md) for definitions and the
 [delivery guide](docs/global/delivery.md) for verification and release.
@@ -974,3 +973,42 @@ continuation. See [working assumptions](docs/global/README.md#decision-register)
   validates the actual reader. Record source grants privately if obtained.
 - Increment 34 remains blocked on evidence of permissible access and
   a representative source sample. Scheduled US verification remains open.
+
+## Increment 34
+
+2026-12-23. Justin requested progress using available sources. The
+access-preparation commit was replayed as `fd83278` over bot `9982eb6`.
+No emails sent. No public release, US code, production dependencies,
+workflow or store edits. Revert the pilot commit to remove it.
+
+- Review: use the CBI main site's monthly reports under the
+  [published reuse policy](https://www.centralbank.ie/fns/re-use-of-public-sector-information)
+  and linked licence for local research. Do not extrapolate to the
+  interactive register. Source: Central Bank of Ireland. Contains Irish
+  Public Sector Information licensed under a Creative Commons Attribution
+  4.0 International (CC BY 4.0) licence. [Licence](https://creativecommons.org/licenses/by/4.0/).
+  Counts below are our extraction and analysis, not official totals.
+- Build: [offline reader](scripts/irish_approvals.py), synthetic tests
+  and docs. In a separate local environment install `pdfplumber==0.11.9`.
+  Run `python scripts/irish_approvals.py PATH_TO_PDF` for counts or add
+  `--details` for private review. Keep inputs and outputs outside Git.
+  Recognises the UCITS sub-funds approved section only. Excludes the
+  separate new-scheme section, AIFs and provider address lines. Uses
+  typography for parent boundaries even when AIFM is blank.
+- [April](https://www.centralbank.ie/docs/default-source/regulation/industry-market-sectors/funds/statistics/monthly-list-authorised-funds-april-2026.pdf):
+  63 approvals, 27 distinct umbrella names, 33 ETF name matches.
+  One invalid month retained as raw text with null date. One missing
+  parent-line depositary left unresolved.
+- [May](https://www.centralbank.ie/docs/default-source/regulation/industry-market-sectors/funds/statistics/monthly-list-authorised-funds-may-2026.pdf):
+  42 approvals, 28 umbrella names, 19 ETF name matches. One umbrella
+  date later than approval flagged. Reconciled the HANetf II ICAV
+  sample to May 1, HANetf Management and U.S. Bank Europe as depositary.
+  Checked page two continuation and blank AIFM examples.
+- Self-review: 152 tests pass, pip check clean. Fail closed on missing
+  section boundaries or orphan rows. These are monthly flows, not
+  complete snapshots or listing confirmations. Provider names are
+  first-line evidence only. No stable IDs, mixed-class completeness or
+  observed lead times established. No real extracts committed.
+- ECB 2026 ZIP member names inspected in memory: January through
+  October workbooks. Check actual columns and IE/LU completeness next.
+  Test more reports before automating or treating as comparable history.

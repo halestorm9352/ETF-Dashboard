@@ -6,11 +6,10 @@ not schedule jobs or commit to release dates.
 
 **Next action**
 
-32 and 33 published at `bed42d8` on Dec 22. Justin approved preparing
-[CBI and CSSF inquiries](feasibility.md#cbi-request-for-review-only).
-Review the unsent drafts and the ECB reference-list alternative in the
-audit. Confirm Irish access and channel permissions before 34. No
-outreach or European ingestion yet.
+Use public files without waiting for replies. The [Irish pilot](../../HANDOFF.md#increment-34)
+reads local monthly PDFs. Next, validate additional report layouts and
+publication dates and check a dated ECB workbook for IE/LU coverage.
+Keep the register and eRegister drafts unsent. No European publication.
 The [US release](../../HANDOFF.md#increment-31) is live. Check the next
 two distinct scheduled slots and a quiet day separately from manual recovery.
 
@@ -55,7 +54,7 @@ with a reason. Never infer completion from the calendar.
 | 31 | Dec 23-30, 2026 | Released Dec 22, scheduled verification open | Manual recovery and live search verified. Check scheduled ingest at 07:00 and 16:00 Eastern and quiet-day behavior. |
 | 32 | Jan 4-8, 2027 | Released Dec 22 | [Ireland and Luxembourg audit](feasibility.md). Access inquiries prepared; source rights remain open. |
 | 33 | Jan 11-15 | Released Dec 22 | Eight synthetic cases and fixed-date US snapshot, workbook and brief parity. |
-| 34 | Jan 18-29 | Blocked on Irish access | Build an isolated CBI reader. Reconcile a permitted historical sample against umbrella, sub-fund, approval, management company and depositary evidence. |
+| 34 | Jan 18-29 | Approved locally Dec 23 for monthly reports only | Local CBI UCITS sub-fund report reader. April and May replayed. Full register and class coverage unresolved. |
 | 35 | Feb 1-12 | Depends on 34 and two comparable observations | Detect Irish additions and changes. Prove a baseline, rename, missing extract and repeated input create no false launches. Quantify usable lead time. |
 | 36 | Feb 15-26 | Conditional on 33 and CSSF access | Map Luxembourg fund, compartment and class identifiers. Validate mixed classes and foreign marketing duplicates. Record unavailable fields explicitly. |
 | 37 | Mar 1-12 | Depends on validated sources and channel permissions | Add domicile and legal-entity filters to the existing search and workbook. Verify counts by source, correct local statuses and unchanged US results. |
