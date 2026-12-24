@@ -1,16 +1,16 @@
 {
-  "as_of": "2026-12-23",
-  "total": 214,
-  "upcoming": 214,
+  "as_of": "2026-12-24",
+  "total": 219,
+  "upcoming": 219,
   "initial_review": 0,
   "top_filers": [
     {
       "name": "ETF OPPORTUNITIES TRUST",
-      "count": 62
+      "count": 63
     },
     {
       "name": "DIREXION SHARES ETF TRUST",
-      "count": 30
+      "count": 34
     },
     {
       "name": "INVESTMENT MANAGERS SERIES TRUST II",
@@ -39,12 +39,12 @@
   ],
   "top_themes": [
     {
-      "name": "Leveraged / Inverse",
-      "count": 76
+      "name": "Other",
+      "count": 78
     },
     {
-      "name": "Other",
-      "count": 73
+      "name": "Leveraged / Inverse",
+      "count": 76
     },
     {
       "name": "Thematic Equity",
