@@ -7,12 +7,40 @@ from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font
 
-from provider_panel import summarize
-from scripts.irish_approvals import read_workbook
+from provider_panel import momentum, summarize
+from scripts.irish_approvals import approval_rows, read_workbook
 from scripts.irish_providers import aggregate, build
 
 
 class IrishProvidersTests(unittest.TestCase):
+    def test_delayed_provider_block(self):
+        lines = [
+            (1, "UCITS Sub Funds Approved in August 2025", "", "", "", "", True),
+            (1, "Vanguard Funds plc", "03 May 2012", "", "", "", False),
+            (1, "One ETF", "28 August 2025", "N/A", "Manager", "Bank", True),
+            (1, "Two ETF", "28 August 2025", "", "Street", "Street", True),
+            (1, "Other", "03 May 2012", "", "", "", False),
+            (1, "Three ETF", "28 August 2025", "", "Street", "Street", True),
+            (1, "AIF Sub Funds Approved in August 2025", "", "", "", "", True),
+        ]
+        self.assertEqual(aggregate(approval_rows(lines, spreadsheet=True)),
+                         [["", "", 1], ["Manager", "Bank", 2]])
+
+    def test_share_bounds_and_exits(self):
+        old = [["M", "A", 5], ["M", "B", 5]]
+        new = [["M", "B", 4], ["M", "C", 5], ["M", "", 1]]
+        changes = momentum(old, new)
+        self.assertEqual([r["Direction"] for r in changes], ["Gain", "Uncertain", "Decline"])
+        self.assertEqual(changes[-1]["Change (pp)"], -50)
+        self.assertEqual(changes[0]["Top manager (selected)"], "M (5)")
+        self.assertEqual(changes[-1]["Top manager (selected)"], "-")
+        tied = momentum(old, [["M", "A", 1], ["L", "A", 1]])
+        self.assertEqual(tied[0]["Top manager (selected)"], "L, M (1 each)")
+        self.assertEqual(momentum(old, old)[0]["Direction"], "Flat")
+        self.assertEqual(momentum(new, old)[1]["Direction"], "Uncertain")
+        self.assertEqual(momentum(old, [["M", "", 1]]), [])
+        self.assertEqual(momentum(old, new, "Other"), [])
+
     def test_parent_missing_date_and_blank_provider_block(self):
         book = Workbook()
         sheet = book.active
@@ -51,8 +79,11 @@ class IrishProvidersTests(unittest.TestCase):
         data = json.loads((Path(__file__).resolve().parents[1] / "data/irish_providers.json").read_text("utf-8"))
         self.assertEqual(len(data), 18)
         pairs = [row for month in sorted(data) for row in data[month]]
-        self.assertEqual(summarize(pairs)[:2], (411, 378))
-        self.assertEqual(summarize(pairs, "Vanguard Group (Ireland) Limited")[:2], (11, 11))
+        self.assertEqual(summarize(pairs)[:2], (411, 381))
+        self.assertEqual(summarize(pairs, "Vanguard Group (Ireland) Limited")[:2], (14, 14))
+        self.assertNotIn("Hanetf Management Limited", {m for m, _, _ in pairs})
+        for rows in data.values():
+            self.assertEqual(len(rows), len({(m, b) for m, b, n in rows}))
         recent = [row for month in data if month.startswith("2026") for row in data[month]]
         self.assertEqual(summarize(recent)[:2], (138, 108))
         self.assertEqual([r["Approvals"] for r in summarize(recent)[2][:2]], [28, 27])

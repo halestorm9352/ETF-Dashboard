@@ -97,11 +97,13 @@ UCITS sub-fund approval. No February candidates in the public ranking.
 | Reports | ETF name matches | Direct | State Street | BNY Mellon |
 | --- | ---: | ---: | ---: | ---: |
 | Jan-Jun 2025 | 110 | 110 | 37 | 32 |
-| Jul-Dec 2025 | 163 | 160 | 48 | 44 |
+| Jul-Dec 2025 | 163 | 163 | 48 | 44 |
 | Jan-Jun 2026 | 138 | 108 | 28 | 27 |
 
 Shares divide by direct matches within the selection. August 2025
-has three missing links. October's shifted Vanguard dates remain
+rows 308-311 place Vanguard's provider block one row late. The first
+child's N/A marker and named companies resolve all three approvals.
+October's shifted Vanguard dates remain
 unresolved; its report month and named providers are usable. The
 February 2026 gap can reverse the ranking. Do not infer mandate wins.
 The matrix counts approvals per reported manager and depositary, not
@@ -114,6 +116,17 @@ To reproduce, pass the 18 original files from the CBI funds page to
 report month, with [management company, depositary, count] tuples.
 Empty labels mean unavailable. No automatic refresh.
 
+### Half-year comparison
+
+Compare matched shares in percentage points. Test each provider's direction
+separately against all approvals: the lower share is observed count / total,
+the upper share is (observed count + unknown) / total. Only non-overlapping
+ranges establish a gain or decline. This bounds missing links, not selection
+bias, renamings or classification errors. No comparison without two samples.
+In H1 2026 vs H2 2025, U.S. Bank Europe went from 2 to 10 (all HANetf
+Management), HSBC Continental Europe from 8 to 12 (Amundi Ireland 5 to
+11, Waystone 3 to 1). Neither implies ten or twelve separate contracts.
+
 ## Administrator and transfer agent evidence
 
 - [iShares II plc interim report, April 2026, directory](https://www.blackrock.com/gls-download/literature/interim-report/ishares-ii-plc-2026-en-gb-interim-report.pdf#page=3):
@@ -122,6 +135,11 @@ Empty labels mean unavailable. No automatic refresh.
 - [HANetf ICAV prospectus, May 2024, pp. 22-23](https://hanetf.com/wp-content/assets/Prospectus%20-%20HANetf%20ICAV.pdf#page=23):
   J.P. Morgan Administration Services (Ireland) Limited covers administration,
   registration and transfer agency. The depositary is a separate legal entity.
+
+- [Amundi March 2026 report, organisation table](https://www.amundietf.com/pdfDocuments/periodic-report/LU2195226068/ENG/LUX/20260331#page=7):
+  Societe Generale Luxembourg is named in a single combined role covering
+  depositary, administration, registrar, transfer and payment services.
+  A multi-role heading is not multiple independent awards.
 
 Feasibility only. Extract directory labels and explicit appointment prose
 separately. Require exact umbrella, role, document date, page and legal

@@ -20,6 +20,7 @@ def _date(text):
 def approval_rows(lines, *, separate_depositaries=False, spreadsheet=False):
     """Parse the five-column monthly report, rejecting unsupported layouts."""
     period = parent = None
+    first_child = False
     rows = []
     for page, name, date_text, aifm, manager, depositary, bold in lines:
         if name.startswith("UCITS Sub Funds Approved in "):
@@ -50,11 +51,20 @@ def approval_rows(lines, *, separate_depositaries=False, spreadsheet=False):
             if aifm.upper() not in ("", "N/A") or not (manager or depositary or separate_depositaries or spreadsheet):
                 raise ValueError(f"Unexpected UCITS provider layout on page {page}")
             parent = name, date_text, manager or None, depositary or None, page
+            first_child = True
             continue
         if aifm.upper() not in ("", "N/A") or parent is None:
             raise ValueError(f"Unresolved sub-fund on page {page}")
         day = _date(date_text)
         umbrella, original, company, bank, parent_page = parent
+        # August 2025, rows 308-311: the entire provider block starts
+        # one row late. Only the first child's N/A marker identifies it.
+        if (spreadsheet and first_child and period == datetime(2025, 8, 1)
+                and umbrella == "Vanguard Funds plc" and not company and not bank
+                and aifm.upper() == "N/A" and manager and depositary):
+            company, bank = manager, depositary
+            parent = umbrella, original, company, bank, parent_page
+        first_child = False
         authorised = _date(original)
         rows.append(dict(
             umbrella=umbrella, authorised=authorised.isoformat() if authorised else None,

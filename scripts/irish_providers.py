@@ -12,6 +12,7 @@ from .irish_approvals import read_report
 
 # Reviewed report spelling variants only. Do not merge corporate families.
 ALIASES = {
+    "Hanetf Management Limited": "HANetf Management Limited",
     "SEI Investments \u2013 Depositary and Custodial Services (Ireland) Limited":
         "SEI Investments - Depositary and Custodial Services (Ireland) Limited",
     "JP Morgan SE Dublin Branch": "J.P. Morgan SE, Dublin Branch",

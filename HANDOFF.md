@@ -1067,3 +1067,19 @@ Justin authorized tested releases during this sprint. Verify deployed
 tabs and US downloads. Rollback: revert the Irish view commit.
 Next: resolve missing links, review role evidence and verify Luxembourg
 reuse and coverage separately before any publication.
+
+### Irish share movement, 2026-12-28
+
+Verified release 17fc279 on GitHub and live: US search, brief and
+download panel present, Ireland tab switched from 138/108 to 411/378.
+On that base, re-read all 18 reports. August 2025 Vanguard block
+adds three BBH matches; October SEI rows consolidated with no count
+change. Checked every other monthly pair unchanged before normalizing
+the Hanetf/HANetf case variant in the manager selector. AppTest 411/381,
+Vanguard 14/14. February's 30 remain excluded. Share movement shows
+matched percentage-point changes, uncertainty and leading manager per
+bank. 172 tests passed. No US or workflow edits. See the provider
+audit for separate Luxembourg role evidence; no ECB or register
+publication. Sprint release authorized; check deployed comparison.
+Rollback by reverting the share movement commit. Next: verify February
+independently and extend dated issuer role samples.
