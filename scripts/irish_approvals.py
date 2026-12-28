@@ -1,4 +1,4 @@
-"""Local CBI monthly PDF pilot. Install pdfplumber==0.11.9 separately.
+"""Local CBI monthly PDF and XLSX reader. Install pdfplumber==0.11.9 separately.
 
 Reads the UCITS sub-fund section only. No network, database or app writes.
 """
@@ -17,7 +17,7 @@ def _date(text):
         return None
 
 
-def approval_rows(lines, *, separate_depositaries=False):
+def approval_rows(lines, *, separate_depositaries=False, spreadsheet=False):
     """Parse the five-column monthly report, rejecting unsupported layouts."""
     period = parent = None
     rows = []
@@ -34,16 +34,24 @@ def approval_rows(lines, *, separate_depositaries=False):
             continue  # Provider addresses
         if name == "Fund" and date_text == "Date of Authorisation":
             continue
-        if not name or (not date_text and not (bold and separate_depositaries)):
+        # October 2025: shifted dates below Vanguard. Keep the conflict on
+        # the named child; the detached date cannot establish another fund.
+        if (spreadsheet and not name and bold and date_text == "30 October 2025"
+                and rows and rows[-1]["fund"] == "Vanguard EUR Cash UCITS ETF"
+                and rows[-1]["date_conflict"]):
+            continue
+        missing_parent_date = spreadsheet and not bold and manager and depositary
+        if not name or (not date_text and not (bold and separate_depositaries) and not missing_parent_date):
             raise ValueError(f"Unpaired name/date on page {page}")
         if separate_depositaries:
             depositary = None  # Detached pages cannot be joined by row order.
         if not bold:
-            if aifm not in ("", "N/A") or not (manager or depositary or separate_depositaries):
+            # A blank provider block must reset the parent, not inherit the preceding bank.
+            if aifm.upper() not in ("", "N/A") or not (manager or depositary or separate_depositaries or spreadsheet):
                 raise ValueError(f"Unexpected UCITS provider layout on page {page}")
             parent = name, date_text, manager or None, depositary or None, page
             continue
-        if aifm not in ("", "N/A") or parent is None:
+        if aifm.upper() not in ("", "N/A") or parent is None:
             raise ValueError(f"Unresolved sub-fund on page {page}")
         day = _date(date_text)
         umbrella, original, company, bank, parent_page = parent
@@ -81,11 +89,30 @@ def _lines(pdf):
             yield number, *(" ".join(cell) for cell in cells), bold
 
 
+def read_workbook(stream):
+    """Read the first five columns of the CBI's 2025 monthly spreadsheets."""
+    from openpyxl import load_workbook
+
+    def lines(sheet):
+        for cells in sheet.iter_rows(max_col=5):
+            fields = [c.value.strftime("%d %B %Y") if isinstance(c.value, datetime)
+                      else str(c.value or "").strip() for c in cells]
+            yield 1, *fields, cells[0].font.bold
+
+    book = load_workbook(stream, data_only=True)
+    try:
+        return approval_rows(lines(book.active), spreadsheet=True)
+    finally:
+        book.close()
+
+
 def read_report(stream):
+    if isinstance(stream, (str, Path)) and Path(stream).suffix.lower() == ".xlsx":
+        return read_workbook(stream)
     import pdfplumber
 
     with pdfplumber.open(stream) as pdf:
-        lines = _lines(pdf)
+        lines = (row for row in _lines(pdf) if row[1] != "Central Bank of Ireland - PUBLIC")
         header = next(lines, None)
         if not header or header[1:5] != (
             "Fund", "Date of Authorisation", "Alternative Investment Fund Manager",

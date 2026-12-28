@@ -54,6 +54,7 @@ from app_data import (
     resolve_series_registration_status,
 )
 from data_export import export_events_csv, export_snapshot_csv, read_store_bytes
+from provider_panel import render_ireland
 from theme_classifier import THEME_ORDER, classify_primary_theme, summarize_themes
 from readiness import (
     DEFAULT_VISIBLE_STATUSES,
@@ -407,10 +408,14 @@ def _submit_filing_search():
 st.markdown(
     """
     <div class="etf-brand">ETF Dash</div>
-    <div class="etf-tagline">A live snapshot of ETF registration activity from SEC filings.</div>
+    <div class="etf-tagline">US registration filings and Irish ETF provider activity.</div>
     """,
     unsafe_allow_html=True,
 )
+
+us, ireland = st.tabs(["US Filings", "Ireland | Depositaries"])
+with ireland:
+    st.fragment(render_ireland)(PROJECT_ROOT / "data" / "irish_providers.json")
 
 coverage_warning = (
     app_data.store_freshness_warning(STORE_PATH)
@@ -418,11 +423,11 @@ coverage_warning = (
     else "Stored coverage could not be verified during deployment."
 )
 if coverage_warning:
-    st.warning(coverage_warning)
+    us.warning(coverage_warning)
 
 brief_data = load_launch_brief(BRIEF_PATH)
 if brief_data is not None:
-    with st.expander("Launch Pipeline Brief", expanded=False):
+    with us.expander("Launch Pipeline Brief", expanded=False):
         _brief_markdown(
             f"As of {brief_data.get('as_of', 'unknown')} - "
             f"{brief_data.get('total', 0)} funds in the forward pipeline "
@@ -496,7 +501,7 @@ downloads = [
     ),
 ]
 if any(data is not None for _, data, _, _, _ in downloads):
-    with st.expander("Data & Downloads", expanded=False):
+    with us.expander("Data & Downloads", expanded=False):
         download_columns = st.columns(2)
         for index, (label, data, file_name, mime, key) in enumerate(downloads):
             if data is None:
@@ -515,7 +520,7 @@ if any(data is not None for _, data, _, _, _ in downloads):
             "for field definitions and the data model."
         )
 
-with st.container():
+with us.container():
     center_col = st.container()
 
     with center_col:

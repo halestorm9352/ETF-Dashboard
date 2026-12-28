@@ -87,3 +87,43 @@ python -m scripts.provider_audit --workbooks $workbooks
 
 The arguments are arrays of file paths. Do not mix report revisions.
 No source rows are stored. Reported labels are not group-level IDs.
+
+## Extended Irish sample
+
+The same source and attribution above apply to [the aggregates](../../data/irish_providers.json).
+Report months, not verified approval dates. One count per ETF-named
+UCITS sub-fund approval. No February candidates in the public ranking.
+
+| Reports | ETF name matches | Direct | State Street | BNY Mellon |
+| --- | ---: | ---: | ---: | ---: |
+| Jan-Jun 2025 | 110 | 110 | 37 | 32 |
+| Jul-Dec 2025 | 163 | 160 | 48 | 44 |
+| Jan-Jun 2026 | 138 | 108 | 28 | 27 |
+
+Shares divide by direct matches within the selection. August 2025
+has three missing links. October's shifted Vanguard dates remain
+unresolved; its report month and named providers are usable. The
+February 2026 gap can reverse the ranking. Do not infer mandate wins.
+The matrix counts approvals per reported manager and depositary, not
+unique contracts. Reviewed spelling corrections are in
+[the generator](../../scripts/irish_providers.py); group ownership is not inferred.
+
+To reproduce, pass the 18 original files from the CBI funds page to
+`python -m scripts.irish_providers` (January-May 2025 PDFs, June-December
+2025 spreadsheets and January-June 2026 PDFs). Output is JSON keyed by
+report month, with [management company, depositary, count] tuples.
+Empty labels mean unavailable. No automatic refresh.
+
+## Administrator and transfer agent evidence
+
+- [iShares II plc interim report, April 2026, directory](https://www.blackrock.com/gls-download/literature/interim-report/ishares-ii-plc-2026-en-gb-interim-report.pdf#page=3):
+  BNY Mellon Fund Services (Ireland) DAC administers; State Street Fund
+  Services (Ireland) Limited is registrar and transfer agent.
+- [HANetf ICAV prospectus, May 2024, pp. 22-23](https://hanetf.com/wp-content/assets/Prospectus%20-%20HANetf%20ICAV.pdf#page=23):
+  J.P. Morgan Administration Services (Ireland) Limited covers administration,
+  registration and transfer agency. The depositary is a separate legal entity.
+
+Feasibility only. Extract directory labels and explicit appointment prose
+separately. Require exact umbrella, role, document date, page and legal
+entity. Do not propagate appointments across similarly named umbrellas,
+infer roles from depositaries or treat a dated example as current.

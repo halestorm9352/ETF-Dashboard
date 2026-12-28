@@ -1,13 +1,14 @@
 # ETF Dashboard Handoff
 
-Last updated: 2026-12-23
+Last updated: 2026-12-28
 
 ## Resume Here
 
 The [global roadmap](docs/global/README.md) is the current work queue.
 31 is live. See the [recovery record](#increment-31) for pending checks.
-Monthly changes published. See [provider audit](docs/global/provider-audit.md)
-for local work. No regulator contact or EU dataset publication authorized.
+See [Irish provider evidence](docs/global/provider-audit.md#extended-irish-sample).
+Sprint authorization covers permitted aggregates, not register extracts
+or outreach. Check GitHub and Streamlit for the release below.
 
 Use the [source map](docs/global/source-map.md) for definitions and the
 [delivery guide](docs/global/delivery.md) for verification and release.
@@ -1053,3 +1054,16 @@ with proposed UBS merger; 79/82 October IDs already ETF-coded in January.
 and constant totals with changed membership. No app or store changes.
 Verify provider appointments independently before claims of wins.
 Rollback by reverting the isolated provider audit commit.
+
+### Ireland provider view, 2026-12-28
+
+Base fc2d182 on sync-main. Public main-site CBI reports only. Extended
+six months to 18; 411 ETF-named approvals, 378 direct matches. Preserve
+33 gaps. No February imputation, no mandate or listing claims. US remains
+the default. Separate Irish tab with half-year and manager filters and
+relationship matrix. No workflow, dependency, version or store changes.
+170 tests passed. AppTest: 138/108 latest, 411/378 all, 11/11 Vanguard.
+Justin authorized tested releases during this sprint. Verify deployed
+tabs and US downloads. Rollback: revert the Irish view commit.
+Next: resolve missing links, review role evidence and verify Luxembourg
+reuse and coverage separately before any publication.

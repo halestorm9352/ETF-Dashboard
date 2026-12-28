@@ -1,0 +1,69 @@
+"""Dated aggregate observations from Irish UCITS sub-fund approval reports."""
+
+import json
+from collections import Counter
+
+
+def summarize(pairs, manager=None):
+    banks = Counter()
+    relationships = Counter()
+    total = 0
+    for company, bank, count in pairs:
+        if manager and company != manager:
+            continue
+        total += count
+        if bank:
+            banks[bank] += count
+            relationships[company, bank] += count
+    matched = banks.total()
+    ranking = [
+        {"Depositary": bank, "Approvals": n, "Matched share": 100 * n / matched}
+        for bank, n in sorted(banks.items(), key=lambda x: (-x[1], x[0]))
+    ]
+    return total, matched, ranking, relationships
+
+
+def render_ireland(path):
+    import streamlit as st
+    import pandas as pd
+
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        st.info("Irish provider data is unavailable.")
+        return
+
+    st.subheader("Irish depositary rankings")
+    st.caption("ETF-named UCITS sub-fund approvals, January 2025 to June 2026. "
+               "Historical sample, not live listings, AUM or confirmed mandate wins.")
+    periods = {"Jan-Jun 2026": ("2026-01", "2026-06"), "Jul-Dec 2025": ("2025-07", "2025-12"),
+               "Jan-Jun 2025": ("2025-01", "2025-06"), "All 18 months": ("2025-01", "2026-06")}
+    left, right = st.columns([1, 2])
+    start, end = periods[left.selectbox("Report period", list(periods))]
+    pairs = [row for month, rows in data.items() if start <= month <= end for row in rows]
+    managers = sorted({m for m, _, _ in pairs if m}, key=str.casefold)
+    manager = right.selectbox("Management company", managers, index=None, placeholder="All companies")
+    total, matched, ranking, relationships = summarize(pairs, manager)
+    a, b, c = st.columns(3)
+    a.metric("Approvals", total)
+    b.metric("Depositary matched", matched)
+    c.metric("Unmatched", total - matched)
+    if total > matched:
+        st.caption("Unmatched approvals are excluded from shares. February 2026 separates "
+                   "depositaries from fund rows; missing links could change the ranking.")
+    if ranking:
+        st.dataframe(ranking, hide_index=True, width="stretch", height="content", column_config={
+            "Depositary": st.column_config.TextColumn(width="large"),
+            "Matched share": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f%%"),
+        })
+        with st.expander("Management company by depositary"):
+            matrix = pd.Series(dict(relationships)).unstack(fill_value=0)
+            matrix.index.name = "Management company"
+            st.dataframe(matrix, width="stretch")
+    else:
+        st.info("No direct depositary matches for this selection.")
+    st.caption("Derived from [Central Bank of Ireland monthly reports]"
+               "(https://www.centralbank.ie/regulation/industry-market-sectors/funds). "
+               "Each approval is assigned to the depositary reported for its umbrella. "
+               "Contains Irish Public Sector Information licensed under a Creative Commons "
+               "Attribution 4.0 International (CC BY 4.0) [licence](https://creativecommons.org/licenses/by/4.0/).")
