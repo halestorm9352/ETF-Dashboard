@@ -1186,3 +1186,12 @@ Next: Sol research only, HANetf 36 pending. Prioritize the two other ODDO
 BHF funds and four BlueSphere supplements. Keep June chronology conflicts
 and February unmatched banks visible in review. Record fund, role, URL,
 page, date and position, not inferred winners. Astra reviews before release.
+
+### HANetf research A (local, awaiting independent review)
+
+On 7340718, 23 -> 32 of 67. October 2025 positions 37/38 ODDO BHF;
+June 2026 positions 9-11 KBC (interim report pp.3,5,6, not Emerging
+Markets); YieldMax Jan 2025/41, Oct/40 and Jan 2026/16 plus Defiance
+Mar 2026/33 name Tidal. See evidence URLs, PDF p.4 section 2 for
+supplements. Preserve Elavon separately. 18 monthly totals and 32
+references checked, 181 tests passed. No push. Next: remaining supplements.

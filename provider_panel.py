@@ -193,6 +193,8 @@ MANCOS = {"Carne": "Carne Global Fund Managers (Ireland) Limited",
           "HANetf": "HANetf Management Limited",
           "IQ-EQ": "IQEQ Fund Management (Ireland) Limited"}
 DEPOSITARIES = {"Northern Trust": "Northern Trust Fiduciary Services (Ireland) Limited",
+                "US Bank": "U.S. BANK EUROPE DESIGNATED ACTIVITY COMPANY",
+                "Elavon": "Elavon Financial Services Designated Activity Company trading as U.S. Bank Depositary Services Limited",
                 "HSBC": "HSBC Continental Europe",
                 "Citi": "Citi Depositary Services Ireland Designated Activity Company",
                 "BBH": "Brown Brothers Harriman Trustee Services (Ireland) Limited",
@@ -262,8 +264,9 @@ def render_firms(st, path, data, period, manco):
     st.markdown(f"**{verified} of {total} approvals linked to a named investment manager**")
     if manco in (None, "HANetf") and PERIODS[period][1] == "2026-06":
         st.caption("Pending: the [BlueSphere prospectus](https://hanetf.com/wp-content/assets/upload/Prospectus-ICAV-BLUESPHERE-all-all.pdf#page=11) "
-                   "names KBC Asset Management NV but allows fund-specific exceptions. "
-                   "The four June approvals are not attributed yet.")
+                   "allows fund-specific exceptions. The interim report identifies KBC for "
+                   "three funds, not Emerging Markets. Six HANetf II approvals also have "
+                   "conflicting parent dates and remain pending.")
     st.caption("Selected platforms only. The investment manager is a separate documented role, "
                "not necessarily the sponsor or the firm that chose the depositary. "
                "Evidence can postdate approval. The depositary comes from the monthly approval "

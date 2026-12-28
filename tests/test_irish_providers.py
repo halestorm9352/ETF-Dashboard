@@ -50,24 +50,26 @@ class IrishProvidersTests(unittest.TestCase):
         base = Path(__file__).resolve().parents[1] / "data"
         data = json.loads((base / "irish_providers.json").read_text("utf-8"))
         evidence = json.loads((base / "irish_manager_evidence.json").read_text("utf-8"))
-        for label, total, matched in [(None, 67, 23), ("Carne", 3, 1), ("Waystone", 18, 15),
+        for label, total, matched in [(None, 67, 32), ("Carne", 3, 1), ("Waystone", 18, 15),
                                       ("IQ-EQ", 1, 1), ("FundRock", 3, 2),
-                                      ("Allfunds", 4, 2), ("HANetf", 38, 2)]:
+                                      ("Allfunds", 4, 2), ("HANetf", 38, 11)]:
             n, rows, gaps = underlying_firms(data, evidence, "All 18 months", label)
             self.assertEqual(n, total)
             self.assertEqual(sum(r["Approvals"] for r in rows), matched)
             self.assertEqual(sum(r["Approvals"] for r in gaps), total - matched)
             if label == "HANetf":
                 self.assertEqual({r["Investment manager"] for r in rows},
-                                 {"Vident Advisory, LLC", "ODDO BHF Asset Management SAS"})
-                self.assertEqual(sum(r["Approvals"] for r in gaps if r["Month"] == "2026-06"), 10)
+                                 {"Vident Advisory, LLC", "ODDO BHF Asset Management SAS",
+                                  "KBC Asset Management NV", "Tidal Investments LLC"})
+                self.assertEqual(sum(r["Approvals"] for r in gaps if r["Month"] == "2026-06"), 7)
                 self.assertEqual(sum(r["Approvals"] for r in gaps if r["Depositary"] == "Unmatched"), 3)
             if label == "FundRock":
                 self.assertEqual([(r["Month"], r["Approvals"]) for r in gaps], [("2025-09", 1)])
             self.assertTrue(all(r["Evidence"].startswith("https://") for r in rows))
         _, rows, _ = underlying_firms(data, evidence, "Jan-Jun 2026")
         self.assertEqual({r["Investment manager"] for r in rows},
-                         {"Eurizon SLJ Capital Limited", "Muzinich & Co. Limited"})
+                         {"Eurizon SLJ Capital Limited", "Muzinich & Co. Limited",
+                          "KBC Asset Management NV", "Tidal Investments LLC"})
         evidence["reviewed"].append(evidence["reviewed"][0])
         with self.assertRaises(ValueError):
             underlying_firms(data, evidence, "All 18 months")

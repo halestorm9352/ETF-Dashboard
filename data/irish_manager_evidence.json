@@ -1,5 +1,12 @@
 {
   "sources": {
+    "HANetf ICAV (Balanced)": {"as_of":"2026-05-25","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20Global%20Balanced%20Allocation%20Active%20%20UCITS%20ETF%20-%20dated%2025%20May%202026_.pdf#page=4"},
+    "HANetf ICAV (US Equity)": {"as_of":"2026-05-14","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20US%20Equity%20Active%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4"},
+    "BlueSphere ICAV": {"as_of":"2026-09-30","url":"https://hanetf.com/wp-content/assets/BlueSphere%20Interim%20Report%2030.9.2026%20FINAL.pdf#page=5"},
+    "HANetf II ICAV (YieldMax Big Tech)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20YieldMax%E2%84%A2%20Big%20Tech%20Option%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
+    "HANetf II ICAV (YieldMax Semiconductor)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20YieldMax%C2%AE%20Semiconductor%20Option%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
+    "HANetf II ICAV (YieldMax Future of Defence)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20YieldMax%C2%AE%20Future%20of%20Defence%20Option%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
+    "HANetf II ICAV (Defiance AI)": {"as_of":"2026-03-19","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20Defiance%20AI%20%26%20Power%20Infra%20UCITS%20ETF%20-%20Dated%2019%20March%2026%281400453981.16%29.pdf#page=4"},
     "HANetf ICAV (European Defence)": {"as_of":"2025-03-26","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20Future%20of%20European%20Defence%20UCITS%20ETF%20-%2026%20March%202025.pdf#page=4"},
     "HANetf ICAV (Global Equity)": {"as_of":"2026-07-09","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20Global%20Equity%20Active%20UCITS%20ETF%20-%20dated%209%20July%202026.pdf#page=4"},
     "American Century ICAV": {"as_of":"2026-06-30","url":"https://dl.avl-investmentfonds.de/fds/IE000SDFJUU0-HALBJAHRBER-EN-20260630.pdf#page=4"},
@@ -22,6 +29,13 @@
     }
   },
   "reviewed": [
+    ["2025-10","HANetf","JPM","HANetf ICAV (Balanced)","ODDO BHF Asset Management SAS",[[37,"Global Balanced Allocation"]],"ODDO BHF Global Balanced Allocation Active; section 2"],
+    ["2025-10","HANetf","JPM","HANetf ICAV (US Equity)","ODDO BHF Asset Management SAS",[[38,"US Equity Active"]],"ODDO BHF US Equity Active; section 2"],
+    ["2026-06","HANetf","JPM","BlueSphere ICAV","KBC Asset Management NV",[[9,"European Equity"],[10,"US Equity"],[11,"US Technology"]],"Manager table p.5 and legal name p.3; excludes Emerging Markets"],
+    ["2025-01","HANetf","US Bank","HANetf II ICAV (YieldMax Big Tech)","Tidal Investments LLC",[[41,"Big Tech Option Income"]],"YieldMax Big Tech only; section 2"],
+    ["2026-01","HANetf","US Bank","HANetf II ICAV (YieldMax Semiconductor)","Tidal Investments LLC",[[16,"Semiconductor Option Income"]],"YieldMax Semiconductor only; section 2.1"],
+    ["2025-10","HANetf","Elavon","HANetf II ICAV (YieldMax Future of Defence)","Tidal Investments LLC",[[40,"Future of Defence Option Income"]],"YieldMax Future of Defence only; section 2"],
+    ["2026-03","HANetf","US Bank","HANetf II ICAV (Defiance AI)","Tidal Investments LLC",[[33,"Defiance AI"]],"Defiance AI & Power Infrastructure only; section 2"],
     ["2025-03","HANetf","JPM","HANetf ICAV (European Defence)","Vident Advisory, LLC",[[33,"European Defence"]],"Future of European Defence only; supplement section 2"],
     ["2025-10","HANetf","JPM","HANetf ICAV (Global Equity)","ODDO BHF Asset Management SAS",[[39,"Global Equity"]],"ODDO BHF Global Equity Active only; later supplement"],
     ["2025-01","Waystone","HSBC","Janus Henderson ICAV","Janus Henderson Investors UK Limited",[[37,"Euro Short Duration"]],"Tabula EUR short duration income; names p.81, roles p.3"],
