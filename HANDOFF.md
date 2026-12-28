@@ -1206,3 +1206,15 @@ for ten exclusions, separate roles and Kotak crosswalk. Astra: recheck
 links, dated appointments vs approval, alias evidence and retained gaps.
 No push, no deployment, no raw reports saved. Revert evidence and tests
 together if needed. Justin must authorize any release. Preserve AGENTS.md.
+
+### June role review and name checks
+
+Local on sync-main after 3223976. Reviewed both batches; six more
+documented roles (Tidal 2, Vident 4) under the [June exception](docs/global/provider-audit.md#june-exception-roles-only).
+No source-date correction. Stronger name checks required two longer
+fragments. All 18 aggregates and 55 references verified, 28 filter
+combinations reconciled, 182 tests passed. HANetf 34/38, overall 55/67.
+Four HANetf pending: February 28-30 (report positions, unmatched banks)
+and June position 8 Emerging Markets. No live test or push. Revert the
+local commit as a unit if needed. Await Justin's release decision;
+switch to Sol for routine research after the usage checkpoint.

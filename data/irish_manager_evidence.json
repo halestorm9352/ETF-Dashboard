@@ -1,5 +1,11 @@
 {
   "sources": {
+    "HANetf II ICAV (Defiance Memory)": {"as_of":"2026-09-03","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Memory%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4"},
+    "HANetf II ICAV (Defiance Photonics)": {"as_of":"2026-09-03","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Photonics%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4"},
+    "HANetf II ICAV (Space UCITS ETF)": {"as_of":"2026-07-07","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Seraphim%20New%20Space%20UCITS%20ETF%20-%20Dated%207%20July%202026.pdf#page=4"},
+    "HANetf II ICAV (DZ BANK MSCI World)": {"as_of":"2026-06-09","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20MSCI%20World%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4"},
+    "HANetf II ICAV (DZ BANK S&P 500)": {"as_of":"2026-06-09","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20S%26P%20500%20UCITS%20ETF%20-%209th%20June%202026%20.pdf#page=4"},
+    "HANetf II ICAV (DZ BANK EURO STOXX 50)": {"as_of":"2026-06-09","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20EURO%20STOXX%2050%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4"},
     "HANetf II ICAV (REX Crypto Equity Income)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20REX%20Crypto%20Equity%20Income%20%26%20Growth%20-%20Dated%202%20June%202026.pdf#page=4"},
     "HANetf II ICAV (REX Tech Innovation Income Growth)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20REX%20Tech%20Innovation%20Income%20%26%20Growth%20-%20Dated%202%20June%202026.pdf#page=4"},
     "HANetf II ICAV (REX Tech Innovation Premium Income)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20REX%20Tech%20Innovation%20Premium%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
@@ -46,6 +52,12 @@
     }
   },
   "reviewed": [
+    ["2026-06","HANetf","US Bank","HANetf II ICAV (Defiance Memory)","Tidal Investments LLC",[[12,"Defiance Memory"]],"Defiance Memory; parent date disputed"],
+    ["2026-06","HANetf","US Bank","HANetf II ICAV (Defiance Photonics)","Tidal Investments LLC",[[13,"Defiance Photonics"]],"Defiance Photonics; parent date disputed"],
+    ["2026-06","HANetf","US Bank","HANetf II ICAV (Space UCITS ETF)","Vident Advisory, LLC",[[14,"Space UCITS ETF"]],"Seraphim New Space; GLEIF 2549004JAUPII35UZQ88; parent date disputed"],
+    ["2026-06","HANetf","US Bank","HANetf II ICAV (DZ BANK MSCI World)","Vident Advisory, LLC",[[15,"DZ BANK MSCI World"]],"DZ BANK MSCI World; parent date disputed"],
+    ["2026-06","HANetf","US Bank","HANetf II ICAV (DZ BANK S&P 500)","Vident Advisory, LLC",[[16,"DZ BANK S&P 500"]],"DZ BANK S&P 500; parent date disputed"],
+    ["2026-06","HANetf","US Bank","HANetf II ICAV (DZ BANK EURO STOXX 50)","Vident Advisory, LLC",[[17,"DZ BANK EURO STOXX 50"]],"DZ BANK EURO STOXX 50; parent date disputed"],
     ["2025-05","HANetf","US Bank","HANetf II ICAV (REX Crypto Equity Income)","Rex Advisers, LLC",[[40,"REX Crypto Equity Income"]],"REX Crypto Equity Income only; investment manager section"],
     ["2025-05","HANetf","US Bank","HANetf II ICAV (REX Tech Innovation Income Growth)","Rex Advisers, LLC",[[41,"REX Tech Innovation Income"]],"REX Tech Innovation Income Growth only; investment manager section"],
     ["2025-05","HANetf","US Bank","HANetf II ICAV (REX Tech Innovation Premium Income)","Rex Advisers, LLC",[[42,"REX Tech Innovation Premium Income"]],"REX Tech Innovation Premium Income only; investment manager section"],
@@ -64,8 +76,8 @@
     ["2026-05","HANetf","US Bank","HANetf II ICAV (Fundstrat Granny Shots)","Tidal Investments LLC",[[1,"Fundstrat Granny Shots"]],"Fundstrat Capital LLC is discretionary sub-investment manager, not counted separately"],
     ["2025-02","HANetf","JPM","HANetf ICAV (Amerant Latin American Debt)","Amerant Investments Inc.",[[42,"Amerant Latin American Debt"]],"Amerant Latin American Debt only; investment manager section"],
     ["2025-10","HANetf","JPM","HANetf ICAV (Balanced)","ODDO BHF Asset Management SAS",[[37,"Global Balanced Allocation"]],"ODDO BHF Global Balanced Allocation Active; section 2"],
-    ["2025-10","HANetf","JPM","HANetf ICAV (US Equity)","ODDO BHF Asset Management SAS",[[38,"US Equity Active"]],"ODDO BHF US Equity Active; section 2"],
-    ["2026-06","HANetf","JPM","BlueSphere ICAV","KBC Asset Management NV",[[9,"European Equity"],[10,"US Equity"],[11,"US Technology"]],"Manager table p.5 and legal name p.3; excludes Emerging Markets"],
+    ["2025-10","HANetf","JPM","HANetf ICAV (US Equity)","ODDO BHF Asset Management SAS",[[38,"ODDO BHF US Equity Active"]],"ODDO BHF US Equity Active; section 2"],
+    ["2026-06","HANetf","JPM","BlueSphere ICAV","KBC Asset Management NV",[[9,"European Equity"],[10,"BlueSphere US Equity"],[11,"US Technology"]],"Manager table p.5 and legal name p.3; excludes Emerging Markets"],
     ["2025-01","HANetf","US Bank","HANetf II ICAV (YieldMax Big Tech)","Tidal Investments LLC",[[41,"Big Tech Option Income"]],"YieldMax Big Tech only; section 2"],
     ["2026-01","HANetf","US Bank","HANetf II ICAV (YieldMax Semiconductor)","Tidal Investments LLC",[[16,"Semiconductor Option Income"]],"YieldMax Semiconductor only; section 2.1"],
     ["2025-10","HANetf","Elavon","HANetf II ICAV (YieldMax Future of Defence)","Tidal Investments LLC",[[40,"Future of Defence Option Income"]],"YieldMax Future of Defence only; section 2"],

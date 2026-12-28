@@ -209,7 +209,8 @@ ManCo and bank. Use a unique product fragment. Independently verify the actual
 investment-manager appointment, document date and page; a position match
 does not prove the role. Keep six June 2026 HANetf II approvals pending:
 the report dates their parent August 22 after the June 5/9 approvals.
-Do not infer chronology. Keep February's three unmatched banks separate.
+Do not infer chronology. The June exception below supersedes this hold
+for manager roles only. Keep February's three unmatched banks separate.
 
 ### Second role review
 
@@ -236,7 +237,7 @@ use these annotations to replace the CBI management-company field.
 
 ### HANetf research for independent review
 
-Local 28/38 (49/67 overall), up from 2/38. In the [evidence file](../../data/irish_manager_evidence.json)
+Local 34/38 (55/67 overall), up from 2/38. In the [evidence file](../../data/irish_manager_evidence.json)
 each supplement has its own date and PDF page 4 investment-manager clause.
 BlueSphere's September interim pp.3,5-6 names KBC for the three cited
 products; no Emerging Markets row. Treat these as later role evidence.
@@ -251,12 +252,28 @@ Pending, excluded from counts:
   differently named leads; Ukraine has a [May 29 supplement](https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Ukraine%20Reconstruction%20UCITS%20ETF%20-%20%2029%20May%202026%2880173234.28%29.pdf#page=4)
   naming Vident. Do not impute banks.
 - June 8: Emerging Markets not found in the interim manager table.
-- June 12-17: parent authorization postdates reported approvals. Hold all six.
+### June exception: roles only
+
+Positions 12-17: the June report prints 22 August 2026 for HANetf II.
+March and May reports and the [audited accounts p.7](https://hanetf.com/wp-content/assets/HANetf%20ICAV%20II%20AFS%2031.3.2025%20Signed.pdf#page=7)
+give 22 August 2024. Preserve the conflict. Count the six documented roles
+without assigning appointment dates or changing any CBI provider counts.
+
+- Positions 12-13 and 15-17:
   September 3 supplements p.4 name Tidal for [Memory](https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Memory%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4)
   and [Photonics](https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Photonics%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4). June 9 supplements p.4 name Vident
   for [MSCI World](https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20MSCI%20World%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4),
   [S&P 500](https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20S%26P%20500%20UCITS%20ETF%20-%209th%20June%202026%20.pdf#page=4) and [EURO STOXX 50](https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20EURO%20STOXX%2050%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4).
-  No exact Space appointment verified. Do not assume a role from shared branding.
+- Position 14: [GLEIF](https://api.gleif.org/api/v1/lei-records/2549004JAUPII35UZQ88)
+  lists Space UCITS ETF as the previous legal name of Seraphim New Space
+  UCITS ETF, C582688, created 5 June 2026. July 7 supplement p.4 names Vident.
+
+For renames check the GLEIF legal name, previous legal name, registry ID,
+creation date and umbrella against the approval and issuer supplement.
+Record the LEI and evidence URL; similar brands do not qualify. Also see
+[HAN Nasdaq's former name](https://api.gleif.org/api/v1/lei-records/254900L6BVRN83IYH022).
+The offline check requires a distinctive whole-word fragment unique within
+the month's umbrella ETF rows, not proof of an appointment by itself.
 
 ## Administrator and transfer agent evidence
 

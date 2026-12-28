@@ -265,8 +265,12 @@ def render_firms(st, path, data, period, manco):
     if manco in (None, "HANetf") and PERIODS[period][1] == "2026-06":
         st.caption("Pending: the [BlueSphere prospectus](https://hanetf.com/wp-content/assets/upload/Prospectus-ICAV-BLUESPHERE-all-all.pdf#page=11) "
                    "allows fund-specific exceptions. The interim report identifies KBC for "
-                   "three funds, not Emerging Markets. Six HANetf II approvals also have "
-                   "conflicting parent dates and remain pending.")
+                   "three funds, not Emerging Markets.")
+        st.caption("June 2026: six HANetf II manager links use fund supplements. "
+                   "The CBI report dates the umbrella to 22 August 2026, but the "
+                   "[audited accounts](https://hanetf.com/wp-content/assets/HANetf%20ICAV%20II%20AFS%2031.3.2025%20Signed.pdf#page=7) "
+                   "say 22 August 2024. Do not use the disputed date for timing. "
+                   "[Space was renamed Seraphim New Space](https://api.gleif.org/api/v1/lei-records/2549004JAUPII35UZQ88).")
     st.caption("Selected platforms only. The investment manager is a separate documented role, "
                "not necessarily the sponsor or the firm that chose the depositary. "
                "Evidence can postdate approval. The depositary comes from the monthly approval "

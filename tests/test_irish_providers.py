@@ -35,6 +35,13 @@ class IrishProvidersTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 verify_roles(self.evidence, {"2025-03": [rows[0], dict(self.child, **change)]})
 
+    def test_generic_partial_and_ambiguous_names_do_not_verify(self):
+        for fragment, sibling in [("ETF", "Beta ETF"), ("Alph", "Beta ETF"),
+                                  ("Alpha", "Alpha Income ETF")]:
+            self.claim[5] = [[2, fragment]]
+            with self.subTest(fragment=fragment), self.assertRaises(ValueError):
+                verify_roles(self.evidence, {"2025-03": [dict(self.child, fund=sibling), self.child]})
+
     def test_reject_invalid_references_and_sources(self):
         for refs in ([], 1, [[0, "A"]], [[True, "A"]], [[2, ""]], [[2, "A"], [2, "A"]]):
             self.claim[5] = refs
@@ -50,9 +57,9 @@ class IrishProvidersTests(unittest.TestCase):
         base = Path(__file__).resolve().parents[1] / "data"
         data = json.loads((base / "irish_providers.json").read_text("utf-8"))
         evidence = json.loads((base / "irish_manager_evidence.json").read_text("utf-8"))
-        for label, total, matched in [(None, 67, 49), ("Carne", 3, 1), ("Waystone", 18, 15),
+        for label, total, matched in [(None, 67, 55), ("Carne", 3, 1), ("Waystone", 18, 15),
                                       ("IQ-EQ", 1, 1), ("FundRock", 3, 2),
-                                      ("Allfunds", 4, 2), ("HANetf", 38, 28)]:
+                                      ("Allfunds", 4, 2), ("HANetf", 38, 34)]:
             n, rows, gaps = underlying_firms(data, evidence, "All 18 months", label)
             self.assertEqual(n, total)
             self.assertEqual(sum(r["Approvals"] for r in rows), matched)
@@ -67,8 +74,11 @@ class IrishProvidersTests(unittest.TestCase):
                                   "Infrastructure Capital Advisors, LLC", "Saba Capital Management, L.P.",
                                   "Regan Capital, LLC", "King Ridge Capital Advisors LLC"})
                 self.assertEqual(sum(r["Approvals"] for r in rows
-                                     if r["Investment manager"] == "Vident Advisory, LLC"), 5)
-                self.assertEqual(sum(r["Approvals"] for r in gaps if r["Month"] == "2026-06"), 7)
+                                     if r["Investment manager"] == "Vident Advisory, LLC"), 9)
+                june = [r for r in rows if r["Month"] == "2026-06" and r["Umbrella"].startswith("HANetf II")]
+                self.assertCountEqual([r["Investment manager"] for r in june],
+                                      ["Vident Advisory, LLC"] * 4 + ["Tidal Investments LLC"] * 2)
+                self.assertEqual(sum(r["Approvals"] for r in gaps if r["Month"] == "2026-06"), 1)
                 self.assertEqual(sum(r["Approvals"] for r in gaps if r["Depositary"] == "Unmatched"), 3)
             if label == "FundRock":
                 self.assertEqual([(r["Month"], r["Approvals"]) for r in gaps], [("2025-09", 1)])

@@ -35,6 +35,13 @@ def aggregate(rows):
     return [[manager, bank, n] for (manager, bank), n in sorted(counts.items())]
 
 
+def _product_matches(product, name):
+    words = re.findall(r"\w+", product.casefold())
+    if not any(len(w) >= 3 and w not in {"etf", "ucits", "fund", "active", "equity"} for w in words):
+        return False
+    return bool(re.search(r"(?<!\w)" + re.escape(product.strip()) + r"(?!\w)", name, re.I))
+
+
 def verify_roles(evidence, reports):
     """Check the cited positions against original reports without retaining source rows."""
     from provider_panel import reviewed_approvals
@@ -49,8 +56,10 @@ def verify_roles(evidence, reports):
             if position > len(rows):
                 raise ValueError(f"Missing approval: {month}/{position}")
             row = rows[position - 1]
-            if (row["umbrella"] != umbrella or product.casefold() not in row["fund"].casefold()
-                    or aggregate([row]) != [[manager, bank, 1]]):
+            matches = [i for i, child in enumerate(rows, 1)
+                       if child["umbrella"] == umbrella and child["etf_in_name"]
+                       and _product_matches(product, child["fund"])]
+            if matches != [position] or aggregate([row]) != [[manager, bank, 1]]:
                 raise ValueError(f"Approval does not match {firm}: {month}/{position}")
             checked += 1
     return checked
