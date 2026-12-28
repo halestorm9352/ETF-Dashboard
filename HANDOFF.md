@@ -1195,3 +1195,14 @@ Markets); YieldMax Jan 2025/41, Oct/40 and Jan 2026/16 plus Defiance
 Mar 2026/33 name Tidal. See evidence URLs, PDF p.4 section 2 for
 supplements. Preserve Elavon separately. 18 monthly totals and 32
 references checked, 181 tests passed. No push. Next: remaining supplements.
+
+### HANetf research B (local, ready for Astra)
+
+On fef993d, 17 more fund-specific appointments; 28/38 HANetf and
+49/67 overall, 18 pending overall. All 18 original monthly aggregates
+matched, 49 references passed verify_roles, 181 tests passed. See
+[review notes](docs/global/provider-audit.md#hanetf-research-for-independent-review)
+for ten exclusions, separate roles and Kotak crosswalk. Astra: recheck
+links, dated appointments vs approval, alias evidence and retained gaps.
+No push, no deployment, no raw reports saved. Revert evidence and tests
+together if needed. Justin must authorize any release. Preserve AGENTS.md.

@@ -50,9 +50,9 @@ class IrishProvidersTests(unittest.TestCase):
         base = Path(__file__).resolve().parents[1] / "data"
         data = json.loads((base / "irish_providers.json").read_text("utf-8"))
         evidence = json.loads((base / "irish_manager_evidence.json").read_text("utf-8"))
-        for label, total, matched in [(None, 67, 32), ("Carne", 3, 1), ("Waystone", 18, 15),
+        for label, total, matched in [(None, 67, 49), ("Carne", 3, 1), ("Waystone", 18, 15),
                                       ("IQ-EQ", 1, 1), ("FundRock", 3, 2),
-                                      ("Allfunds", 4, 2), ("HANetf", 38, 11)]:
+                                      ("Allfunds", 4, 2), ("HANetf", 38, 28)]:
             n, rows, gaps = underlying_firms(data, evidence, "All 18 months", label)
             self.assertEqual(n, total)
             self.assertEqual(sum(r["Approvals"] for r in rows), matched)
@@ -60,7 +60,14 @@ class IrishProvidersTests(unittest.TestCase):
             if label == "HANetf":
                 self.assertEqual({r["Investment manager"] for r in rows},
                                  {"Vident Advisory, LLC", "ODDO BHF Asset Management SAS",
-                                  "KBC Asset Management NV", "Tidal Investments LLC"})
+                                  "KBC Asset Management NV", "Tidal Investments LLC",
+                                  "Rex Advisers, LLC", "Jupiter Asset Management Limited",
+                                  "Kotak Mahindra Asset Management (Singapore) Pte. Ltd.",
+                                  "Middlefield Limited", "Lloyd Capital GmbH", "Amerant Investments Inc.",
+                                  "Infrastructure Capital Advisors, LLC", "Saba Capital Management, L.P.",
+                                  "Regan Capital, LLC", "King Ridge Capital Advisors LLC"})
+                self.assertEqual(sum(r["Approvals"] for r in rows
+                                     if r["Investment manager"] == "Vident Advisory, LLC"), 5)
                 self.assertEqual(sum(r["Approvals"] for r in gaps if r["Month"] == "2026-06"), 7)
                 self.assertEqual(sum(r["Approvals"] for r in gaps if r["Depositary"] == "Unmatched"), 3)
             if label == "FundRock":
@@ -69,7 +76,8 @@ class IrishProvidersTests(unittest.TestCase):
         _, rows, _ = underlying_firms(data, evidence, "Jan-Jun 2026")
         self.assertEqual({r["Investment manager"] for r in rows},
                          {"Eurizon SLJ Capital Limited", "Muzinich & Co. Limited",
-                          "KBC Asset Management NV", "Tidal Investments LLC"})
+                          "KBC Asset Management NV", "Tidal Investments LLC",
+                          "Vident Advisory, LLC", "Saba Capital Management, L.P.", "Lloyd Capital GmbH"})
         evidence["reviewed"].append(evidence["reviewed"][0])
         with self.assertRaises(ValueError):
             underlying_firms(data, evidence, "All 18 months")

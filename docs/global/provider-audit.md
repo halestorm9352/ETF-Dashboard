@@ -234,6 +234,30 @@ promoter or decision-maker. Dates are document dates, not asserted hire dates.
 the exact fund, including historical names, before adding counts. Never
 use these annotations to replace the CBI management-company field.
 
+### HANetf research for independent review
+
+Local 28/38 (49/67 overall), up from 2/38. In the [evidence file](../../data/irish_manager_evidence.json)
+each supplement has its own date and PDF page 4 investment-manager clause.
+BlueSphere's September interim pp.3,5-6 names KBC for the three cited
+products; no Emerging Markets row. Treat these as later role evidence.
+The [March 2026 annual report](https://dl.avl-investmentfonds.de/fds/IE00BDDRF700-RECHENSCHAFT-EN-20260331.pdf#page=13)
+printed p.13 confirms the April 10 Kotak rename and June 1 Ukraine rename.
+Fundstrat Capital LLC is discretionary sub-manager under Tidal (p.4).
+Do not count it again. Preserve Elavon separately from U.S. Bank Europe.
+
+Pending, excluded from counts:
+
+- February positions 28-30: unmatched banks. Drone and Nuclear have
+  differently named leads; Ukraine has a [May 29 supplement](https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Ukraine%20Reconstruction%20UCITS%20ETF%20-%20%2029%20May%202026%2880173234.28%29.pdf#page=4)
+  naming Vident. Do not impute banks.
+- June 8: Emerging Markets not found in the interim manager table.
+- June 12-17: parent authorization postdates reported approvals. Hold all six.
+  September 3 supplements p.4 name Tidal for [Memory](https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Memory%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4)
+  and [Photonics](https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Photonics%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4). June 9 supplements p.4 name Vident
+  for [MSCI World](https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20MSCI%20World%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4),
+  [S&P 500](https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20S%26P%20500%20UCITS%20ETF%20-%209th%20June%202026%20.pdf#page=4) and [EURO STOXX 50](https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20EURO%20STOXX%2050%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4).
+  No exact Space appointment verified. Do not assume a role from shared branding.
+
 ## Administrator and transfer agent evidence
 
 - [iShares II plc interim report, April 2026, directory](https://www.blackrock.com/gls-download/literature/interim-report/ishares-ii-plc-2026-en-gb-interim-report.pdf#page=3):
