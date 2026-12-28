@@ -13,6 +13,18 @@ from scripts.irish_providers import aggregate, build
 
 
 class IrishProvidersTests(unittest.TestCase):
+    def test_bold_pdf_umbrella_resets_provider(self):
+        for suffix in ("ICAV", "plc"):
+            rows = approval_rows([
+                (1, "UCITS Sub Funds Approved in March 2025", "", "", "", "", True),
+                (1, "Prior plc", "01 March 2010", "N/A", "Old", "Old bank", False),
+                (1, "Next " + suffix, "01 March 2011", "N/A", "New", "New bank", True),
+                (1, "Next ETF", "03 March 2025", "", "Street", "Street", True),
+                (1, "AIF Sub Funds Approved in March 2025", "", "", "", "", True),
+            ])
+            self.assertEqual(aggregate(rows), [["New", "New bank", 1]])
+            self.assertEqual(len(rows), 1)
+
     def test_history_observation_window_and_filter(self):
         data = {"2026-01": [["A", "X", 9]],
                 "2025-07": [["A", "X", 2], ["A", "Y", 1], ["B", "X", 3]],
@@ -29,10 +41,10 @@ class IrishProvidersTests(unittest.TestCase):
         data = json.loads((Path(__file__).resolve().parents[1] / "data/irish_providers.json").read_text("utf-8"))
         self.assertEqual(set(data), set(REPORTS))
         self.assertEqual(len(set(REPORTS.values())), 18)
-        for period, expected in [("Jan-Jun 2025", (30, 0, 110, 0)),
+        for period, expected in [("Jan-Jun 2025", (28, 0, 110, 0)),
                                  ("Jul-Dec 2025", (38, 19, 163, 55)),
                                  ("Jan-Jun 2026", (29, 5, 108, 6)),
-                                 ("All 18 months", (54, 0, 381, 0))]:
+                                 ("All 18 months", (52, 0, 381, 0))]:
             rows, _ = relationship_history(data, period)
             first = [r for r in rows if r["History"] == "First observed"]
             self.assertEqual((len(rows), len(first), sum(r["Approvals"] for r in rows),
@@ -52,7 +64,7 @@ class IrishProvidersTests(unittest.TestCase):
 
     def test_concentration_reconciles_across_periods(self):
         data = json.loads((Path(__file__).resolve().parents[1] / "data/irish_providers.json").read_text("utf-8"))
-        for start, expected in [("2025", (113, 14, 40)), ("2026", (28, 7, 14))]:
+        for start, expected in [("2025", (114, 14, 41)), ("2026", (28, 7, 14))]:
             _, matched, ranking, links = summarize([r for k, rows in data.items() if k >= start for r in rows])
             result = concentration(ranking, links)
             self.assertEqual(sum(row["Approvals"] for row in result), matched)

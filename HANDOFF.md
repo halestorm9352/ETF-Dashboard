@@ -1113,3 +1113,12 @@ AppTest: 29 active, 5 first, 6 approvals on those pairs; all months
 Sprint release approved; verify public mode and source trail. Revert
 the isolated history commit for rollback. February gaps, entity changes
 and pre-sample history still limit any claims of new business.
+
+### Irish PDF correction, 2026-12-28
+
+Base 42e04d6 confirmed live. Third-party ManCo review revealed bold
+umbrella headers. All 18 reports replayed: March 2025 page 2 shifts
+one Carne / BNP approval to JPMorgan AM / BBH; May page 1 shifts one
+BNY / BNY approval to BlackRock / State Street. Supersedes earlier
+totals: 52 pairs, State Street 114, BNY 102, still 381 of 411 matched.
+No H1 2026 change. Keep third-party manager distinct from product firm.

@@ -96,7 +96,7 @@ UCITS sub-fund approval. No February candidates in the public ranking.
 
 | Reports | ETF name matches | Direct | State Street | BNY Mellon |
 | --- | ---: | ---: | ---: | ---: |
-| Jan-Jun 2025 | 110 | 110 | 37 | 32 |
+| Jan-Jun 2025 | 110 | 110 | 38 | 31 |
 | Jul-Dec 2025 | 163 | 163 | 48 | 44 |
 | Jan-Jun 2026 | 138 | 108 | 28 | 27 |
 
@@ -137,8 +137,8 @@ percentage. Unknown managers contribute to volume only. Names are not
 client IDs, and activity in this sample does not measure revenue exposure.
 
 Across all 18 reports, State Street has 14 managers, led by BlackRock
-Asset Management Ireland (40/113). BNY has nine, led by Invesco
-Investment Management (23/103). February gaps can affect both measures.
+Asset Management Ireland (41/114). BNY has eight, led by Invesco
+Investment Management (23/102). February gaps can affect both measures.
 
 ### Relationship history and spot checks
 
@@ -151,7 +151,7 @@ gap open. Only matched pairs of named companies enter history.
 
 | Reports | Active pairs | First observed in sample vs prior reports | Approvals on those pairs |
 | --- | ---: | ---: | ---: |
-| Jan-Jun 2025 | 30 | Baseline | N/A |
+| Jan-Jun 2025 | 28 | Baseline | N/A |
 | Jul-Dec 2025 | 38 | 19 | 55 |
 | Jan-Jun 2026 | 29 | 5 | 6 |
 

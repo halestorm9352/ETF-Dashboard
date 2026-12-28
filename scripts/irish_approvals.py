@@ -46,7 +46,11 @@ def approval_rows(lines, *, separate_depositaries=False, spreadsheet=False):
             raise ValueError(f"Unpaired name/date on page {page}")
         if separate_depositaries:
             depositary = None  # Detached pages cannot be joined by row order.
-        if not bold:
+        # Some PDF umbrellas are bold like children (March/May 2025).
+        # Require a legal ending and the full provider block, not addresses.
+        bold_parent = (not spreadsheet and aifm.upper() == "N/A" and manager and depositary
+                       and re.search(r"\b(?:ICAV|plc)$", name, re.I))
+        if not bold or bold_parent:
             # A blank provider block must reset the parent, not inherit the preceding bank.
             if aifm.upper() not in ("", "N/A") or not (manager or depositary or separate_depositaries or spreadsheet):
                 raise ValueError(f"Unexpected UCITS provider layout on page {page}")
