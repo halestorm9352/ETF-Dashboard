@@ -1,0 +1,25 @@
+{
+  "sources": {
+    "Waystone ETF ICAV": {
+      "as_of": "2026-09-30",
+      "url": "https://etfs.waystone.com/wp-content/docs/Waystone%20ETF%20Annual%20Financial%20Statements%2031.9.26-regulatory_documents-CAKD-IE000ZDPZL69-all-all.pdf#page=3"
+    },
+    "Connect ETFs ICAV": {
+      "as_of": "2026-06-30",
+      "url": "https://connectetfs.com/document/connect-etfs-icav-semi-annual-report-30.06.2026.pdf#page=3"
+    },
+    "Janus Henderson ICAV": {
+      "as_of": "2025-12-31",
+      "url": "https://cdn.janushenderson.com/webdocs/Janus-Henderson-ICAV-31.12.2025.pdf#page=3"
+    }
+  },
+  "reviewed": [
+    ["2025-02","Waystone","Northern Trust","Waystone ETF ICAV","Leo Capital Corp (Hong Kong) Limited",1,"Historical role ended 31 Aug 2026"],
+    ["2025-08","Waystone","Northern Trust","Waystone ETF ICAV","Wahed Invest Limited",2,""],
+    ["2025-08","Waystone","Northern Trust","Waystone ETF ICAV","Bellevue Asset Management AG",1,""],
+    ["2025-09","Waystone","HSBC","Janus Henderson ICAV","Janus Henderson Investors UK Limited",1,""],
+    ["2025-11","Waystone","HSBC","Janus Henderson ICAV","Tabula Investment Management Limited",1,""],
+    ["2026-03","Carne","Citi","Connect ETFs ICAV","Eurizon SLJ Capital Limited",1,""],
+    ["2026-05","Waystone","Northern Trust","Waystone ETF ICAV","Muzinich & Co. Limited",1,"Appointed 22 May 2026"]
+  ]
+}

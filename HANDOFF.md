@@ -1122,3 +1122,14 @@ one Carne / BNP approval to JPMorgan AM / BBH; May page 1 shifts one
 BNY / BNY approval to BlackRock / State Street. Supersedes earlier
 totals: 52 pairs, State Street 114, BNY 102, still 381 of 411 matched.
 No H1 2026 change. Keep third-party manager distinct from product firm.
+
+### Underlying firms pilot, 2026-12-28
+
+Justin wants the firm behind third-party ManCos, specifically Carne
+and Waystone. On 18de194 (177 tests), add a separate Irish role view
+with issuer report references and CBI links. 8/21 approvals attributed
+to seven named investment managers, 13 pending. No implied sponsor
+or contracting authority. 178 tests passed; AppTest 8/21 all and
+1/3 Carne. No US changes. Sprint approval covers the two reviewed
+commits. Verify the public filter. Revert the view independently of
+the PDF correction. Next: see provider audit for unresolved evidence.

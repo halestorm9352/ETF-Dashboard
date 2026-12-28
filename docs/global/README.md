@@ -11,7 +11,10 @@ Review the [18-month Irish sample](provider-audit.md#extended-irish-sample),
 See [provider audit](provider-audit.md) for March UBS succession and
 Irish depositary rankings, manager concentration, half-year changes and
 [relationship verification](provider-audit.md#relationship-history-and-spot-checks). August 2025
-Vanguard links recovered. Next, verify remaining February links
+Vanguard links recovered. Justin prioritizes the underlying firm when
+Carne or Waystone is a third-party ManCo. Verify each role separately;
+do not infer who hired whom. Next, check [remaining manager evidence](provider-audit.md#underlying-firms),
+verify remaining February links
 and August classification changes before interpreting gains. No automatic launch alerts.
 Keep the register and eRegister drafts unsent. Justin authorized publication
 of permitted aggregates for the December 28 sprint. Only derived Irish

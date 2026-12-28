@@ -8,11 +8,28 @@ from openpyxl import Workbook
 from openpyxl.styles import Font
 
 from provider_panel import REPORTS, concentration, manager_mix, momentum, relationship_history, summarize
+from provider_panel import underlying_firms
 from scripts.irish_approvals import approval_rows, read_workbook
 from scripts.irish_providers import aggregate, build
 
 
 class IrishProvidersTests(unittest.TestCase):
+    def test_documented_roles_do_not_spill_across_approvals(self):
+        base = Path(__file__).resolve().parents[1] / "data"
+        data = json.loads((base / "irish_providers.json").read_text("utf-8"))
+        evidence = json.loads((base / "irish_manager_evidence.json").read_text("utf-8"))
+        for label, total, matched in [(None, 21, 8), ("Carne", 3, 1), ("Waystone", 18, 7)]:
+            n, rows, gaps = underlying_firms(data, evidence, "All 18 months", label)
+            self.assertEqual(n, total)
+            self.assertEqual(sum(r["Approvals"] for r in rows), matched)
+            self.assertEqual(sum(r["Approvals"] for r in gaps), total - matched)
+        _, rows, _ = underlying_firms(data, evidence, "Jan-Jun 2026")
+        self.assertEqual({r["Investment manager"] for r in rows},
+                         {"Eurizon SLJ Capital Limited", "Muzinich & Co. Limited"})
+        evidence["reviewed"].append(evidence["reviewed"][0])
+        with self.assertRaises(ValueError):
+            underlying_firms(data, evidence, "All 18 months")
+
     def test_bold_pdf_umbrella_resets_provider(self):
         for suffix in ("ICAV", "plc"):
             rows = approval_rows([

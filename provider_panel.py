@@ -184,6 +184,62 @@ def render_concentration(st, ranking, relationships, bank):
                                 "Share": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f%%")})
 
 
+MANCOS = {"Carne": "Carne Global Fund Managers (Ireland) Limited",
+          "Waystone": "Waystone Management Company (IE) Limited"}
+DEPOSITARIES = {"Northern Trust": "Northern Trust Fiduciary Services (Ireland) Limited",
+                "HSBC": "HSBC Continental Europe",
+                "Citi": "Citi Depositary Services Ireland Designated Activity Company"}
+
+
+def underlying_firms(data, evidence, period, manco=None):
+    """Subtract reviewed aggregate counts, never project an umbrella role to other months."""
+    start, end = PERIODS[period]
+    remaining = Counter()
+    for month, pairs in data.items():
+        if start <= month <= end:
+            for manager, bank, count in pairs:
+                if manager in MANCOS.values() and (not manco or manager == MANCOS[manco]):
+                    remaining[month, manager, bank] += count
+    total = remaining.total()
+    rows = []
+    for month, label, bank, umbrella, firm, count, note in evidence["reviewed"]:
+        if not start <= month <= end or (manco and manco != label):
+            continue
+        key = month, MANCOS[label], DEPOSITARIES[bank]
+        if not 0 < count <= remaining[key]:
+            raise ValueError("Role evidence exceeds matching approvals")
+        remaining[key] -= count
+        source = evidence["sources"][umbrella]
+        rows.append({"Investment manager": firm, "Umbrella": umbrella, "ManCo": key[1],
+                     "Depositary": key[2], "Approvals": count, "Month": month,
+                     "Report date": source["as_of"], "Evidence": source["url"],
+                     "CBI": CBI_BASE + REPORTS[month], "Notes": note})
+    gaps = [{"Month": m, "ManCo": manager, "Depositary": bank, "Approvals": n,
+             "CBI": CBI_BASE + REPORTS[m]} for (m, manager, bank), n in remaining.items() if n]
+    return total, rows, gaps
+
+
+def render_firms(st, path, data, period, manco):
+    try:
+        evidence = json.loads(path.with_name("irish_manager_evidence.json").read_text("utf-8"))
+        total, rows, gaps = underlying_firms(data, evidence, period, manco)
+    except (OSError, KeyError, ValueError, TypeError):
+        st.info("Underlying firm evidence is unavailable for this selection.")
+        return
+    verified = sum(row["Approvals"] for row in rows)
+    st.markdown(f"**{verified} of {total} approvals linked to a named investment manager**")
+    st.caption("Carne and Waystone are the reported management companies. The investment manager "
+               "is a separate role documented in an issuer report, not necessarily the sponsor or "
+               "the firm that chose the depositary. Reports can postdate approval.")
+    links = {"Evidence": st.column_config.LinkColumn(display_text="Issuer PDF"),
+             "CBI": st.column_config.LinkColumn(display_text="CBI report")}
+    if rows:
+        st.dataframe(rows, hide_index=True, width="stretch", height="content", column_config=links)
+    if gaps:
+        with st.expander(f"Awaiting role verification ({total - verified} approvals)"):
+            st.dataframe(gaps, hide_index=True, width="stretch", column_config={"CBI": links["CBI"]})
+
+
 def render_ireland(path):
     import streamlit as st
     import pandas as pd
@@ -197,13 +253,18 @@ def render_ireland(path):
     st.subheader("Irish depositary rankings")
     st.caption("ETF-named UCITS sub-fund approvals, January 2025 to June 2026. "
                "Historical sample, not live listings, AUM or confirmed mandate wins.")
-    view = st.radio("Depositary view", ["Rankings", "Manager concentration", "Relationship history"],
+    view = st.radio("Depositary view", ["Rankings", "Manager concentration", "Relationship history", "Underlying firms"],
                     horizontal=True, label_visibility="collapsed")
     show_mix = view == "Manager concentration"
     left, right = st.columns([1, 2])
     period = left.selectbox("Report period", list(PERIODS))
     pairs = period_rows(data, period)
     manager = None
+    if view == "Underlying firms":
+        manco = right.selectbox("ManCo", list(MANCOS), index=None, placeholder="Carne and Waystone")
+        render_firms(st, path, data, period, manco)
+        render_source(st)
+        return
     if view == "Relationship history":
         banks = sorted({b for m, b, _ in pairs if m and b}, key=str.casefold)
         bank = right.selectbox("Depositary", banks, index=None, placeholder="All depositaries")

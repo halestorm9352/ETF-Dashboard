@@ -173,6 +173,27 @@ These checks confirm presence, not appointment dates or absence from
 other reports outside this sample. The 24 repeat pairs account for 102
 of the 108 matched H1 2026 approvals.
 
+## Underlying firms
+
+The [role review](../../data/irish_manager_evidence.json) records aggregate
+counts by report month, ManCo, depositary, umbrella and investment manager.
+Use the issuer PDF directory on page 3 and the original CBI approval report.
+An investment manager need not be the commercial sponsor, owner or party
+that selected a service provider. Do not infer hiring direction or treat
+the report date as the appointment date.
+
+- Connect ETFs: March 2026 equity approval, Eurizon SLJ Capital.
+- Waystone ETF ICAV: February 2025 target savings (historical role);
+  August 2025 two Wahed approvals and one Bellevue; May 2026 Muzinich.
+- Janus Henderson ICAV: September 2025 research-engineered equity
+  and November Mexico government bond use different investment managers.
+  Do not project either across the ICAV.
+
+Coverage: 8/21. Next review Pacer, CoinShares, Tabula, KraneShares,
+M&G, American Century and remaining Janus Henderson approvals. Check
+the exact fund, including historical names, before adding counts. Never
+use these annotations to replace the CBI management-company field.
+
 ## Administrator and transfer agent evidence
 
 - [iShares II plc interim report, April 2026, directory](https://www.blackrock.com/gls-download/literature/interim-report/ishares-ii-plc-2026-en-gb-interim-report.pdf#page=3):
