@@ -54,7 +54,7 @@ from app_data import (
     resolve_series_registration_status,
 )
 from data_export import export_events_csv, export_snapshot_csv, read_store_bytes
-from provider_panel import render_ireland
+import provider_panel
 from theme_classifier import THEME_ORDER, classify_primary_theme, summarize_themes
 from readiness import (
     DEFAULT_VISIBLE_STATUSES,
@@ -415,7 +415,10 @@ st.markdown(
 
 us, ireland = st.tabs(["US Filings", "Ireland | Depositaries"])
 with ireland:
-    st.fragment(render_ireland)(PROJECT_ROOT / "data" / "irish_providers.json")
+    # Cloud can pick up the new aggregate before restarting the Python module.
+    if not hasattr(provider_panel, "momentum"):
+        importlib.reload(provider_panel)
+    st.fragment(provider_panel.render_ireland)(PROJECT_ROOT / "data" / "irish_providers.json")
 
 coverage_warning = (
     app_data.store_freshness_warning(STORE_PATH)

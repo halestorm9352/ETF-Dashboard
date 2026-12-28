@@ -1083,3 +1083,8 @@ audit for separate Luxembourg role evidence; no ECB or register
 publication. Sprint release authorized; check deployed comparison.
 Rollback by reverting the share movement commit. Next: verify February
 independently and extend dated issuer role samples.
+
+Deployment check: GitHub main 2b5c22d. Production read 411/381 but
+served the old panel without the comparison after browser refresh.
+Guard the panel import in app.py like app_data, reloading only if
+the comparison function is absent. Check the heading on Streamlit.
