@@ -1133,3 +1133,41 @@ or contracting authority. 178 tests passed; AppTest 8/21 all and
 1/3 Carne. No US changes. Sprint approval covers the two reviewed
 commits. Verify the public filter. Revert the view independently of
 the PDF correction. Next: see provider audit for unresolved evidence.
+
+### Research checkpoint, 2026-12-28
+
+GitHub de81ac9 verified live, 8/21 and Waystone 7/18. Justin wants
+remaining approvals and additional third-party ManCos checked. The
+following are research leads only; no new role annotations shipped.
+Next: validate links, role, date and product, then update evidence and
+tests in small batches. The prior sprint push authorization expired.
+
+- [American Century, June 2026](https://dl.avl-investmentfonds.de/fds/IE000SDFJUU0-HALBJAHRBER-EN-20260630.pdf#page=4):
+  three Dec 2025 Avantis approvals. Check contents and manager appointment.
+- [Janus Henderson](https://cdn.janushenderson.com/webdocs/Janus-Henderson-ICAV-31.12.2025.pdf#page=81):
+  crosswalk Jan/Mar/Jun 2025 Tabula names on PDF page 81 to page 3.
+  [December short duration](https://cdn.janushenderson.com/webdocs/IE0005HDTDS2_WEB188_C_13022026%28EN%29.pdf#page=1)
+  is separate. Verify June 2026 enhanced income independently.
+- [KraneShares](https://kraneshares.eu/resources/compliance/2026_01_29_europe_annual.financials.and.other.information.pdf#page=3):
+  Sep 2025 Humanoid. Still need fund-specific checks for Pacer,
+  CoinShares and both M&G approvals. Do not treat a brand as manager.
+- [IQ-EQ / ARK](https://europe.ark-funds.com/wp-content/uploads/2025/10/ARK-Factsheet-ARKX-English.pdf),
+  [HANetf / BlueSphere / KBC](https://hanetf.com/wp-content/assets/upload/Prospectus-ICAV-BLUESPHERE-all-all.pdf#page=4),
+  [FundRock / Chimera / Lunate](https://feeds.dfm.ae/documents/2026/Apr/30/3d5b6a4f-4278-4c39-b7b1-9847f008862e/UCITS%20ICAV%20FINANCIALS.Pdf.pdf#page=4),
+  [Allfunds / Quoniam](https://www.quoniam.com/en/20251203_press-release-quoniam_active-etfs/).
+  Screened 1, 38, 3 and 4 approvals respectively, not all verified.
+  Separate promoter and adviser roles. Preserve unmatched banks.
+
+### Manager evidence batch ready for independent review, 2026-12-28
+
+Local only on de81ac9. The [second review](docs/global/provider-audit.md#second-role-review)
+supersedes the candidate list above. 8 additional Waystone approvals
+and 7 on four additional platforms: 23/67 including the original 8.
+Review the new URLs, especially ARK (issuer page readable, automated
+PDF request 403), the historical Tabula crosswalk and the third-party
+mirror of American Century. Check Quoniam PDF p.3 in German. No inference
+of depositary selection or new wins. See gap list for remaining counts.
+June Janus report encoded URL failed direct checks, CoinShares/Vident
+secondary lead only, M&G appointment needs named supplement. No outreach.
+178 tests passed. No publication before independent review and Justin approval.
+Preserve the prior local AGENTS.md usage reminder separately.

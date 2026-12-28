@@ -189,8 +189,26 @@ the report date as the appointment date.
   and November Mexico government bond use different investment managers.
   Do not project either across the ICAV.
 
-Coverage: 8/21. Next review Pacer, CoinShares, Tabula, KraneShares,
-M&G, American Century and remaining Janus Henderson approvals. Check
+### Second role review
+
+Coverage 23/67 across six selected ManCos. This is not a classification
+of every appointment as outsourced. Keep the legal ManCo and the reported
+depositary unchanged. A named investment manager need not be the sponsor,
+promoter or decision-maker. Dates are document dates, not asserted hire dates.
+
+- Waystone 15/18: name changes in the Janus Henderson report (PDF p.81)
+  tie three Tabula approvals to the directory (p.3). December high yield
+  uses a separate KIID. KraneShares pp.3/17 and American Century pp.2/4/20
+  add four more. Carne 1/3. Check Pacer, CoinShares, both M&G products and
+  June's US equity enhanced income product independently.
+- FundRock 2/3: Chimera report pp.4,10,51 covers two, not Absolute Luxury.
+  Allfunds 2/4: Quoniam's December release pp.1,3 covers two November
+  products only. IQ-EQ 1/1: ARKX roles also distinguish the promoter.
+- HANetf 2/38: European Defence and ODDO BHF Global Equity supplements
+  each name the investment manager on PDF page 4. No extrapolation to
+  related ETFs. BlueSphere prospectus pp.4,11 names KBC, but check the
+  four supplements before credit. Keep three February bank gaps visible.
+  A platform name is not proof of an independent appointment. Check
 the exact fund, including historical names, before adding counts. Never
 use these annotations to replace the CBI management-company field.
 

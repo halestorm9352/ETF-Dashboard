@@ -1,5 +1,13 @@
 {
   "sources": {
+    "HANetf ICAV (European Defence)": {"as_of":"2025-03-26","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20Future%20of%20European%20Defence%20UCITS%20ETF%20-%2026%20March%202025.pdf#page=4"},
+    "HANetf ICAV (Global Equity)": {"as_of":"2026-07-09","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20Global%20Equity%20Active%20UCITS%20ETF%20-%20dated%209%20July%202026.pdf#page=4"},
+    "American Century ICAV": {"as_of":"2026-06-30","url":"https://dl.avl-investmentfonds.de/fds/IE000SDFJUU0-HALBJAHRBER-EN-20260630.pdf#page=4"},
+    "KraneShares ICAV": {"as_of":"2025-09-30","url":"https://kraneshares.eu/resources/compliance/2026_01_29_europe_annual.financials.and.other.information.pdf#page=3"},
+    "Chimera UCITS ICAV": {"as_of":"2025-12-31","url":"https://feeds.dfm.ae/documents/2026/Apr/30/3d5b6a4f-4278-4c39-b7b1-9847f008862e/UCITS%20ICAV%20FINANCIALS.Pdf.pdf#page=4"},
+    "ARK Invest UCITS ICAV": {"as_of":"2026-11-30","url":"https://europe.ark-funds.com/wp-content/uploads/2025/10/ARK-Factsheet-ARKX-English.pdf#page=1"},
+    "Allsolutions ETF ICAV": {"as_of":"2025-12-03","url":"https://www.quoniam.com/wp-content/uploads/2025/12/20251203_Pressemitteilung-Quoniam_Active-ETFs.pdf#page=3"},
+    "Janus Henderson ICAV (high yield)": {"as_of":"2026-02-13","url":"https://cdn.janushenderson.com/webdocs/IE0005HDTDS2_WEB188_C_13022026%28EN%29.pdf#page=1"},
     "Waystone ETF ICAV": {
       "as_of": "2026-09-30",
       "url": "https://etfs.waystone.com/wp-content/docs/Waystone%20ETF%20Annual%20Financial%20Statements%2031.9.26-regulatory_documents-CAKD-IE000ZDPZL69-all-all.pdf#page=3"
@@ -14,6 +22,18 @@
     }
   },
   "reviewed": [
+    ["2025-03","HANetf","JPM","HANetf ICAV (European Defence)","Vident Advisory, LLC",1,"Future of European Defence only; supplement section 2"],
+    ["2025-10","HANetf","JPM","HANetf ICAV (Global Equity)","ODDO BHF Asset Management SAS",1,"ODDO BHF Global Equity Active only; later supplement"],
+    ["2025-01","Waystone","HSBC","Janus Henderson ICAV","Janus Henderson Investors UK Limited",1,"Tabula EUR short duration income; names p.81, roles p.3"],
+    ["2025-03","Waystone","HSBC","Janus Henderson ICAV","Janus Henderson Investors UK Limited",1,"Tabula mortgage-backed securities; names p.81, roles p.3"],
+    ["2025-06","Waystone","HSBC","Janus Henderson ICAV","Janus Henderson Investors UK Limited",1,"Tabula US transformational growth; names p.81, roles p.3"],
+    ["2025-09","Waystone","SEI","KraneShares ICAV","Krane Funds Advisors, LLC",1,"Humanoid and Embodied Intelligence; see also p.17"],
+    ["2025-12","Waystone","State Street","American Century ICAV","American Century Investment Management, Inc.",3,"Avantis America, Europe and Pacific; pp.2,4,20. Launched February 2026"],
+    ["2025-12","Waystone","HSBC","Janus Henderson ICAV (high yield)","Janus Henderson Investors UK Limited",1,"US Short Duration High Yield; product KIID"],
+    ["2025-07","FundRock","BNY","Chimera UCITS ICAV","Lunate Capital Limited",1,"Boreas Quantum Computing; see also pp.51-52"],
+    ["2025-09","FundRock","BNY","Chimera UCITS ICAV","Lunate Capital Limited",1,"Boreas AI infrastructure only; pp.4,10. Luxury not covered"],
+    ["2025-10","IQ-EQ","Northern Trust","ARK Invest UCITS ICAV","ARK Investment Management LLC",1,"ARKX factsheet; IQ EQ also named as promoter"],
+    ["2025-11","Allfunds","BBH","Allsolutions ETF ICAV","Quoniam Asset Management GmbH",2,"UniActive Q global equities and euro corporate bonds only; pp.1,3"],
     ["2025-02","Waystone","Northern Trust","Waystone ETF ICAV","Leo Capital Corp (Hong Kong) Limited",1,"Historical role ended 31 Aug 2026"],
     ["2025-08","Waystone","Northern Trust","Waystone ETF ICAV","Wahed Invest Limited",2,""],
     ["2025-08","Waystone","Northern Trust","Waystone ETF ICAV","Bellevue Asset Management AG",1,""],

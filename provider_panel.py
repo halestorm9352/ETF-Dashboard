@@ -185,10 +185,19 @@ def render_concentration(st, ranking, relationships, bank):
 
 
 MANCOS = {"Carne": "Carne Global Fund Managers (Ireland) Limited",
-          "Waystone": "Waystone Management Company (IE) Limited"}
+          "Waystone": "Waystone Management Company (IE) Limited",
+          "Allfunds": "Allfunds Investment Solutions",
+          "FundRock": "FundRock Management Company SA",
+          "HANetf": "HANetf Management Limited",
+          "IQ-EQ": "IQEQ Fund Management (Ireland) Limited"}
 DEPOSITARIES = {"Northern Trust": "Northern Trust Fiduciary Services (Ireland) Limited",
                 "HSBC": "HSBC Continental Europe",
-                "Citi": "Citi Depositary Services Ireland Designated Activity Company"}
+                "Citi": "Citi Depositary Services Ireland Designated Activity Company",
+                "BBH": "Brown Brothers Harriman Trustee Services (Ireland) Limited",
+                "BNY": "BNY Mellon SA/NV Dublin Branch",
+                "SEI": "SEI Investments - Depositary and Custodial Services (Ireland) Limited",
+                "State Street": "State Street Custodial Services (Ireland) Limited",
+                "JPM": "J.P. Morgan SE, Dublin Branch"}
 
 
 def underlying_firms(data, evidence, period, manco=None):
@@ -211,10 +220,10 @@ def underlying_firms(data, evidence, period, manco=None):
         remaining[key] -= count
         source = evidence["sources"][umbrella]
         rows.append({"Investment manager": firm, "Umbrella": umbrella, "ManCo": key[1],
-                     "Depositary": key[2], "Approvals": count, "Month": month,
+                     "CBI depositary": key[2] or "Unmatched", "Approvals": count, "Month": month,
                      "Report date": source["as_of"], "Evidence": source["url"],
                      "CBI": CBI_BASE + REPORTS[month], "Notes": note})
-    gaps = [{"Month": m, "ManCo": manager, "Depositary": bank, "Approvals": n,
+    gaps = [{"Month": m, "ManCo": manager, "Depositary": bank or "Unmatched", "Approvals": n,
              "CBI": CBI_BASE + REPORTS[m]} for (m, manager, bank), n in remaining.items() if n]
     return total, rows, gaps
 
@@ -228,10 +237,15 @@ def render_firms(st, path, data, period, manco):
         return
     verified = sum(row["Approvals"] for row in rows)
     st.markdown(f"**{verified} of {total} approvals linked to a named investment manager**")
-    st.caption("Carne and Waystone are the reported management companies. The investment manager "
-               "is a separate role documented in an issuer report, not necessarily the sponsor or "
-               "the firm that chose the depositary. Reports can postdate approval.")
-    links = {"Evidence": st.column_config.LinkColumn(display_text="Issuer PDF"),
+    if manco in (None, "HANetf") and PERIODS[period][1] == "2026-06":
+        st.caption("Pending: the [BlueSphere prospectus](https://hanetf.com/wp-content/assets/upload/Prospectus-ICAV-BLUESPHERE-all-all.pdf#page=11) "
+                   "names KBC Asset Management NV but allows fund-specific exceptions. "
+                   "The four June approvals are not attributed yet.")
+    st.caption("Selected platforms only. The investment manager is a separate documented role, "
+               "not necessarily the sponsor or the firm that chose the depositary. "
+               "Evidence can postdate approval. The depositary comes from the monthly approval "
+               "report, not the later role document. Counts include unmatched depositaries.")
+    links = {"Evidence": st.column_config.LinkColumn(display_text="Source"),
              "CBI": st.column_config.LinkColumn(display_text="CBI report")}
     if rows:
         st.dataframe(rows, hide_index=True, width="stretch", height="content", column_config=links)
@@ -261,7 +275,7 @@ def render_ireland(path):
     pairs = period_rows(data, period)
     manager = None
     if view == "Underlying firms":
-        manco = right.selectbox("ManCo", list(MANCOS), index=None, placeholder="Carne and Waystone")
+        manco = right.selectbox("ManCo", list(MANCOS), index=None, placeholder="All reviewed platforms")
         render_firms(st, path, data, period, manco)
         render_source(st)
         return

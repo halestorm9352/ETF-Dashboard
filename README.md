@@ -19,7 +19,8 @@ the original monthly reports for verification. See
 [coverage and sources](docs/global/provider-audit.md#extended-irish-sample).
 
 **Underlying firms** shows separately documented investment managers
-behind Carne and Waystone approvals. Choose All 18 months for the full
+behind selected Carne, Waystone, HANetf, FundRock, IQ-EQ and Allfunds
+approvals. Choose All 18 months for the full
 review sample. Unverified roles remain separate from rankings.
 
 - Live site: [etfdash.streamlit.app](https://etfdash.streamlit.app/)
