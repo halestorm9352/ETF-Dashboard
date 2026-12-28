@@ -13,7 +13,9 @@ snapshot. It is not a price, portfolio, or holdings dashboard.
 UCITS sub-fund approvals, January 2025 through June 2026. Filter by
 management company and compare depositaries across half-years. Select
 **Manager concentration** to see each bank's largest relationship and
-choose a depositary for its breakdown by management company. See
+choose a depositary for its breakdown by management company. **Relationship
+history** separates first observations from repeat pairings and links to
+the original monthly reports for verification. See
 [coverage and sources](docs/global/provider-audit.md#extended-irish-sample).
 
 - Live site: [etfdash.streamlit.app](https://etfdash.streamlit.app/)

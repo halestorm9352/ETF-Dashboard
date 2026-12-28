@@ -140,6 +140,39 @@ Across all 18 reports, State Street has 14 managers, led by BlackRock
 Asset Management Ireland (40/113). BNY has nine, led by Invesco
 Investment Management (23/103). February gaps can affect both measures.
 
+### Relationship history and spot checks
+
+Use Ireland | Depositaries > Relationship history. Select a bank or leave
+all selected, then choose a pair to open original CBI reports. The trail
+includes earlier months through the selected period end. The summary counts
+only approvals inside the selection. January 2025 starts the sample, so
+windows starting then have no prior comparison. Keep the February 2026
+gap open. Only matched pairs of named companies enter history.
+
+| Reports | Active pairs | First observed in sample vs prior reports | Approvals on those pairs |
+| --- | ---: | ---: | ---: |
+| Jan-Jun 2025 | 30 | Baseline | N/A |
+| Jul-Dec 2025 | 38 | 19 | 55 |
+| Jan-Jun 2026 | 29 | 5 | 6 |
+
+Spot-check page 1 of each PDF, UCITS sub-funds, not new schemes.
+Counts are approvals under matching reported manager and depositary names.
+The five first observations in Jan-Jun 2026 were checked against these blocks:
+
+- [March](https://www.centralbank.ie/docs/default-source/regulation/industry-market-sectors/funds/statistics/monthly-authorised-funds-march-2026.pdf):
+  Carne / Citi (Connect ETFs). Carne / J.P. Morgan also appears under
+  PassIM with a non-ETF name, outside this sample.
+- [May](https://www.centralbank.ie/docs/default-source/regulation/industry-market-sectors/funds/statistics/monthly-list-authorised-funds-may-2026.pdf):
+  Carne / J.P. Morgan (CoinShares; spelling variants) and UBS Asset
+  Management (Europe) / State Street (LSAM SF 3 and UBS (Irl) ETF).
+  See the UBS succession caveat above.
+- [June](https://www.centralbank.ie/docs/default-source/regulation/industry-market-sectors/funds/statistics/monthly-list-authorised-funds-june-2026.pdf):
+  BNP Paribas Asset Management Europe / State Street and Investlinx / Caceis.
+
+These checks confirm presence, not appointment dates or absence from
+other reports outside this sample. The 24 repeat pairs account for 102
+of the 108 matched H1 2026 approvals.
+
 ## Administrator and transfer agent evidence
 
 - [iShares II plc interim report, April 2026, directory](https://www.blackrock.com/gls-download/literature/interim-report/ishares-ii-plc-2026-en-gb-interim-report.pdf#page=3):

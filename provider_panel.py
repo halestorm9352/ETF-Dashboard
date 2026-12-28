@@ -7,6 +7,87 @@ from collections import Counter
 PERIODS = {"Jan-Jun 2026": ("2026-01", "2026-06"), "Jul-Dec 2025": ("2025-07", "2025-12"),
            "Jan-Jun 2025": ("2025-01", "2025-06"), "All 18 months": ("2025-01", "2026-06")}
 
+CBI_BASE = "https://www.centralbank.ie/docs/default-source/regulation/industry-market-sectors/funds/statistics/"
+# Names on the CBI site are irregular, including 'monthy' in three files.
+REPORTS = {
+    "2025-01": "monthly-list-authorised-funds---january-2025.pdf",
+    "2025-02": "monthly-list-authorised-funds-february-2025.pdf",
+    "2025-03": "monthly-list-authorised-funds-march-2025.pdf",
+    "2025-04": "monthly-list-authorised-funds-april-2025.pdf",
+    "2025-05": "monthly-list-authorised-funds-may-2025.pdf",
+    "2025-06": "monthly-list-authorised-funds---june-2025.xlsx",
+    "2025-07": "monthy-list-authorised-funds---july-2025.xlsx",
+    "2025-08": "monthly-list-authorised-funds---august-2025.xlsx",
+    "2025-09": "monthly-list-authorised-funds---september-2025.xlsx",
+    "2025-10": "monthy-list-authorised-funds---october-2025.xlsx",
+    "2025-11": "monthy-list-authorised-funds---november-2025.xlsx",
+    "2025-12": "monthly-list-authorised-funds---december-2025.xlsx",
+    "2026-01": "monthly-list-authorised-funds---january-2026.pdf",
+    "2026-02": "monthly-list-authorised-funds---february-2026.pdf",
+    "2026-03": "monthly-authorised-funds-march-2026.pdf",
+    "2026-04": "monthly-list-authorised-funds-april-2026.pdf",
+    "2026-05": "monthly-list-authorised-funds-may-2026.pdf",
+    "2026-06": "monthly-list-authorised-funds-june-2026.pdf",
+}
+
+
+def relationship_history(data, period, bank=None):
+    """One row per active pair, using only evidence through the selected end."""
+    start, end = PERIODS[period]
+    months = sorted(month for month in data if month <= end)
+    history = {}
+    for month in months:
+        for manager, provider, n in data[month]:
+            if not manager or not provider or (bank and provider != bank):
+                continue
+            history.setdefault((manager, provider), Counter())[month] += n
+    rows = []
+    for (manager, provider), counts in history.items():
+        selected = sum(n for month, n in counts.items() if month >= start)
+        if not selected:
+            continue
+        first = min(counts)
+        status = ("Baseline" if months[0] >= start else
+                  "Previously seen" if first < start else "First observed")
+        rows.append({"Management company": manager, "Depositary": provider,
+                     "History": status, "First report": first, "Approvals": selected})
+    rows.sort(key=lambda r: (r["History"], -r["Approvals"], r["Management company"], r["Depositary"]))
+    return rows, history
+
+
+def render_history(st, data, period, bank):
+    rows, history = relationship_history(data, period, bank)
+    if not rows:
+        st.info("No named pairs for this selection.")
+        return
+    baseline = rows[0]["History"] == "Baseline"
+    first = [r for r in rows if r["History"] == "First observed"]
+    a, b, c = st.columns(3)
+    a.metric("Active pairs", len(rows))
+    b.metric("First observed", "N/A" if baseline else len(first))
+    c.metric("First-observed approvals" if not baseline else "Baseline approvals",
+             sum(r["Approvals"] for r in (rows if baseline else first)))
+    if baseline:
+        st.caption("Baseline: no earlier reports in the sample for comparison.")
+    else:
+        st.caption("First observed means no earlier ETF-named approval for this pair since January 2025, "
+                   "not a new appointment. Counts include all selected approvals on those pairs. "
+                   "February 2026 has 30 unmatched approvals. Changes of legal name can create new pairs.")
+    st.dataframe(rows, hide_index=True, width="stretch")
+    if any(r["Management company"] == "UBS ASSET MANAGEMENT (EUROPE) S.A."
+           and r["Depositary"].startswith("State Street") for r in first):
+        st.caption("UBS / State Street: possible manager succession. The prior UBS Irish manager "
+                   "also appeared with State Street in 2025.")
+    choices = [(r["Management company"], r["Depositary"]) for r in rows]
+    pair = st.selectbox("Check a pair against the reports", choices, format_func=lambda p: " / ".join(p))
+    st.caption("Full history through the selected end. In each CBI report, check the UCITS sub-fund "
+               "approvals section for ETF-named entries under the matching umbrella providers.")
+    trail = [{"Month": month, "Approvals": n, "CBI report": CBI_BASE + REPORTS[month]}
+             for month, n in history[pair].items()]
+    st.dataframe(trail, hide_index=True, height="content", width="stretch", column_config={
+        "CBI report": st.column_config.LinkColumn(display_text="Open original"),
+    })
+
 
 def period_rows(data, period):
     start, end = PERIODS[period]
@@ -116,12 +197,19 @@ def render_ireland(path):
     st.subheader("Irish depositary rankings")
     st.caption("ETF-named UCITS sub-fund approvals, January 2025 to June 2026. "
                "Historical sample, not live listings, AUM or confirmed mandate wins.")
-    show_mix = st.radio("Depositary view", ["Rankings", "Manager concentration"],
-                        horizontal=True, label_visibility="collapsed") == "Manager concentration"
+    view = st.radio("Depositary view", ["Rankings", "Manager concentration", "Relationship history"],
+                    horizontal=True, label_visibility="collapsed")
+    show_mix = view == "Manager concentration"
     left, right = st.columns([1, 2])
     period = left.selectbox("Report period", list(PERIODS))
     pairs = period_rows(data, period)
     manager = None
+    if view == "Relationship history":
+        banks = sorted({b for m, b, _ in pairs if m and b}, key=str.casefold)
+        bank = right.selectbox("Depositary", banks, index=None, placeholder="All depositaries")
+        render_history(st, data, period, bank)
+        render_source(st)
+        return
     if not show_mix:
         managers = sorted({m for m, _, _ in pairs if m}, key=str.casefold)
         manager = right.selectbox("Management company", managers, index=None, placeholder="All companies")
@@ -164,6 +252,10 @@ def render_ireland(path):
             })
         else:
             st.caption("A comparison requires matched approvals in both periods.")
+    render_source(st)
+
+
+def render_source(st):
     st.caption("Derived from [Central Bank of Ireland monthly reports]"
                "(https://www.centralbank.ie/regulation/industry-market-sectors/funds). "
                "Each approval is assigned to the depositary reported for its umbrella. "

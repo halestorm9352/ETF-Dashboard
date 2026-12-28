@@ -7,12 +7,37 @@ from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font
 
-from provider_panel import concentration, manager_mix, momentum, summarize
+from provider_panel import REPORTS, concentration, manager_mix, momentum, relationship_history, summarize
 from scripts.irish_approvals import approval_rows, read_workbook
 from scripts.irish_providers import aggregate, build
 
 
 class IrishProvidersTests(unittest.TestCase):
+    def test_history_observation_window_and_filter(self):
+        data = {"2026-01": [["A", "X", 9]],
+                "2025-07": [["A", "X", 2], ["A", "Y", 1], ["B", "X", 3]],
+                "2025-01": [["A", "X", 1], ["B", "", 1], ["", "X", 2]],
+                "2025-12": [["B", "X", 4]]}
+        rows, history = relationship_history(data, "Jul-Dec 2025", "X")
+        self.assertEqual([(r["History"], r["First report"], r["Approvals"]) for r in rows],
+                         [("First observed", "2025-07", 7), ("Previously seen", "2025-01", 2)])
+        self.assertEqual(history["A", "X"], {"2025-01": 1, "2025-07": 2})
+        self.assertEqual(relationship_history(data, "Jan-Jun 2025")[0][0]["History"], "Baseline")
+        self.assertEqual(relationship_history({}, "Jan-Jun 2026"), ([], {}))
+
+    def test_report_history_reconciles(self):
+        data = json.loads((Path(__file__).resolve().parents[1] / "data/irish_providers.json").read_text("utf-8"))
+        self.assertEqual(set(data), set(REPORTS))
+        self.assertEqual(len(set(REPORTS.values())), 18)
+        for period, expected in [("Jan-Jun 2025", (30, 0, 110, 0)),
+                                 ("Jul-Dec 2025", (38, 19, 163, 55)),
+                                 ("Jan-Jun 2026", (29, 5, 108, 6)),
+                                 ("All 18 months", (54, 0, 381, 0))]:
+            rows, _ = relationship_history(data, period)
+            first = [r for r in rows if r["History"] == "First observed"]
+            self.assertEqual((len(rows), len(first), sum(r["Approvals"] for r in rows),
+                              sum(r["Approvals"] for r in first)), expected)
+
     def test_concentration_ties_and_unknowns(self):
         rows = [["B", "X", 3], ["A", "X", 2], ["A", "X", 1], ["", "X", 4],
                 ["A", "", 50], ["", "Y", 2]]

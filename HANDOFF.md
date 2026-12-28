@@ -1100,3 +1100,16 @@ rows including ties. AppTest: BNY 103 across nine, then back to rankings.
 Sprint publication authorized. Verify the new mode on Streamlit.
 Rollback by reverting this commit. February gaps remain unresolved;
 do not interpret activity as contracts or revenue.
+
+### Irish relationship history, 2026-12-28
+
+Base b50da46, concentration mode confirmed live including BNY selection.
+History uses existing aggregates only, no outreach or register extracts.
+18 original CBI links checked for successful document responses. All
+six approvals on five first-observed H1 2026 pairs checked against
+March, May and June PDFs. See [spot checks](docs/global/provider-audit.md#relationship-history-and-spot-checks).
+AppTest: 29 active, 5 first, 6 approvals on those pairs; all months
+54 pairs / 381 approvals. 176 tests passed. No US data changes.
+Sprint release approved; verify public mode and source trail. Revert
+the isolated history commit for rollback. February gaps, entity changes
+and pre-sample history still limit any claims of new business.
