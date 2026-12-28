@@ -416,7 +416,7 @@ st.markdown(
 us, ireland = st.tabs(["US Filings", "Ireland | Depositaries"])
 with ireland:
     # Cloud can pick up the new aggregate before restarting the Python module.
-    if not hasattr(provider_panel, "render_firms"):
+    if not hasattr(provider_panel, "reviewed_approvals"):
         importlib.reload(provider_panel)
     st.fragment(provider_panel.render_ireland)(PROJECT_ROOT / "data" / "irish_providers.json")
 

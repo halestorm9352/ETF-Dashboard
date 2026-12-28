@@ -8,12 +8,44 @@ from openpyxl import Workbook
 from openpyxl.styles import Font
 
 from provider_panel import REPORTS, concentration, manager_mix, momentum, relationship_history, summarize
-from provider_panel import underlying_firms
+from provider_panel import DEPOSITARIES, MANCOS, underlying_firms
 from scripts.irish_approvals import approval_rows, read_workbook
-from scripts.irish_providers import aggregate, build
+from scripts.irish_providers import aggregate, build, verify_roles
 
 
 class IrishProvidersTests(unittest.TestCase):
+    def setUp(self):
+        self.claim = ["2025-03", "HANetf", "JPM", "Example ICAV", "Firm", [[2, "Alpha"]], ""]
+        self.source = {"as_of": "2025-04-30", "url": "https://example.org/report.pdf"}
+        self.evidence = {"sources": {"Example ICAV": self.source}, "reviewed": [self.claim]}
+        self.child = dict(umbrella="Example ICAV", fund="Alpha ETF", etf_in_name=True,
+                          manager=MANCOS["HANetf"], depositary=DEPOSITARIES["JPM"])
+
+    def test_duplicate_rejected_even_with_room_in_bucket(self):
+        data = {"2025-03": aggregate([self.child, self.child])}
+        self.evidence["reviewed"].append(self.claim[:4] + ["Other firm", [[2, "Beta"]], ""])
+        with self.assertRaisesRegex(ValueError, "duplicate approval"):
+            underlying_firms(data, self.evidence, "All 18 months")
+
+    def test_reference_counts_non_etf_children_and_checks_provider_and_product(self):
+        rows = [dict(self.child, etf_in_name=False), self.child]
+        self.assertEqual(verify_roles(self.evidence, {"2025-03": rows}), 1)
+        for change in ({"fund": "Beta ETF"}, {"umbrella": "Other ICAV"}, {"manager": "Other"},
+                       {"depositary": None}, {"etf_in_name": False}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_roles(self.evidence, {"2025-03": [rows[0], dict(self.child, **change)]})
+
+    def test_reject_invalid_references_and_sources(self):
+        for refs in ([], 1, [[0, "A"]], [[True, "A"]], [[2, ""]], [[2, "A"], [2, "A"]]):
+            self.claim[5] = refs
+            with self.subTest(refs=refs), self.assertRaises(ValueError):
+                underlying_firms({}, self.evidence, "Jan-Jun 2026")
+        self.claim[5] = [[2, "Alpha"]]
+        for key, value in (("url", ""), ("as_of", "2025-02-31")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                underlying_firms({}, dict(self.evidence, sources={
+                    "Example ICAV": dict(self.source, **{key: value})}), "Jan-Jun 2026")
+
     def test_documented_roles_do_not_spill_across_approvals(self):
         base = Path(__file__).resolve().parents[1] / "data"
         data = json.loads((base / "irish_providers.json").read_text("utf-8"))

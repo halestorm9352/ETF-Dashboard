@@ -1171,3 +1171,18 @@ June Janus report encoded URL failed direct checks, CoinShares/Vident
 secondary lead only, M&G appointment needs named supplement. No outreach.
 178 tests passed. No publication before independent review and Justin approval.
 Preserve the prior local AGENTS.md usage reminder separately.
+
+### Irish approval references
+
+Justin authorized the reviewed six-platform release. GitHub main confirmed
+at b1844ab; public Streamlit refresh not independently confirmed. Follow-up
+on sync-main only: [fund-level controls](docs/global/provider-audit.md#approval-references)
+replace counts with distinct report references. All 18 monthly aggregates
+matched using UTF-8; 23/23 references passed the source check. 181 tests
+passed and all 28 filter results matched b1844ab. Revert evidence and code
+together if necessary. No US data changes. Approval for this push still needed.
+
+Next: Sol research only, HANetf 36 pending. Prioritize the two other ODDO
+BHF funds and four BlueSphere supplements. Keep June chronology conflicts
+and February unmatched banks visible in review. Record fund, role, URL,
+page, date and position, not inferred winners. Astra reviews before release.

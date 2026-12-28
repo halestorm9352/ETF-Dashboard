@@ -35,6 +35,27 @@ def aggregate(rows):
     return [[manager, bank, n] for (manager, bank), n in sorted(counts.items())]
 
 
+def verify_roles(evidence, reports):
+    """Check the cited positions against original reports without retaining source rows."""
+    from provider_panel import reviewed_approvals
+
+    checked = 0
+    for month, manager, bank, source, firm, positions, _ in reviewed_approvals(evidence):
+        umbrella = source.split(" (", 1)[0]
+        if umbrella == "Janus Henderson ICAV" and month < "2025-09":
+            umbrella = "Tabula ICAV"  # September 2025 rename, financial report p.81.
+        rows = reports[month]
+        for position, product in positions:
+            if position > len(rows):
+                raise ValueError(f"Missing approval: {month}/{position}")
+            row = rows[position - 1]
+            if (row["umbrella"] != umbrella or product.casefold() not in row["fund"].casefold()
+                    or aggregate([row]) != [[manager, bank, 1]]):
+                raise ValueError(f"Approval does not match {firm}: {month}/{position}")
+            checked += 1
+    return checked
+
+
 def build(reports):
     result = {}
     for filename, rows in reports:
@@ -54,6 +75,15 @@ def build(reports):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-roles", type=Path, help="Check manager evidence instead of producing aggregates")
     parser.add_argument("reports", type=Path, nargs="+")
     args = parser.parse_args()
+    if args.verify_roles:
+        from provider_panel import REPORTS
+
+        months = {name: month for month, name in REPORTS.items()}
+        evidence = json.loads(args.verify_roles.read_text("utf-8"))
+        reports = {months[path.name]: read_report(path) for path in args.reports}
+        print(f"Checked {verify_roles(evidence, reports)} approval references")
+        raise SystemExit
     print(build((path.name, read_report(path)) for path in args.reports), end="")

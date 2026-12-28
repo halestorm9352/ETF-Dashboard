@@ -189,6 +189,28 @@ the report date as the appointment date.
   and November Mexico government bond use different investment managers.
   Do not project either across the ICAV.
 
+### Approval references
+
+Each reviewed entry uses [month, ManCo, bank, source key, firm, references, note].
+Replace manually entered counts with one [position, distinguishing name fragment]
+per approval. Count UCITS sub-fund children from 1 in read_report order **before**
+ETF filtering. Month and position identify a report observation, not a permanent
+fund or a sheet row. Recheck positions if a source changes. Do not commit raw reports.
+The panel rejects repeated references and checks totals against provider buckets.
+
+Before release run the following with original CBI filenames outside Git:
+
+```powershell
+python -m scripts.irish_providers --verify-roles data/irish_manager_evidence.json $reports
+```
+
+This checks each ETF, name fragment, umbrella (including the Tabula rename),
+ManCo and bank. Use a unique product fragment. Independently verify the actual
+investment-manager appointment, document date and page; a position match
+does not prove the role. Keep six June 2026 HANetf II approvals pending:
+the report dates their parent August 22 after the June 5/9 approvals.
+Do not infer chronology. Keep February's three unmatched banks separate.
+
 ### Second role review
 
 Coverage 23/67 across six selected ManCos. This is not a classification

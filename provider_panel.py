@@ -2,6 +2,8 @@
 
 import json
 from collections import Counter
+from datetime import date
+from urllib.parse import urlsplit
 
 
 PERIODS = {"Jan-Jun 2026": ("2026-01", "2026-06"), "Jul-Dec 2025": ("2025-07", "2025-12"),
@@ -200,6 +202,26 @@ DEPOSITARIES = {"Northern Trust": "Northern Trust Fiduciary Services (Ireland) L
                 "JPM": "J.P. Morgan SE, Dublin Branch"}
 
 
+def reviewed_approvals(evidence):
+    """References are one-based UCITS child positions before filtering, not permanent IDs."""
+    seen = set()
+    for month, label, bank, umbrella, firm, positions, note in evidence["reviewed"]:
+        source = evidence["sources"][umbrella]
+        url = urlsplit(source["url"])
+        if url.scheme != "https" or not url.hostname or not isinstance(firm, str) or not firm.strip():
+            raise ValueError("Missing manager or supporting source")
+        date.fromisoformat(source["as_of"])
+        if month not in REPORTS or not isinstance(positions, list) or not positions:
+            raise ValueError("Missing approval references")
+        for position, product in positions:
+            if not isinstance(product, str) or not product.strip():
+                raise ValueError("Missing fund name check")
+            if type(position) is not int or position < 1 or (month, position) in seen:
+                raise ValueError(f"Invalid or duplicate approval: {month}/{position}")
+            seen.add((month, position))
+        yield month, MANCOS[label], DEPOSITARIES[bank], umbrella, firm, positions, note
+
+
 def underlying_firms(data, evidence, period, manco=None):
     """Subtract reviewed aggregate counts, never project an umbrella role to other months."""
     start, end = PERIODS[period]
@@ -211,10 +233,11 @@ def underlying_firms(data, evidence, period, manco=None):
                     remaining[month, manager, bank] += count
     total = remaining.total()
     rows = []
-    for month, label, bank, umbrella, firm, count, note in evidence["reviewed"]:
-        if not start <= month <= end or (manco and manco != label):
+    for month, manager, bank, umbrella, firm, positions, note in reviewed_approvals(evidence):
+        if not start <= month <= end or (manco and manager != MANCOS[manco]):
             continue
-        key = month, MANCOS[label], DEPOSITARIES[bank]
+        count = len(positions)
+        key = month, manager, bank
         if not 0 < count <= remaining[key]:
             raise ValueError("Role evidence exceeds matching approvals")
         remaining[key] -= count
