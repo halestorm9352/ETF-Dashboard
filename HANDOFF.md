@@ -1088,3 +1088,15 @@ Deployment check: GitHub main 2b5c22d. Production read 411/381 but
 served the old panel without the comparison after browser refresh.
 Guard the panel import in app.py like app_data, reloading only if
 the comparison function is absent. Check the heading on Streamlit.
+
+### Irish manager concentration, 2026-12-28
+
+Base e7221a1 verified live: comparison changed from 163/163 to
+110/110 prior matches when switching periods. Added manager counts,
+top names, individual share and depositary drill-down to the Irish tab
+using the existing 381 matched approvals. No new source or US data.
+174 tests passed; pandas pivot independently reconciled 50 provider-period
+rows including ties. AppTest: BNY 103 across nine, then back to rankings.
+Sprint publication authorized. Verify the new mode on Streamlit.
+Rollback by reverting this commit. February gaps remain unresolved;
+do not interpret activity as contracts or revenue.

@@ -7,12 +7,37 @@ from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font
 
-from provider_panel import momentum, summarize
+from provider_panel import concentration, manager_mix, momentum, summarize
 from scripts.irish_approvals import approval_rows, read_workbook
 from scripts.irish_providers import aggregate, build
 
 
 class IrishProvidersTests(unittest.TestCase):
+    def test_concentration_ties_and_unknowns(self):
+        rows = [["B", "X", 3], ["A", "X", 2], ["A", "X", 1], ["", "X", 4],
+                ["A", "", 50], ["", "Y", 2]]
+        _, _, ranking, links = summarize(rows)
+        self.assertEqual(manager_mix(links, "X"), [("A", 3), ("B", 3)])
+        first, second = concentration(ranking, links)
+        self.assertEqual(first, {"Depositary": "X", "Approvals": 10, "Managers": 2,
+                                 "Largest share": 30, "Top manager": "A, B"})
+        self.assertIsNone(second["Largest share"])
+        self.assertEqual(second["Managers"], 0)
+        self.assertEqual(concentration([], {}), [])
+
+    def test_concentration_reconciles_across_periods(self):
+        data = json.loads((Path(__file__).resolve().parents[1] / "data/irish_providers.json").read_text("utf-8"))
+        for start, expected in [("2025", (113, 14, 40)), ("2026", (28, 7, 14))]:
+            _, matched, ranking, links = summarize([r for k, rows in data.items() if k >= start for r in rows])
+            result = concentration(ranking, links)
+            self.assertEqual(sum(row["Approvals"] for row in result), matched)
+            for row in result:
+                mix = manager_mix(links, row["Depositary"])
+                self.assertEqual(sum(n for _, n in mix), row["Approvals"])
+            top = result[0]
+            self.assertTrue(top["Depositary"].startswith("State Street"))
+            self.assertEqual((top["Approvals"], top["Managers"], manager_mix(links, top["Depositary"])[0][1]), expected)
+
     def test_delayed_provider_block(self):
         lines = [
             (1, "UCITS Sub Funds Approved in August 2025", "", "", "", "", True),

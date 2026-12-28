@@ -127,6 +127,19 @@ In H1 2026 vs H2 2025, U.S. Bank Europe went from 2 to 10 (all HANetf
 Management), HSBC Continental Europe from 8 to 12 (Amundi Ireland 5 to
 11, Waystone 3 to 1). Neither implies ten or twelve separate contracts.
 
+### Manager concentration
+
+Count distinct named management companies per matched depositary over the
+selected period. Divide the largest individual manager's approvals by the
+depositary's approvals, not the market total. Repeated months count toward
+volume, not extra relationships. Tied leaders share the same individual
+percentage. Unknown managers contribute to volume only. Names are not
+client IDs, and activity in this sample does not measure revenue exposure.
+
+Across all 18 reports, State Street has 14 managers, led by BlackRock
+Asset Management Ireland (40/113). BNY has nine, led by Invesco
+Investment Management (23/103). February gaps can affect both measures.
+
 ## Administrator and transfer agent evidence
 
 - [iShares II plc interim report, April 2026, directory](https://www.blackrock.com/gls-download/literature/interim-report/ishares-ii-plc-2026-en-gb-interim-report.pdf#page=3):

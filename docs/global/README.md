@@ -9,7 +9,7 @@ not schedule jobs or commit to release dates.
 Review the [18-month Irish sample](provider-audit.md#extended-irish-sample),
 [ECB backtest](backtest.md) and [monthly changes](monthly-changes.md).
 See [provider audit](provider-audit.md) for March UBS succession and
-Irish depositary concentration and half-year changes. August 2025
+Irish depositary rankings, manager concentration and half-year changes. August 2025
 Vanguard links recovered. Next, verify remaining February links
 and August classification changes before interpreting gains. No automatic launch alerts.
 Keep the register and eRegister drafts unsent. Justin authorized publication

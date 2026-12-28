@@ -13,6 +13,26 @@ def period_rows(data, period):
     return [row for month, rows in data.items() if start <= month <= end for row in rows]
 
 
+def manager_mix(relationships, bank):
+    """Named management companies for one bank; missing labels are not a company."""
+    counts = [(manager, n) for (manager, provider), n in relationships.items()
+              if provider == bank and manager]
+    return sorted(counts, key=lambda item: (-item[1], item[0]))
+
+
+def concentration(ranking, relationships):
+    rows = []
+    for item in ranking:
+        bank, total = item["Depositary"], item["Approvals"]
+        mix = manager_mix(relationships, bank)
+        top = mix[0][1] if mix else 0
+        leaders = [manager for manager, n in mix if n == top]
+        rows.append({"Depositary": bank, "Approvals": total, "Managers": len(mix),
+                     "Largest share": 100 * top / total if mix else None,
+                     "Top manager": ", ".join(leaders) or "Unknown"})
+    return rows
+
+
 def momentum(previous, current, manager=None):
     """Compare matched shares, bounding each bank independently over all missing links."""
     def counts(rows):
@@ -64,6 +84,25 @@ def summarize(pairs, manager=None):
     return total, matched, ranking, relationships
 
 
+def render_concentration(st, ranking, relationships, bank):
+    st.caption("Managers are distinct reported companies, not corporate groups. Largest share "
+               "is one manager's share of that depositary's matched approvals. Ties show each leader.")
+    st.dataframe(concentration(ranking, relationships), hide_index=True, width="stretch",
+                 height="content", column_config={
+                     "Largest share": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f%%"),
+                 })
+    st.markdown(f"**{bank}**")
+    mix = manager_mix(relationships, bank)
+    missing = relationships.get(("", bank), 0)
+    if missing:
+        mix.append(("Unknown manager", missing))
+    total = sum(n for _, n in mix)
+    st.dataframe([{"Management company": name, "Approvals": n, "Share": 100 * n / total}
+                  for name, n in mix], hide_index=True, height="content", width="stretch",
+                 column_config={"Management company": st.column_config.TextColumn(width="large"),
+                                "Share": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f%%")})
+
+
 def render_ireland(path):
     import streamlit as st
     import pandas as pd
@@ -77,12 +116,18 @@ def render_ireland(path):
     st.subheader("Irish depositary rankings")
     st.caption("ETF-named UCITS sub-fund approvals, January 2025 to June 2026. "
                "Historical sample, not live listings, AUM or confirmed mandate wins.")
+    show_mix = st.radio("Depositary view", ["Rankings", "Manager concentration"],
+                        horizontal=True, label_visibility="collapsed") == "Manager concentration"
     left, right = st.columns([1, 2])
     period = left.selectbox("Report period", list(PERIODS))
     pairs = period_rows(data, period)
-    managers = sorted({m for m, _, _ in pairs if m}, key=str.casefold)
-    manager = right.selectbox("Management company", managers, index=None, placeholder="All companies")
+    manager = None
+    if not show_mix:
+        managers = sorted({m for m, _, _ in pairs if m}, key=str.casefold)
+        manager = right.selectbox("Management company", managers, index=None, placeholder="All companies")
     total, matched, ranking, relationships = summarize(pairs, manager)
+    if ranking and show_mix:
+        bank = right.selectbox("Depositary breakdown", [r["Depositary"] for r in ranking])
     a, b, c = st.columns(3)
     a.metric("Approvals", total)
     b.metric("Depositary matched", matched)
@@ -90,7 +135,9 @@ def render_ireland(path):
     if total > matched:
         st.caption("Unmatched approvals are excluded from shares. February 2026 separates "
                    "depositaries from fund rows; missing links could change the ranking.")
-    if ranking:
+    if ranking and show_mix:
+        render_concentration(st, ranking, relationships, bank)
+    elif ranking:
         st.dataframe(ranking, hide_index=True, width="stretch", height="content", column_config={
             "Depositary": st.column_config.TextColumn(width="large"),
             "Matched share": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f%%"),
@@ -102,7 +149,7 @@ def render_ireland(path):
     else:
         st.info("No direct depositary matches for this selection.")
     prior = {"Jan-Jun 2026": "Jul-Dec 2025", "Jul-Dec 2025": "Jan-Jun 2025"}.get(period)
-    if prior:
+    if prior and not show_mix:
         previous = period_rows(data, prior)
         changes = momentum(previous, pairs, manager)
         st.markdown(f"**Share movement vs {prior}**")

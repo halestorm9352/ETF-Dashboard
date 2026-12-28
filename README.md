@@ -11,7 +11,9 @@ snapshot. It is not a price, portfolio, or holdings dashboard.
 
 **Ireland | Depositaries** is a separate historical view of ETF-named
 UCITS sub-fund approvals, January 2025 through June 2026. Filter by
-management company and compare depositaries across half-years. See
+management company and compare depositaries across half-years. Select
+**Manager concentration** to see each bank's largest relationship and
+choose a depositary for its breakdown by management company. See
 [coverage and sources](docs/global/provider-audit.md#extended-irish-sample).
 
 - Live site: [etfdash.streamlit.app](https://etfdash.streamlit.app/)
