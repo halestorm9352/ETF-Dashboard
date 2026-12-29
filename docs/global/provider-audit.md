@@ -225,7 +225,7 @@ Historical checkpoint only. See [current coverage](#current-coverage) below.
 Coverage 23/67 across six selected ManCos. This is not a classification
 of every appointment as outsourced. Keep the legal ManCo and the reported
 depositary unchanged. A named investment manager need not be the sponsor,
-promoter or decision-maker. Dates are document dates, not asserted hire dates.
+promoter or decision-maker. Evidence dates are not asserted hire dates.
 
 - Waystone 15/18: name changes in the Janus Henderson report (PDF p.81)
   tie three Tabula approvals to the directory (p.3). December high yield
@@ -244,8 +244,9 @@ promoter or decision-maker. Dates are document dates, not asserted hire dates.
 
 #### Current coverage
 
-55/67 (12 pending): HANetf 34/38, Waystone 15/18, Carne 1/3, FundRock
-2/3, Allfunds 2/4 and IQ-EQ 1/1. The 18 reports contain 411 ETF-name
+Published baseline 4d44810: 55/67 (12 pending). Factory Droid cleared this release at
+57/67 (10 pending): HANetf 34/38, Waystone 15/18, Carne 1/3, FundRock
+3/3, Allfunds 3/4 and IQ-EQ 1/1. The 18 reports contain 411 ETF-name
 matches, 381 with depositaries. In the [evidence file](../../data/irish_manager_evidence.json)
 each supplement has its own date and PDF page 4 investment-manager clause.
 BlueSphere's September interim pp.3,5-6 names KBC for the three cited
@@ -254,10 +255,45 @@ September 30 is the period end, not a publication date.
 Fundstrat Capital LLC is discretionary sub-manager under Tidal (p.4).
 Do not count it again. Preserve Elavon separately from U.S. Bank Europe.
 
-Pending from manager coverage (report positions, not calendar dates):
+Independently reviewed product checks:
+
+- September 2025 position 12: [Absolute Luxury KID, Product, p.1](https://apigateway.adx.ae/adx/cdn/1.0/content/download/4667060#page=1)
+  produced September 12, IE000UK8D8Q4, explicitly distinguishes FundRock
+  from Lunate Capital Limited. Preserve Chimera UCITS ICAV, FundRock and
+  BNY Mellon at approval. The [October 2026 factsheet pp.1-2](https://etfsapi.lunate.com/files/etf/LUXURY_Factsheet-October-2026.pdf#page=1)
+  confirms the same ISIN and investment manager but names Waystone Management
+  Co. and Lunate UCITS ICAV. GLEIF links [fund C555286](https://api.gleif.org/api/v1/lei-records/984500653DDBD9A10E97)
+  to [its umbrella](https://api.gleif.org/api/v1/lei-records/984500653DDBD9A10E97/umbrella-fund).
+  [C188915](https://api.gleif.org/api/v1/lei-records/6354009GHIKWFEXUEF27)
+  changed legal name from Chimera to Lunate UCITS ICAV effective July 1,
+  recorded July 7, 2026. Neither date establishes when or how the ManCo changed.
+- April 2026 position 50: [Quoniam USD acc IE000DUSV4J5](https://www.quoniam.com/fonds/IE000DUSV4J5/)
+  Portfoliomanagement and legal notice explicitly name Quoniam Asset
+  Management GmbH. November 30 is the rolling data date, not publication
+  or appointment. The page names Waystone Management Company (IE) Limited,
+  unlike the April CBI Allfunds field. Preserve both; no claim of a transfer
+  or simultaneous roles. [Quoniam's August 2026 presentation](https://www.quoniam.com/wp-content/uploads/2026/08/Quoniam-ETFs.pdf#page=17)
+  p.17 ties this ISIN to Waystone and BBH (custodian); pp.18-20 identify
+  Allsolutions ETF ICAV, this sub-fund, May 13 inception and July portfolio
+  data. Page 28 explicitly identifies Quoniam as investment manager of
+  the covered sub-funds. [GLEIF C578266](https://api.gleif.org/api/v1/lei-records/63670051FM9WO4VUVO61)
+  matches April 23 creation and the [Allsolutions umbrella](https://api.gleif.org/api/v1/lei-records/63670051FM9WO4VUVO61/umbrella-fund).
+  Count manager identification only. The April approval remains Allfunds
+  with BBH as CBI depositary; no April Quoniam appointment is established.
+
+Factory Droid closed its timing-clarity hold after verifying all 28 selections.
+The panel labels the historical ManCo and CBI report month separately
+from evidence dates, and warns only when April position 50 is included.
+Evidence dates may be document dates, period ends or rolling product dates.
+
+Pending from local manager coverage (report positions, not calendar dates):
 
 - Carne 2025-01/21 and 2026-05/29; Waystone 2025-11/60, 2026-03/49
-  and 2026-06/42; FundRock 2025-09/12; Allfunds 2025-07/14 and 2026-04/50.
+  and 2026-06/42; Allfunds 2025-07/14 Quantum Computing and Machine Learning.
+  [GLEIF 636700N7GPFZ6D2BWP03](https://api.gleif.org/api/v1/lei-records/636700N7GPFZ6D2BWP03)
+  C559317, created July 7, 2025: ANNULLED registration, no prior name
+  returned. Not evidence of termination, a rename or a role. Do not
+  substitute Chimera's quantum ETF or extrapolate Quoniam.
 
 - February positions 28-30: unmatched banks. Drone and Nuclear have
   differently named leads; Ukraine has a [May 29 supplement](https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Ukraine%20Reconstruction%20UCITS%20ETF%20-%20%2029%20May%202026%2880173234.28%29.pdf#page=4)

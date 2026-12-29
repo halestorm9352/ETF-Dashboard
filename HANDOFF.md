@@ -1243,11 +1243,76 @@ findings resolved. Factory independently confirmed the counts above,
 correction required for this release. Justin authorized publication of
 the five reviewed commits and release documentation. Merged scheduled
 SQLite-only commit 6c2dd96 without rewriting the reviewed history.
-Public acceptance: check US dashboard, Irish totals and Underlying firms
-(All 18 months: 55/67 across platforms, 34/38 HANetf).
+Published and live-checked at 4d44810: US controls, Irish totals and
+Underlying firms (All 18 months: 55/67 across platforms, 34/38 HANetf).
+
+Carne research checkpoint, local only. Re-read original CBI reports
+in memory: [January 2025](https://www.centralbank.ie/docs/default-source/regulation/industry-market-sectors/funds/statistics/monthly-list-authorised-funds---january-2025.pdf)
+position 21 and [May 2026](https://www.centralbank.ie/docs/default-source/regulation/industry-market-sectors/funds/statistics/monthly-list-authorised-funds-may-2026.pdf)
+position 29 confirm the two pending identities and banks. No appointment
+credit. Pacer's [resource library](https://docs.paceretfs.com/ire1)
+also lists US products; obtain the Irish small-cap supplement or signed
+fund directory, not the US CALF prospectus. CoinShares/Vident remains
+a lead only: seek the Bitcoin Mining appointment, not a general platform
+announcement. No saved reports, evidence edits or release.
+
+Waystone checkpoint (local, no new credit). Original CBI November 2025
+position 60 and March 2026 position 49 confirm State Street for both M&G
+products. [Global supplement p.1](https://www.mandginvestments.com/dam/investments/common/shared/en/documents/funds-literature/prospectus/supplement-to-prospectus-etf.pdf#page=1)
+lists both. [April 17 prospectus pp.79,83](https://www.mandginvestments.com/dam/investments/common/shared/en/documents/funds-literature/prospectus/prospectus-mg-ireland-etf-icav.pdf#page=79)
+names M&G Investment Management Limited but permits alternatives. Maxima
+supplement and UK KIID reference the role without naming the appointee.
+Seek product appointment schedules or financial statements; CLO leads
+IE000F215NJ2 and IE000FMF9DG3. No umbrella extrapolation.
+
+June 2026 position 42 matches [Janus Henderson ICAV interim pp.5-6,8](https://cdn.janushenderson.com/webdocs/Janus+Henderson+ICAV+-+30+June+2026.pdf#page=6)
+(literal plus signs work, encoded ones returned 404). Approved June 24,
+not operating at June 30; neither UK nor Tabula appointment list covers
+US Equity Enhanced Income. HSBC depositary. Seek later product supplement.
+
+FundRock / Allfunds release: Factory Droid cleared all three corrections,
+both manager identifications and Quantum pending. Justin authorized release.
+Fast-forwarded from 4d44810 to scheduled store and brief update 233f69b.
+[Audit](docs/global/provider-audit.md#current-coverage)
+records the August Quoniam presentation, GLEIF identities, Chimera rename
+and later Waystone disclosures. Keep Allfunds/BBH and FundRock/BNY at
+approval. No simultaneous mandates, transfer dates or bank selection inferred.
+The panel now distinguishes CBI approval fields from manager evidence dates.
+Streamlit AppTest: 28/28 selections reconciled; warning only in the four
+views containing April 2026 position 50. All 18 originals reconciled in
+memory, 411 approvals, 381 matched banks, 30 unmatched, 57 references.
+187 tests passed. Approved 57/67, 10 pending; prior live baseline 55/67.
+Keep February bank links unresolved. No raw files or US logic changes.
+Verify GitHub and Streamlit after push; do not infer deployment from approval.
 
 Deferred P3 maintenance (not in the approved release):
+- Bind the time-discrepancy warning to a stable approval reference rather
+  than the evidence display key. Current behavior passed all 28 combinations.
 - Validate roles is a dict before lookup. Test null and array values
   trigger the evidence-unavailable fallback, not AttributeError.
 - Display the explicit legal umbrella separately from the product or
   evidence label and investment manager. Current labels are consistent.
+
+### Next session: strategic review before further research
+
+Start with Astra, review only. Check branch, latest scheduled updates,
+live coverage and [roadmap](docs/global/README.md). Reassess the US and
+Luxembourg first, using Ireland as a comparison, not a template to copy.
+
+1. US: trace a new fund and an amendment from EDGAR through store, live
+   top-up, readiness, brief and export. Check freshness, identity and
+   whether effectiveness is clearly distinguished from actual listing.
+2. Luxembourg: revisit CSSF access and reuse limits and ECB coverage.
+   Establish which fund identities, provider roles and dates can be
+   verified directly; separate monthly observations from authorizations.
+3. Compare US, Luxembourg and Ireland in one matrix: event vs snapshot,
+   legal IDs and renames, dated role evidence, missing data, publication
+   rights, freshness, regression tests and UI labels. Evaluate historical
+   provider changes separately from new appointments or mandate wins.
+4. Return ranked gaps and a small proposed pilot per region with evidence,
+   tests and acceptance criteria. Ask Justin to prioritize before building.
+   No outreach, data publication or implementation during the review.
+
+Park the ten Irish gaps (HANetf 4, Waystone 3, Carne 2, Allfunds 1)
+until reprioritized. Sol for bounded research after review, Factory Droid
+for independent verification. Preserve the unrelated AGENTS.md edit.

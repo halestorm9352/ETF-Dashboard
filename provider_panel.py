@@ -272,17 +272,29 @@ def render_firms(st, path, data, period, manco):
                    "[audited accounts](https://hanetf.com/wp-content/assets/HANetf%20ICAV%20II%20AFS%2031.3.2025%20Signed.pdf#page=7) "
                    "say 22 August 2024. Do not use the disputed date for timing. "
                    "[Space was renamed Seraphim New Space](https://api.gleif.org/api/v1/lei-records/2549004JAUPII35UZQ88).")
-    st.caption("Selected platforms only. The investment manager is a separate documented role, "
-               "not necessarily the sponsor or the firm that chose the depositary. "
-               "Evidence can postdate approval. The depositary comes from the monthly approval "
-               "report, not the later role document. Counts include unmatched depositaries.")
+    st.caption("Selected platforms only. Management companies and depositaries come from the original "
+               "CBI approval reports. Fund-specific documents identify investment managers separately "
+               "and may be later or name a different management company. The investment manager is "
+               "not necessarily the sponsor. These records do not establish simultaneous appointments, "
+               "mandate transfers or who selected the depositary. Counts include unmatched depositaries.")
+    st.caption("Evidence as of: document date, reporting-period end or rolling product-data date, "
+               "not necessarily a publication or appointment date.")
+    if any(row["Month"] == "2026-04" and row["Umbrella"] == "Allsolutions ETF ICAV (Emerging Markets)"
+           for row in rows):
+        st.warning("UniActive Q Equities Emerging Markets Enhanced: the April 2026 CBI approval "
+                   "identifies Allfunds Investment Solutions. Later product documentation identifies "
+                   "Waystone Management Company (IE) Limited and Quoniam Asset Management GmbH. "
+                   "The timing of any management-company change is not established.")
     links = {"Evidence": st.column_config.LinkColumn(display_text="Source"),
-             "CBI": st.column_config.LinkColumn(display_text="CBI report")}
+             "CBI": st.column_config.LinkColumn(display_text="CBI report"),
+             "ManCo": "ManCo at approval", "Month": "CBI report month",
+             "Report date": "Evidence as of", "Depositary": "CBI depositary"}
     if rows:
         st.dataframe(rows, hide_index=True, width="stretch", height="content", column_config=links)
     if gaps:
-        with st.expander(f"Awaiting role verification ({total - verified} approvals)"):
-            st.dataframe(gaps, hide_index=True, width="stretch", column_config={"CBI": links["CBI"]})
+        pending = total - verified
+        with st.expander(f"Awaiting role verification ({pending} {'approval' if pending == 1 else 'approvals'})"):
+            st.dataframe(gaps, hide_index=True, width="stretch", column_config=links)
 
 
 def render_ireland(path):
@@ -306,7 +318,7 @@ def render_ireland(path):
     pairs = period_rows(data, period)
     manager = None
     if view == "Underlying firms":
-        manco = right.selectbox("ManCo", list(MANCOS), index=None, placeholder="All reviewed platforms")
+        manco = right.selectbox("ManCo at approval", list(MANCOS), index=None, placeholder="All reviewed platforms")
         render_firms(st, path, data, period, manco)
         render_source(st)
         return

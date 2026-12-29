@@ -1,5 +1,13 @@
 {
   "sources": {
+    "Chimera UCITS ICAV (Absolute Luxury)": {
+      "as_of":"2025-09-12","url":"https://apigateway.adx.ae/adx/cdn/1.0/content/download/4667060#page=1",
+      "umbrella":"Chimera UCITS ICAV","roles":{"2025-09/12":"Lunate Capital Limited"}
+    },
+    "Allsolutions ETF ICAV (Emerging Markets)": {
+      "as_of":"2026-11-30","url":"https://www.quoniam.com/fonds/IE000DUSV4J5/",
+      "umbrella":"Allsolutions ETF ICAV","roles":{"2026-04/50":"Quoniam Asset Management GmbH"}
+    },
     "HANetf II ICAV (Defiance Memory)": {
       "as_of": "2026-09-03", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Memory%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4",
       "umbrella": "HANetf II ICAV", "roles": {"2026-06/12":"Tidal Investments LLC"}
@@ -166,6 +174,8 @@
     }
   },
   "reviewed": [
+    ["2025-09","FundRock","BNY","Chimera UCITS ICAV (Absolute Luxury)","Lunate Capital Limited",[[12,"Absolute Luxury"]],"AED Dist IE000UK8D8Q4; KID p.1 Product: FundRock manufacturer, Lunate investment manager."],
+    ["2026-04","Allfunds","BBH","Allsolutions ETF ICAV (Emerging Markets)","Quoniam Asset Management GmbH",[[50,"Equities Emerging Markets Enhanced"]],"IE000DUSV4J5; Portfoliomanagement and legal notice. November rolling data date, not appointment. August 2026 Quoniam UniActive Q ETF presentation pp.17-20,28 confirms product and manager. Later ManCo Waystone; CBI approval reports Allfunds. No succession inferred."],
     ["2026-06","HANetf","US Bank","HANetf II ICAV (Defiance Memory)","Tidal Investments LLC",[[12,"Defiance Memory"]],"Defiance Memory; parent date disputed"],
     ["2026-06","HANetf","US Bank","HANetf II ICAV (Defiance Photonics)","Tidal Investments LLC",[[13,"Defiance Photonics"]],"Defiance Photonics; parent date disputed"],
     ["2026-06","HANetf","US Bank","HANetf II ICAV (Space UCITS ETF)","Vident Advisory, LLC",[[14,"Space UCITS ETF"]],"Seraphim New Space; GLEIF 2549004JAUPII35UZQ88; parent date disputed"],

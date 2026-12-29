@@ -3,12 +3,13 @@ import json
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest.mock import MagicMock
 
 from openpyxl import Workbook
 from openpyxl.styles import Font
 
 from provider_panel import REPORTS, concentration, manager_mix, momentum, relationship_history, summarize
-from provider_panel import DEPOSITARIES, MANCOS, underlying_firms
+from provider_panel import DEPOSITARIES, MANCOS, PERIODS, render_firms, underlying_firms
 from scripts.irish_approvals import approval_rows, read_workbook
 from scripts.irish_providers import aggregate, build, verify_release, verify_roles
 
@@ -21,6 +22,35 @@ class IrishProvidersTests(unittest.TestCase):
         self.evidence = {"sources": {"Example ICAV": self.source}, "reviewed": [self.claim]}
         self.child = dict(umbrella="Example ICAV", fund="Alpha ETF", etf_in_name=True,
                           manager=MANCOS["HANetf"], depositary=DEPOSITARIES["JPM"])
+
+    def test_approval_labels_and_emerging_markets_warning_follow_selection(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "irish_providers.json"
+        data = json.loads(path.read_text("utf-8"))
+        for period in PERIODS:
+            for platform in (None, *MANCOS):
+                with self.subTest(period=period, platform=platform):
+                    st = MagicMock()
+                    render_firms(st, path, data, period, platform)
+                    st.info.assert_not_called()
+                    expected = (period in ("Jan-Jun 2026", "All 18 months")
+                                and platform in (None, "Allfunds"))
+                    self.assertEqual(st.warning.call_count, int(expected))
+                    if expected:
+                        for name in ("Allfunds Investment Solutions", "Waystone Management Company (IE) Limited",
+                                     "Quoniam Asset Management GmbH", "not established"):
+                            self.assertIn(name, st.warning.call_args.args[0])
+                    if period == "All 18 months" and platform == "Allfunds":
+                        st.expander.assert_called_once_with("Awaiting role verification (1 approval)")
+                        self.assertEqual(st.dataframe.call_count, 2)
+                        for call in st.dataframe.call_args_list:
+                            labels = call.kwargs["column_config"]
+                            self.assertEqual(labels["ManCo"], "ManCo at approval")
+                            self.assertEqual(labels["Month"], "CBI report month")
+                        self.assertEqual(st.dataframe.call_args_list[0].kwargs["column_config"]["Report date"],
+                                         "Evidence as of")
+                        captions = " ".join(c.args[0] for c in st.caption.call_args_list)
+                        self.assertIn("rolling product-data date", captions)
+                        self.assertIn("simultaneous appointments", captions)
 
     def test_duplicate_revisions_rejected_before_reading_in_either_order(self):
         paths = [Path(name) for name in REPORTS.values()]
@@ -90,9 +120,9 @@ class IrishProvidersTests(unittest.TestCase):
         base = Path(__file__).resolve().parents[1] / "data"
         data = json.loads((base / "irish_providers.json").read_text("utf-8"))
         evidence = json.loads((base / "irish_manager_evidence.json").read_text("utf-8"))
-        for label, total, matched in [(None, 67, 55), ("Carne", 3, 1), ("Waystone", 18, 15),
-                                      ("IQ-EQ", 1, 1), ("FundRock", 3, 2),
-                                      ("Allfunds", 4, 2), ("HANetf", 38, 34)]:
+        for label, total, matched in [(None, 67, 57), ("Carne", 3, 1), ("Waystone", 18, 15),
+                                      ("IQ-EQ", 1, 1), ("FundRock", 3, 3),
+                                      ("Allfunds", 4, 3), ("HANetf", 38, 34)]:
             n, rows, gaps = underlying_firms(data, evidence, "All 18 months", label)
             self.assertEqual(n, total)
             self.assertEqual(sum(r["Approvals"] for r in rows), matched)
@@ -114,11 +144,19 @@ class IrishProvidersTests(unittest.TestCase):
                 self.assertEqual(sum(r["Approvals"] for r in gaps if r["Month"] == "2026-06"), 1)
                 self.assertEqual(sum(r["Approvals"] for r in gaps if r["Depositary"] == "Unmatched"), 3)
             if label == "FundRock":
-                self.assertEqual([(r["Month"], r["Approvals"]) for r in gaps], [("2025-09", 1)])
+                self.assertFalse(gaps)
+                self.assertEqual([r["Investment manager"] for r in rows if "Luxury" in r["Umbrella"]],
+                                 ["Lunate Capital Limited"])
+            if label == "Allfunds":
+                self.assertEqual([(r["Month"], r["Approvals"]) for r in gaps], [("2025-07", 1)])
+                em = [r for r in rows if r["Month"] == "2026-04"]
+                self.assertEqual([(r["ManCo"], r["Investment manager"]) for r in em],
+                                 [(MANCOS["Allfunds"], "Quoniam Asset Management GmbH")])
+                self.assertIn("Waystone", em[0]["Notes"])
             self.assertTrue(all(r["Evidence"].startswith("https://") for r in rows))
         _, rows, _ = underlying_firms(data, evidence, "Jan-Jun 2026")
         self.assertEqual({r["Investment manager"] for r in rows},
-                         {"Eurizon SLJ Capital Limited", "Muzinich & Co. Limited",
+                         {"Eurizon SLJ Capital Limited", "Muzinich & Co. Limited", "Quoniam Asset Management GmbH",
                           "KBC Asset Management NV", "Tidal Investments LLC",
                           "Vident Advisory, LLC", "Saba Capital Management, L.P.", "Lloyd Capital GmbH"})
         evidence["reviewed"].append(evidence["reviewed"][0])
