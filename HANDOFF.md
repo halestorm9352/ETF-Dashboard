@@ -1234,5 +1234,20 @@ metadata checks do not inspect PDF contents or catch a URL-only replacement.
 18 original reports reconciled in memory; 411 approvals, 381 matched banks,
 55/55 references, 28 filter combinations. Local Streamlit AppTest: 55/67
 and HANetf 34/38. 186 tests passed. No US or raw data changes. Roll back
-the verifier and metadata together. Next: Factory re-review this commit,
-then Justin decides release. No push or deployment authorized.
+the verifier and metadata together.
+
+Factory Droid re-review: APPROVED WITH NOTES for the five commits
+7340718 through 39aa06b8634d453135c0446528041187152f32a6. All five
+findings resolved. Factory independently confirmed the counts above,
+186 tests and local AppTest, not deployed-site behavior. No further
+correction required for this release. Justin authorized publication of
+the five reviewed commits and release documentation. Merged scheduled
+SQLite-only commit 6c2dd96 without rewriting the reviewed history.
+Public acceptance: check US dashboard, Irish totals and Underlying firms
+(All 18 months: 55/67 across platforms, 34/38 HANetf).
+
+Deferred P3 maintenance (not in the approved release):
+- Validate roles is a dict before lookup. Test null and array values
+  trigger the evidence-unavailable fallback, not AttributeError.
+- Display the explicit legal umbrella separately from the product or
+  evidence label and investment manager. Current labels are consistent.
