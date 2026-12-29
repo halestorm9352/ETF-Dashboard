@@ -221,6 +221,8 @@ def reviewed_approvals(evidence):
             if type(position) is not int or position < 1 or (month, position) in seen:
                 raise ValueError(f"Invalid or duplicate approval: {month}/{position}")
             seen.add((month, position))
+            if source["roles"].get(f"{month}/{position}") != firm:
+                raise ValueError(f"Source does not cover this manager and approval: {month}/{position}")
         yield month, MANCOS[label], DEPOSITARIES[bank], umbrella, firm, positions, note
 
 
@@ -263,10 +265,9 @@ def render_firms(st, path, data, period, manco):
     verified = sum(row["Approvals"] for row in rows)
     st.markdown(f"**{verified} of {total} approvals linked to a named investment manager**")
     if manco in (None, "HANetf") and PERIODS[period][1] == "2026-06":
-        st.caption("Pending: the [BlueSphere prospectus](https://hanetf.com/wp-content/assets/upload/Prospectus-ICAV-BLUESPHERE-all-all.pdf#page=11) "
-                   "allows fund-specific exceptions. The interim report identifies KBC for "
-                   "three funds, not Emerging Markets.")
-        st.caption("June 2026: six HANetf II manager links use fund supplements. "
+        st.caption("The [BlueSphere prospectus](https://hanetf.com/wp-content/assets/upload/Prospectus-ICAV-BLUESPHERE-all-all.pdf#page=11) "
+                   "allows fund-specific exceptions. The interim report does not cover Emerging Markets.")
+        st.caption("June 2026: HANetf II has conflicting authorization dates. "
                    "The CBI report dates the umbrella to 22 August 2026, but the "
                    "[audited accounts](https://hanetf.com/wp-content/assets/HANetf%20ICAV%20II%20AFS%2031.3.2025%20Signed.pdf#page=7) "
                    "say 22 August 2024. Do not use the disputed date for timing. "

@@ -204,15 +204,23 @@ Before release run the following with original CBI filenames outside Git:
 python -m scripts.irish_providers --verify-roles data/irish_manager_evidence.json $reports
 ```
 
-This checks each ETF, name fragment, umbrella (including the Tabula rename),
-ManCo and bank. Use a unique product fragment. Independently verify the actual
-investment-manager appointment, document date and page; a position match
-does not prove the role. Keep six June 2026 HANetf II approvals pending:
-the report dates their parent August 22 after the June 5/9 approvals.
-Do not infer chronology. The June exception below supersedes this hold
-for manager roles only. Keep February's three unmatched banks separate.
+Supply exactly one original filename for each of the 18 REPORTS months,
+including months without claims. The release check rejects duplicates and
+compares every regenerated aggregate to data/irish_providers.json before
+checking ETF, unique name fragment, umbrella, ManCo and bank. Each source
+declares its legal umbrella and a roles map from month/position to legal
+manager. A shared report may support multiple positions and managers.
+Tabula approvals use the historical umbrella before September 2025.
+
+Mandatory independent release gate: Factory Droid must open each changed
+issuer URL, verify product, legal role, date type, page and any rename,
+and check the roles map against those documents. Automation checks reviewed
+metadata, not PDF contents, URL replacement or coordinated metadata edits.
+It does not prove appointments. Justin authorizes release separately.
 
 ### Second role review
+
+Historical checkpoint only. See [current coverage](#current-coverage) below.
 
 Coverage 23/67 across six selected ManCos. This is not a classification
 of every appointment as outsourced. Keep the legal ManCo and the reported
@@ -229,29 +237,33 @@ promoter or decision-maker. Dates are document dates, not asserted hire dates.
   products only. IQ-EQ 1/1: ARKX roles also distinguish the promoter.
 - HANetf 2/38: European Defence and ODDO BHF Global Equity supplements
   each name the investment manager on PDF page 4. No extrapolation to
-  related ETFs. BlueSphere prospectus pp.4,11 names KBC, but check the
-  four supplements before credit. Keep three February bank gaps visible.
-  A platform name is not proof of an independent appointment. Check
-the exact fund, including historical names, before adding counts. Never
-use these annotations to replace the CBI management-company field.
+  related ETFs. At that stage all four BlueSphere roles were held pending
+  product evidence because the prospectus allowed exceptions.
 
 ### HANetf research for independent review
 
-Local 34/38 (55/67 overall), up from 2/38. In the [evidence file](../../data/irish_manager_evidence.json)
+#### Current coverage
+
+55/67 (12 pending): HANetf 34/38, Waystone 15/18, Carne 1/3, FundRock
+2/3, Allfunds 2/4 and IQ-EQ 1/1. The 18 reports contain 411 ETF-name
+matches, 381 with depositaries. In the [evidence file](../../data/irish_manager_evidence.json)
 each supplement has its own date and PDF page 4 investment-manager clause.
 BlueSphere's September interim pp.3,5-6 names KBC for the three cited
 products; no Emerging Markets row. Treat these as later role evidence.
-The [March 2026 annual report](https://dl.avl-investmentfonds.de/fds/IE00BDDRF700-RECHENSCHAFT-EN-20260331.pdf#page=13)
-printed p.13 confirms the April 10 Kotak rename and June 1 Ukraine rename.
+September 30 is the period end, not a publication date.
 Fundstrat Capital LLC is discretionary sub-manager under Tidal (p.4).
 Do not count it again. Preserve Elavon separately from U.S. Bank Europe.
 
-Pending, excluded from counts:
+Pending from manager coverage (report positions, not calendar dates):
+
+- Carne 2025-01/21 and 2026-05/29; Waystone 2025-11/60, 2026-03/49
+  and 2026-06/42; FundRock 2025-09/12; Allfunds 2025-07/14 and 2026-04/50.
 
 - February positions 28-30: unmatched banks. Drone and Nuclear have
   differently named leads; Ukraine has a [May 29 supplement](https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Ukraine%20Reconstruction%20UCITS%20ETF%20-%20%2029%20May%202026%2880173234.28%29.pdf#page=4)
   naming Vident. Do not impute banks.
-- June 8: Emerging Markets not found in the interim manager table.
+- June position 8: Emerging Markets not found in the interim manager table.
+
 ### June exception: roles only
 
 Positions 12-17: the June report prints 22 August 2026 for HANetf II.
@@ -266,12 +278,27 @@ without assigning appointment dates or changing any CBI provider counts.
   [S&P 500](https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20S%26P%20500%20UCITS%20ETF%20-%209th%20June%202026%20.pdf#page=4) and [EURO STOXX 50](https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20EURO%20STOXX%2050%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4).
 - Position 14: [GLEIF](https://api.gleif.org/api/v1/lei-records/2549004JAUPII35UZQ88)
   lists Space UCITS ETF as the previous legal name of Seraphim New Space
-  UCITS ETF, C582688, created 5 June 2026. July 7 supplement p.4 names Vident.
+  UCITS ETF, C582688, created 5 June 2026. July 7 supplement p.4 names Vident
+  before the July 20 legal rename. Neither establishes an appointment date.
+
+#### Rename evidence
+
+- HANetf ICAV, May 2025 position 49: [GLEIF 2549000GBSMTMB00K739](https://api.gleif.org/api/v1/lei-records/2549000GBSMTMB00K739),
+  C557652, created May 27, links Future Of Defence Indo-Pac Ex-China UCITS ETF
+  to Kotak Indo-Pacific Defence UCITS ETF. GLEIF effective April 8, 2026,
+  recorded April 10; the [annual report PDF p.15, printed p.13](https://dl.avl-investmentfonds.de/fds/IE00BDDRF700-RECHENSCHAFT-EN-20260331.pdf#page=15)
+  says effective April 10 and notes the June 1 Ukraine rename. Exclude the
+  disputed Kotak date from chronology. May 14 supplement p.4 supports the role.
+- HANetf II ICAV, May 2025 position 50: [GLEIF 254900WBFXLY2W6CR911](https://api.gleif.org/api/v1/lei-records/254900WBFXLY2W6CR911),
+  C553488, created May 28, links Regan Total Return Income Fund UCITS ETF
+  to Regan Total Return Income UCITS ETF effective July 18, 2025.
+  June 2, 2026 supplement p.4 names Regan Capital, LLC.
 
 For renames check the GLEIF legal name, previous legal name, registry ID,
 creation date and umbrella against the approval and issuer supplement.
 Record the LEI and evidence URL; similar brands do not qualify. Also see
-[HAN Nasdaq's former name](https://api.gleif.org/api/v1/lei-records/254900L6BVRN83IYH022).
+[HAN Nasdaq's former name](https://api.gleif.org/api/v1/lei-records/254900L6BVRN83IYH022)
+(HANetf ICAV, C562757, created December 12, 2025).
 The offline check requires a distinctive whole-word fragment unique within
 the month's umbrella ETF rows, not proof of an appointment by itself.
 

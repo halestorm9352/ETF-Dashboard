@@ -10,16 +10,49 @@ from openpyxl.styles import Font
 from provider_panel import REPORTS, concentration, manager_mix, momentum, relationship_history, summarize
 from provider_panel import DEPOSITARIES, MANCOS, underlying_firms
 from scripts.irish_approvals import approval_rows, read_workbook
-from scripts.irish_providers import aggregate, build, verify_roles
+from scripts.irish_providers import aggregate, build, verify_release, verify_roles
 
 
 class IrishProvidersTests(unittest.TestCase):
     def setUp(self):
         self.claim = ["2025-03", "HANetf", "JPM", "Example ICAV", "Firm", [[2, "Alpha"]], ""]
-        self.source = {"as_of": "2025-04-30", "url": "https://example.org/report.pdf"}
+        self.source = {"as_of": "2025-04-30", "url": "https://example.org/report.pdf",
+                       "umbrella": "Example ICAV", "roles": {"2025-03/2": "Firm"}}
         self.evidence = {"sources": {"Example ICAV": self.source}, "reviewed": [self.claim]}
         self.child = dict(umbrella="Example ICAV", fund="Alpha ETF", etf_in_name=True,
                           manager=MANCOS["HANetf"], depositary=DEPOSITARIES["JPM"])
+
+    def test_duplicate_revisions_rejected_before_reading_in_either_order(self):
+        paths = [Path(name) for name in REPORTS.values()]
+        revision = Path("other") / REPORTS["2026-06"]
+        for files in ([revision, *paths], [*paths, revision]):
+            with self.assertRaisesRegex(ValueError, "Duplicate month: 2026-06"):
+                verify_release(self.evidence, files, {}, self.fail)
+
+    def test_release_requires_months_without_claims(self):
+        for missing in ("2025-04", "2026-02"):
+            paths = [Path(name) for m, name in REPORTS.items() if m != missing]
+            with self.assertRaisesRegex(ValueError, f"Missing reports: .*{missing}"):
+                verify_release(self.evidence, paths, {}, self.fail)
+
+    def test_release_reconciles_even_unreferenced_aggregates(self):
+        paths = [Path(name) for name in REPORTS.values()]
+        rows = [dict(self.child, etf_in_name=False), self.child]
+        expected = {m: aggregate(rows) for m in REPORTS}
+        self.assertEqual(verify_release(self.evidence, paths, expected, lambda _: rows), 1)
+        expected["2026-02"] = []
+        with self.assertRaisesRegex(ValueError, "Aggregate mismatch: 2026-02"):
+            verify_release(self.evidence, paths, expected, lambda _: rows)
+
+    def test_reject_same_umbrella_document_swaps(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "irish_manager_evidence.json"
+        evidence = json.loads(path.read_text("utf-8"))
+        june = {r[5][0][0]: r for r in evidence["reviewed"] if r[0] == "2026-06"}
+        for other in (13, 14):
+            claim = june[12].copy()
+            claim[3] = june[other][3]
+            with self.subTest(other=other), self.assertRaisesRegex(ValueError, "Source does not cover"):
+                verify_roles(dict(evidence, reviewed=[claim]), {})
 
     def test_duplicate_rejected_even_with_room_in_bucket(self):
         data = {"2025-03": aggregate([self.child, self.child])}

@@ -1218,3 +1218,21 @@ Four HANetf pending: February 28-30 (report positions, unmatched banks)
 and June position 8 Emerging Markets. No live test or push. Revert the
 local commit as a unit if needed. Await Justin's release decision;
 switch to Sol for routine research after the usage checkpoint.
+
+### Factory Droid correction pass, 2026-12-29
+
+Local sync-main on 3ed012d, unpublished. Factory substantiated the 32
+new HANetf links but required release controls and disclosure corrections.
+Release verification now requires exactly the configured 18 original
+reports and matching monthly aggregates. Each document declares its
+umbrella and reviewed position-to-manager bindings. No appointment changes;
+Kotak date conflict, Regan rename and the June exception are in the
+[audit](docs/global/provider-audit.md#current-coverage). Removed numeric
+exception captions. Independent issuer-document review remains mandatory:
+metadata checks do not inspect PDF contents or catch a URL-only replacement.
+
+18 original reports reconciled in memory; 411 approvals, 381 matched banks,
+55/55 references, 28 filter combinations. Local Streamlit AppTest: 55/67
+and HANetf 34/38. 186 tests passed. No US or raw data changes. Roll back
+the verifier and metadata together. Next: Factory re-review this commit,
+then Justin decides release. No push or deployment authorized.

@@ -48,7 +48,7 @@ def verify_roles(evidence, reports):
 
     checked = 0
     for month, manager, bank, source, firm, positions, _ in reviewed_approvals(evidence):
-        umbrella = source.split(" (", 1)[0]
+        umbrella = evidence["sources"][source]["umbrella"]
         if umbrella == "Janus Henderson ICAV" and month < "2025-09":
             umbrella = "Tabula ICAV"  # September 2025 rename, financial report p.81.
         rows = reports[month]
@@ -63,6 +63,33 @@ def verify_roles(evidence, reports):
                 raise ValueError(f"Approval does not match {firm}: {month}/{position}")
             checked += 1
     return checked
+
+
+def verify_release(evidence, paths, expected, reader=read_report):
+    """Validate the entire report inventory before reading any revision."""
+    from provider_panel import REPORTS
+
+    months = {name: month for month, name in REPORTS.items()}
+    selected = {}
+    for path in paths:
+        if path.name not in months:
+            raise ValueError(f"Unknown CBI report: {path.name}")
+        month = months[path.name]
+        if month in selected:
+            raise ValueError(f"Duplicate month: {month}")
+        selected[month] = path
+    missing = REPORTS.keys() - selected.keys()
+    if missing:
+        raise ValueError(f"Missing reports: {sorted(missing)}")
+    if expected.keys() != REPORTS.keys():
+        raise ValueError("Unexpected committed aggregate months")
+    reports = {}
+    for month in sorted(selected):
+        rows = reader(selected[month])
+        if aggregate(rows) != expected[month]:
+            raise ValueError(f"Aggregate mismatch: {month}")
+        reports[month] = rows
+    return verify_roles(evidence, reports)
 
 
 def build(reports):
@@ -88,11 +115,10 @@ if __name__ == "__main__":
     parser.add_argument("reports", type=Path, nargs="+")
     args = parser.parse_args()
     if args.verify_roles:
-        from provider_panel import REPORTS
-
-        months = {name: month for month, name in REPORTS.items()}
         evidence = json.loads(args.verify_roles.read_text("utf-8"))
-        reports = {months[path.name]: read_report(path) for path in args.reports}
-        print(f"Checked {verify_roles(evidence, reports)} approval references")
+        baseline = Path(__file__).resolve().parents[1] / "data" / "irish_providers.json"
+        expected = json.loads(baseline.read_text("utf-8"))
+        checked = verify_release(evidence, args.reports, expected)
+        print(f"Reconciled {len(expected)} reports; checked {checked} approval references")
         raise SystemExit
     print(build((path.name, read_report(path)) for path in args.reports), end="")

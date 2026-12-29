@@ -13,7 +13,9 @@ Irish depositary rankings, manager concentration, half-year changes and
 [relationship verification](provider-audit.md#relationship-history-and-spot-checks). August 2025
 Vanguard links recovered. Justin prioritizes the underlying firm when
 Carne or Waystone is a third-party ManCo. Verify each role separately;
-do not infer who hired whom. Next, review the four remaining HANetf approvals
+do not infer who hired whom. Next, Factory Droid rechecks the release
+controls and [current coverage](provider-audit.md#current-coverage) before
+Justin decides release. Then review the four remaining HANetf approvals
 using the [fund-level controls](provider-audit.md#approval-references),
 verify remaining February links
 and August classification changes before interpreting gains. No automatic launch alerts.

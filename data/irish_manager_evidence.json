@@ -1,54 +1,168 @@
 {
   "sources": {
-    "HANetf II ICAV (Defiance Memory)": {"as_of":"2026-09-03","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Memory%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4"},
-    "HANetf II ICAV (Defiance Photonics)": {"as_of":"2026-09-03","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Photonics%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4"},
-    "HANetf II ICAV (Space UCITS ETF)": {"as_of":"2026-07-07","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Seraphim%20New%20Space%20UCITS%20ETF%20-%20Dated%207%20July%202026.pdf#page=4"},
-    "HANetf II ICAV (DZ BANK MSCI World)": {"as_of":"2026-06-09","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20MSCI%20World%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (DZ BANK S&P 500)": {"as_of":"2026-06-09","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20S%26P%20500%20UCITS%20ETF%20-%209th%20June%202026%20.pdf#page=4"},
-    "HANetf II ICAV (DZ BANK EURO STOXX 50)": {"as_of":"2026-06-09","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20EURO%20STOXX%2050%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (REX Crypto Equity Income)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20REX%20Crypto%20Equity%20Income%20%26%20Growth%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (REX Tech Innovation Income Growth)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20REX%20Tech%20Innovation%20Income%20%26%20Growth%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (REX Tech Innovation Premium Income)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20REX%20Tech%20Innovation%20Premium%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf ICAV (Future of Defence Screened)": {"as_of":"2026-05-14","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Future%20of%20Defence%20Screened%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4"},
-    "HANetf ICAV (Future of Defence Indo Pac)": {"as_of":"2026-05-14","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Kotak%20Indo-Pacific%20Defence%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4"},
-    "HANetf ICAV (Jupiter Origin Global Smaller)": {"as_of":"2026-06-12","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Jupiter%20Origin%20Global%20Smaller%20Companies%20Active%20UCITS%20ETF%20-%2012%20June%202026.pdf#page=4"},
-    "HANetf ICAV (Middlefield Canadian Enhanced)": {"as_of":"2026-05-14","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Middlefield%20Canadian%20Enhanced%20Income%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4"},
-    "HANetf ICAV (Sprott Silver Miners Physical)": {"as_of":"2026-05-14","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Sprott%20Silver%20Miners%20and%20Physical%20Silver%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4"},
-    "HANetf ICAV (JURY Global High Dividend)": {"as_of":"2026-04-13","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20JURY%20Global%20High%20Dividend%20UCITS%20ETF%20-%20dated%2013%20April%202026.pdf#page=4"},
-    "HANetf ICAV (Lloyd International Equity)": {"as_of":"2026-05-14","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Lloyd%20International%20Equity%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4"},
-    "HANetf II ICAV (Infrastructure Capital Preferred Income)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Infrastructure%20Capital%20Preferred%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf ICAV (Nasdaq 100 Daily Covered Call)": {"as_of":"2026-05-14","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20HAN%20Nasdaq%20100%20Daily%20Covered%20Call%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4"},
-    "HANetf II ICAV (Saba Capital Investment Trusts)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Saba%20Capital%20Investment%20Trusts%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (Regan Total Return)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Regan%20Total%20Return%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (KRC Cat Bond)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20KRC%20Cat%20Bond%20UCITS%20ETF%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (Fundstrat Granny Shots)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Fundstrat%20Granny%20Shots%20US%20Large%20Cap%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf ICAV (Amerant Latin American Debt)": {"as_of":"2026-05-14","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20Amerant%20Latin%20American%20Debt%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4"},
-    "HANetf ICAV (Balanced)": {"as_of":"2026-05-25","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20Global%20Balanced%20Allocation%20Active%20%20UCITS%20ETF%20-%20dated%2025%20May%202026_.pdf#page=4"},
-    "HANetf ICAV (US Equity)": {"as_of":"2026-05-14","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20US%20Equity%20Active%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4"},
-    "BlueSphere ICAV": {"as_of":"2026-09-30","url":"https://hanetf.com/wp-content/assets/BlueSphere%20Interim%20Report%2030.9.2026%20FINAL.pdf#page=5"},
-    "HANetf II ICAV (YieldMax Big Tech)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20YieldMax%E2%84%A2%20Big%20Tech%20Option%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (YieldMax Semiconductor)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20YieldMax%C2%AE%20Semiconductor%20Option%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (YieldMax Future of Defence)": {"as_of":"2026-06-02","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20YieldMax%C2%AE%20Future%20of%20Defence%20Option%20Income%20-%20Dated%202%20June%202026.pdf#page=4"},
-    "HANetf II ICAV (Defiance AI)": {"as_of":"2026-03-19","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20Defiance%20AI%20%26%20Power%20Infra%20UCITS%20ETF%20-%20Dated%2019%20March%2026%281400453981.16%29.pdf#page=4"},
-    "HANetf ICAV (European Defence)": {"as_of":"2025-03-26","url":"https://hanetf.com/wp-content/assets/Supplement%20-%20Future%20of%20European%20Defence%20UCITS%20ETF%20-%2026%20March%202025.pdf#page=4"},
-    "HANetf ICAV (Global Equity)": {"as_of":"2026-07-09","url":"https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20Global%20Equity%20Active%20UCITS%20ETF%20-%20dated%209%20July%202026.pdf#page=4"},
-    "American Century ICAV": {"as_of":"2026-06-30","url":"https://dl.avl-investmentfonds.de/fds/IE000SDFJUU0-HALBJAHRBER-EN-20260630.pdf#page=4"},
-    "KraneShares ICAV": {"as_of":"2025-09-30","url":"https://kraneshares.eu/resources/compliance/2026_01_29_europe_annual.financials.and.other.information.pdf#page=3"},
-    "Chimera UCITS ICAV": {"as_of":"2025-12-31","url":"https://feeds.dfm.ae/documents/2026/Apr/30/3d5b6a4f-4278-4c39-b7b1-9847f008862e/UCITS%20ICAV%20FINANCIALS.Pdf.pdf#page=4"},
-    "ARK Invest UCITS ICAV": {"as_of":"2026-11-30","url":"https://europe.ark-funds.com/wp-content/uploads/2025/10/ARK-Factsheet-ARKX-English.pdf#page=1"},
-    "Allsolutions ETF ICAV": {"as_of":"2025-12-03","url":"https://www.quoniam.com/wp-content/uploads/2025/12/20251203_Pressemitteilung-Quoniam_Active-ETFs.pdf#page=3"},
-    "Janus Henderson ICAV (high yield)": {"as_of":"2026-02-13","url":"https://cdn.janushenderson.com/webdocs/IE0005HDTDS2_WEB188_C_13022026%28EN%29.pdf#page=1"},
+    "HANetf II ICAV (Defiance Memory)": {
+      "as_of": "2026-09-03", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Memory%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-06/12":"Tidal Investments LLC"}
+    },
+    "HANetf II ICAV (Defiance Photonics)": {
+      "as_of": "2026-09-03", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Defiance%20Photonics%20UCITS%20ETF%20-%20Dated%203%20September%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-06/13":"Tidal Investments LLC"}
+    },
+    "HANetf II ICAV (Space UCITS ETF)": {
+      "as_of": "2026-07-07", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Seraphim%20New%20Space%20UCITS%20ETF%20-%20Dated%207%20July%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-06/14":"Vident Advisory, LLC"}
+    },
+    "HANetf II ICAV (DZ BANK MSCI World)": {
+      "as_of": "2026-06-09", "url": "https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20MSCI%20World%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-06/15":"Vident Advisory, LLC"}
+    },
+    "HANetf II ICAV (DZ BANK S&P 500)": {
+      "as_of": "2026-06-09", "url": "https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20S%26P%20500%20UCITS%20ETF%20-%209th%20June%202026%20.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-06/16":"Vident Advisory, LLC"}
+    },
+    "HANetf II ICAV (DZ BANK EURO STOXX 50)": {
+      "as_of": "2026-06-09", "url": "https://hanetf.com/wp-content/assets/Supplement%20-%20DZ%20BANK%20EURO%20STOXX%2050%20UCITS%20ETF%20-%209th%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-06/17":"Vident Advisory, LLC"}
+    },
+    "HANetf II ICAV (REX Crypto Equity Income)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20REX%20Crypto%20Equity%20Income%20%26%20Growth%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2025-05/40":"Rex Advisers, LLC"}
+    },
+    "HANetf II ICAV (REX Tech Innovation Income Growth)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20REX%20Tech%20Innovation%20Income%20%26%20Growth%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2025-05/41":"Rex Advisers, LLC"}
+    },
+    "HANetf II ICAV (REX Tech Innovation Premium Income)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20REX%20Tech%20Innovation%20Premium%20Income%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2025-05/42":"Rex Advisers, LLC"}
+    },
+    "HANetf ICAV (Future of Defence Screened)": {
+      "as_of": "2026-05-14", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Future%20of%20Defence%20Screened%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-10/43":"Vident Advisory, LLC"}
+    },
+    "HANetf ICAV (Future of Defence Indo Pac)": {
+      "as_of": "2026-05-14", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Kotak%20Indo-Pacific%20Defence%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-05/49":"Kotak Mahindra Asset Management (Singapore) Pte. Ltd."}
+    },
+    "HANetf ICAV (Jupiter Origin Global Smaller)": {
+      "as_of": "2026-06-12", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Jupiter%20Origin%20Global%20Smaller%20Companies%20Active%20UCITS%20ETF%20-%2012%20June%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-10/53":"Jupiter Asset Management Limited"}
+    },
+    "HANetf ICAV (Middlefield Canadian Enhanced)": {
+      "as_of": "2026-05-14", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Middlefield%20Canadian%20Enhanced%20Income%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-08/10":"Middlefield Limited"}
+    },
+    "HANetf ICAV (Sprott Silver Miners Physical)": {
+      "as_of": "2026-05-14", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Sprott%20Silver%20Miners%20and%20Physical%20Silver%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2026-04/1":"Vident Advisory, LLC"}
+    },
+    "HANetf ICAV (JURY Global High Dividend)": {
+      "as_of": "2026-04-13", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20JURY%20Global%20High%20Dividend%20UCITS%20ETF%20-%20dated%2013%20April%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2026-04/23":"Vident Advisory, LLC"}
+    },
+    "HANetf ICAV (Lloyd International Equity)": {
+      "as_of": "2026-05-14", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Lloyd%20International%20Equity%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2026-03/31":"Lloyd Capital GmbH"}
+    },
+    "HANetf II ICAV (Infrastructure Capital Preferred Income)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Infrastructure%20Capital%20Preferred%20Income%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2025-09/1":"Infrastructure Capital Advisors, LLC"}
+    },
+    "HANetf ICAV (Nasdaq 100 Daily Covered Call)": {
+      "as_of": "2026-05-14", "url": "https://hanetf.com/wp-content/assets/Supplement%20-%20HAN%20Nasdaq%20100%20Daily%20Covered%20Call%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-12/33":"Vident Advisory, LLC"}
+    },
+    "HANetf II ICAV (Saba Capital Investment Trusts)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Saba%20Capital%20Investment%20Trusts%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-01/15":"Saba Capital Management, L.P."}
+    },
+    "HANetf II ICAV (Regan Total Return)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Regan%20Total%20Return%20Income%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2025-05/50":"Regan Capital, LLC"}
+    },
+    "HANetf II ICAV (KRC Cat Bond)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20KRC%20Cat%20Bond%20UCITS%20ETF%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2025-11/23":"King Ridge Capital Advisors LLC"}
+    },
+    "HANetf II ICAV (Fundstrat Granny Shots)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Fundstrat%20Granny%20Shots%20US%20Large%20Cap%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-05/1":"Tidal Investments LLC"}
+    },
+    "HANetf ICAV (Amerant Latin American Debt)": {
+      "as_of": "2026-05-14", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20Amerant%20Latin%20American%20Debt%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-02/42":"Amerant Investments Inc."}
+    },
+    "HANetf ICAV (Balanced)": {
+      "as_of": "2026-05-25", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20Global%20Balanced%20Allocation%20Active%20%20UCITS%20ETF%20-%20dated%2025%20May%202026_.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-10/37":"ODDO BHF Asset Management SAS"}
+    },
+    "HANetf ICAV (US Equity)": {
+      "as_of": "2026-05-14", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20US%20Equity%20Active%20UCITS%20ETF%20-%20dated%2014%20May%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-10/38":"ODDO BHF Asset Management SAS"}
+    },
+    "BlueSphere ICAV": {
+      "as_of": "2026-09-30", "url": "https://hanetf.com/wp-content/assets/BlueSphere%20Interim%20Report%2030.9.2026%20FINAL.pdf#page=5",
+      "umbrella": "BlueSphere ICAV", "roles": {"2026-06/9":"KBC Asset Management NV","2026-06/10":"KBC Asset Management NV","2026-06/11":"KBC Asset Management NV"}
+    },
+    "HANetf II ICAV (YieldMax Big Tech)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20YieldMax%E2%84%A2%20Big%20Tech%20Option%20Income%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2025-01/41":"Tidal Investments LLC"}
+    },
+    "HANetf II ICAV (YieldMax Semiconductor)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20YieldMax%C2%AE%20Semiconductor%20Option%20Income%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-01/16":"Tidal Investments LLC"}
+    },
+    "HANetf II ICAV (YieldMax Future of Defence)": {
+      "as_of": "2026-06-02", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20YieldMax%C2%AE%20Future%20of%20Defence%20Option%20Income%20-%20Dated%202%20June%202026.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2025-10/40":"Tidal Investments LLC"}
+    },
+    "HANetf II ICAV (Defiance AI)": {
+      "as_of": "2026-03-19", "url": "https://hanetf.com/wp-content/assets/Supplement%20-%20Defiance%20AI%20%26%20Power%20Infra%20UCITS%20ETF%20-%20Dated%2019%20March%2026%281400453981.16%29.pdf#page=4",
+      "umbrella": "HANetf II ICAV", "roles": {"2026-03/33":"Tidal Investments LLC"}
+    },
+    "HANetf ICAV (European Defence)": {
+      "as_of": "2025-03-26", "url": "https://hanetf.com/wp-content/assets/Supplement%20-%20Future%20of%20European%20Defence%20UCITS%20ETF%20-%2026%20March%202025.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-03/33":"Vident Advisory, LLC"}
+    },
+    "HANetf ICAV (Global Equity)": {
+      "as_of": "2026-07-09", "url": "https://hanetf.com/wp-content/docs/Supplement%20-%20ODDO%20BHF%20Global%20Equity%20Active%20UCITS%20ETF%20-%20dated%209%20July%202026.pdf#page=4",
+      "umbrella": "HANetf ICAV", "roles": {"2025-10/39":"ODDO BHF Asset Management SAS"}
+    },
+    "American Century ICAV": {
+      "as_of": "2026-06-30", "url": "https://dl.avl-investmentfonds.de/fds/IE000SDFJUU0-HALBJAHRBER-EN-20260630.pdf#page=4",
+      "umbrella": "American Century ICAV", "roles": {"2025-12/39":"American Century Investment Management, Inc.","2025-12/40":"American Century Investment Management, Inc.","2025-12/41":"American Century Investment Management, Inc."}
+    },
+    "KraneShares ICAV": {
+      "as_of": "2025-09-30", "url": "https://kraneshares.eu/resources/compliance/2026_01_29_europe_annual.financials.and.other.information.pdf#page=3",
+      "umbrella": "KraneShares ICAV", "roles": {"2025-09/33":"Krane Funds Advisors, LLC"}
+    },
+    "Chimera UCITS ICAV": {
+      "as_of": "2025-12-31", "url": "https://feeds.dfm.ae/documents/2026/Apr/30/3d5b6a4f-4278-4c39-b7b1-9847f008862e/UCITS%20ICAV%20FINANCIALS.Pdf.pdf#page=4",
+      "umbrella": "Chimera UCITS ICAV", "roles": {"2025-07/36":"Lunate Capital Limited","2025-09/11":"Lunate Capital Limited"}
+    },
+    "ARK Invest UCITS ICAV": {
+      "as_of": "2026-11-30", "url": "https://europe.ark-funds.com/wp-content/uploads/2025/10/ARK-Factsheet-ARKX-English.pdf#page=1",
+      "umbrella": "ARK Invest UCITS ICAV", "roles": {"2025-10/8":"ARK Investment Management LLC"}
+    },
+    "Allsolutions ETF ICAV": {
+      "as_of": "2025-12-03", "url": "https://www.quoniam.com/wp-content/uploads/2025/12/20251203_Pressemitteilung-Quoniam_Active-ETFs.pdf#page=3",
+      "umbrella": "Allsolutions ETF ICAV", "roles": {"2025-11/56":"Quoniam Asset Management GmbH","2025-11/57":"Quoniam Asset Management GmbH"}
+    },
+    "Janus Henderson ICAV (high yield)": {
+      "as_of": "2026-02-13", "url": "https://cdn.janushenderson.com/webdocs/IE0005HDTDS2_WEB188_C_13022026%28EN%29.pdf#page=1",
+      "umbrella": "Janus Henderson ICAV", "roles": {"2025-12/48":"Janus Henderson Investors UK Limited"}
+    },
     "Waystone ETF ICAV": {
-      "as_of": "2026-09-30",
-      "url": "https://etfs.waystone.com/wp-content/docs/Waystone%20ETF%20Annual%20Financial%20Statements%2031.9.26-regulatory_documents-CAKD-IE000ZDPZL69-all-all.pdf#page=3"
+      "as_of": "2026-09-30", "url": "https://etfs.waystone.com/wp-content/docs/Waystone%20ETF%20Annual%20Financial%20Statements%2031.9.26-regulatory_documents-CAKD-IE000ZDPZL69-all-all.pdf#page=3",
+      "umbrella": "Waystone ETF ICAV", "roles": {"2025-02/37":"Leo Capital Corp (Hong Kong) Limited","2025-08/15":"Wahed Invest Limited","2025-08/16":"Wahed Invest Limited","2025-08/17":"Bellevue Asset Management AG","2026-05/39":"Muzinich & Co. Limited"}
     },
     "Connect ETFs ICAV": {
-      "as_of": "2026-06-30",
-      "url": "https://connectetfs.com/document/connect-etfs-icav-semi-annual-report-30.06.2026.pdf#page=3"
+      "as_of": "2026-06-30", "url": "https://connectetfs.com/document/connect-etfs-icav-semi-annual-report-30.06.2026.pdf#page=3",
+      "umbrella": "Connect ETFs ICAV", "roles": {"2026-03/2":"Eurizon SLJ Capital Limited"}
     },
     "Janus Henderson ICAV": {
-      "as_of": "2025-12-31",
-      "url": "https://cdn.janushenderson.com/webdocs/Janus-Henderson-ICAV-31.12.2025.pdf#page=3"
+      "as_of": "2025-12-31", "url": "https://cdn.janushenderson.com/webdocs/Janus-Henderson-ICAV-31.12.2025.pdf#page=3",
+      "umbrella": "Janus Henderson ICAV", "roles": {"2025-01/37":"Janus Henderson Investors UK Limited","2025-03/18":"Janus Henderson Investors UK Limited","2025-06/7":"Janus Henderson Investors UK Limited","2025-09/34":"Janus Henderson Investors UK Limited","2025-11/53":"Tabula Investment Management Limited"}
     }
   },
   "reviewed": [
@@ -62,7 +176,7 @@
     ["2025-05","HANetf","US Bank","HANetf II ICAV (REX Tech Innovation Income Growth)","Rex Advisers, LLC",[[41,"REX Tech Innovation Income"]],"REX Tech Innovation Income Growth only; investment manager section"],
     ["2025-05","HANetf","US Bank","HANetf II ICAV (REX Tech Innovation Premium Income)","Rex Advisers, LLC",[[42,"REX Tech Innovation Premium Income"]],"REX Tech Innovation Premium Income only; investment manager section"],
     ["2025-10","HANetf","JPM","HANetf ICAV (Future of Defence Screened)","Vident Advisory, LLC",[[43,"Future of Defence Screened"]],"Future of Defence Screened only; investment manager section"],
-    ["2025-05","HANetf","JPM","HANetf ICAV (Future of Defence Indo Pac)","Kotak Mahindra Asset Management (Singapore) Pte. Ltd.",[[49,"Future of Defence Indo-Pac"]],"Kotak Indo-Pacific Defence; renamed 10 April 2026 (annual report p.13)"],
+    ["2025-05","HANetf","JPM","HANetf ICAV (Future of Defence Indo Pac)","Kotak Mahindra Asset Management (Singapore) Pte. Ltd.",[[49,"Future of Defence Indo-Pac"]],"Kotak Indo-Pacific Defence; GLEIF effective 8 Apr 2026, recorded 10 Apr; annual report effective 10 Apr. Timing disputed."],
     ["2025-10","HANetf","JPM","HANetf ICAV (Jupiter Origin Global Smaller)","Jupiter Asset Management Limited",[[53,"Jupiter Origin Global Smaller"]],"Jupiter Origin Global Smaller only; investment manager section"],
     ["2025-08","HANetf","JPM","HANetf ICAV (Middlefield Canadian Enhanced)","Middlefield Limited",[[10,"Middlefield Canadian Enhanced"]],"Middlefield Canadian Enhanced only; investment manager section"],
     ["2026-04","HANetf","JPM","HANetf ICAV (Sprott Silver Miners Physical)","Vident Advisory, LLC",[[1,"Sprott Silver Miners"]],"Sprott Silver Miners Physical only; investment manager section"],
@@ -71,7 +185,7 @@
     ["2025-09","HANetf","US Bank","HANetf II ICAV (Infrastructure Capital Preferred Income)","Infrastructure Capital Advisors, LLC",[[1,"Infrastructure Capital Preferred Income"]],"Infrastructure Capital Preferred Income only; investment manager section"],
     ["2025-12","HANetf","JPM","HANetf ICAV (Nasdaq 100 Daily Covered Call)","Vident Advisory, LLC",[[33,"Nasdaq 100 Daily Covered Call"]],"Nasdaq 100 Daily Covered Call only; investment manager section"],
     ["2026-01","HANetf","US Bank","HANetf II ICAV (Saba Capital Investment Trusts)","Saba Capital Management, L.P.",[[15,"Saba Capital Investment Trusts"]],"Saba Capital Investment Trusts only; investment manager section"],
-    ["2025-05","HANetf","US Bank","HANetf II ICAV (Regan Total Return)","Regan Capital, LLC",[[50,"Regan Total Return"]],"Regan Total Return only; investment manager section"],
+    ["2025-05","HANetf","US Bank","HANetf II ICAV (Regan Total Return)","Regan Capital, LLC",[[50,"Regan Total Return"]],"Regan Total Return Income Fund UCITS ETF renamed Regan Total Return Income UCITS ETF on 18 Jul 2025."],
     ["2025-11","HANetf","US Bank","HANetf II ICAV (KRC Cat Bond)","King Ridge Capital Advisors LLC",[[23,"KRC Cat Bond"]],"KRC Cat Bond only; investment manager section"],
     ["2026-05","HANetf","US Bank","HANetf II ICAV (Fundstrat Granny Shots)","Tidal Investments LLC",[[1,"Fundstrat Granny Shots"]],"Fundstrat Capital LLC is discretionary sub-investment manager, not counted separately"],
     ["2025-02","HANetf","JPM","HANetf ICAV (Amerant Latin American Debt)","Amerant Investments Inc.",[[42,"Amerant Latin American Debt"]],"Amerant Latin American Debt only; investment manager section"],
