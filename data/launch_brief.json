@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-29",
-  "total": 205,
-  "upcoming": 205,
+  "as_of": "2026-12-30",
+  "total": 203,
+  "upcoming": 203,
   "initial_review": 0,
   "top_filers": [
     {
       "name": "ETF OPPORTUNITIES TRUST",
-      "count": 55
+      "count": 54
     },
     {
       "name": "DIREXION SHARES ETF TRUST",
@@ -26,7 +26,7 @@
     },
     {
       "name": "EA SERIES TRUST",
-      "count": 10
+      "count": 9
     },
     {
       "name": "GLOBAL X FUNDS",
@@ -40,7 +40,7 @@
   "top_themes": [
     {
       "name": "Other",
-      "count": 77
+      "count": 76
     },
     {
       "name": "Leveraged / Inverse",
@@ -48,7 +48,7 @@
     },
     {
       "name": "Thematic Equity",
-      "count": 21
+      "count": 20
     },
     {
       "name": "Fixed Income / Credit",
